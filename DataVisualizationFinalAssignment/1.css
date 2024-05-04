@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: linear-gradient(to right, rgb(86, 2, 86) , rgb(255, 0, 123));
+}
+
+
+/* Style the header */
+.header {
+  background-color: #f1f1f1;
+  padding: 2%;
+  text-align: center;
+  font-size: 10px;
+  background-image: linear-gradient(to right, rgb(86, 2, 86) , rgb(255, 0, 123));
+  width:100%;
+  height:0.1vh;
+  box-sizing: border-box;
+}
+
+.topnav {
+  overflow: hidden;
+  background-color: #333;
+}
+
+/* Style the topnav links */
+.topnav a {
+  float: left;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+/* Change color on hover */
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.container {
+  display: flex;
+  height:80vh;
+  max-height: 100vh;
+  width: 100%; /* Set width to 100% */
+  box-sizing: border-box;
+}
+
+.content {
+  display: flex;
+  flex-direction: column; 
+  width: 75%; 
+  height: auto; /* Set height to auto */
+  box-sizing: border-box;
+}
+
+.map {
+  width: 100%;
+  height: 70%;
+  box-sizing: border-box;
+}
+
+.description {
+  width: 100%;
+  height: 30%;
+  background-color: #f1f1f1;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-top: auto;
+  font-size: smaller;
+}
+
+.sidenav {
+  width: 35%;
+  background-color: #111;
+  padding-top: 20px;
+  color: #818181;
+  float: right;
+  height: 100%;
+}
+
+.sidenav a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: inherit;
+  display: block;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+
+.footer {
+  background-color: #aca7a7;
+  padding: 20px;
+  text-align: center;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Book - Food Supply Diversity</title>
+<link rel="stylesheet" href="2.css">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="2.js"></script>
+</head>
+<body>
+<header>
+  <h1>Process Book</h1>
+</header>
+
+<main>
+  <section id="chart-container">
+    <h2>The Changing Global Diet - Food Supply Diversity</h2>
+    <!-- Placeholder for the dot plot chart -->
+    <div id="dot-plot"></div>
+  </section>
+  
+  <aside>
+    <!-- Placeholder for the country diversity rankings and selection controls -->
+    <div id="select-measurement">
+      <h3>Select Measurement:</h3>
+      <label>
+        <input type="radio" name="selection" value="calories"> Calories
+    </label>
+    <label>
+        <input type="radio" name="selection" value="protein"> Protein
+    </label>
+    <label>
+        <input type="radio" name="selection" value="fat"> Fat
+    </label>
+    <label>
+        <input type="radio" name="selection" value="foodWeight"> Food Weight
+    </label>
+    </div>
+    
+    <!-- Placeholder for the world map -->
+    <section id="map-section">
+      <h2>Diversity of food supply
+      </h2>
+      
+      <input type="text" id="map-search" placeholder="Search Map">
+      
+      <button id="reset-map">Reset</button>
+      
+      <a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
+      
+      <div id="map-container">
+
+        <script>   
+          MapChart();
+        </script>
+      
+      </div>
+    </section>
+  
+  </aside>
+</main>
+
+<footer>
+  <p>&copy; 2024 by Duc Thuan Tran. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+

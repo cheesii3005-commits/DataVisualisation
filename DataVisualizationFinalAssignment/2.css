@@ -1,0 +1,61 @@
+html {
+    height: 100%;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  
+  header, footer {
+    text-align: center;
+    padding: 1em;
+    background-color: #f0f0f0;
+  }
+  
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;  
+  }
+  
+  #chart-container, aside {
+    padding: 1em;
+  }
+  
+  #chart-container {
+    width: 80%;
+  }
+  
+  aside {
+    width: 50%;
+  }
+  
+  #dot-plot {
+    height: 575px;
+    background-color: #e9e9e9;
+  }
+  
+  #map-container {
+    width: 100%;
+    height: 449px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+  }
+  
+  #svg-object {
+    width: 100%;
+    height: 100%; 
+    display: block;  
+  }
+  
+  footer {
+    margin-top: auto;  
+  }
+  
+    
