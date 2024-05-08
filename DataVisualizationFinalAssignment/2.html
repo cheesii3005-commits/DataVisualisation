@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="2.css">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="2.js"></script>
+<script src="2_1.js"></script>
 </head>
 <body>
 <header>
@@ -24,18 +25,12 @@
     <!-- Placeholder for the country diversity rankings and selection controls -->
     <div id="select-measurement">
       <h3>Select Measurement:</h3>
-      <label>
-        <input type="radio" name="selection" value="calories"> Calories
-    </label>
-    <label>
-        <input type="radio" name="selection" value="protein"> Protein
-    </label>
-    <label>
-        <input type="radio" name="selection" value="fat"> Fat
-    </label>
-    <label>
-        <input type="radio" name="selection" value="foodWeight"> Food Weight
-    </label>
+
+      <button onclick="displayVisualization('heatmap')">Line Graph</button>
+      <button onclick="displayVisualization('choropleth')">Area Chart</button>
+      <button onclick="displayVisualization('bubble')">Compare</button>
+      <button id="export-button" onclick="exportData()">Export Data</button>
+      
     </div>
     
     <!-- Placeholder for the world map -->
@@ -50,19 +45,62 @@
       <a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
       
       <div id="map-container">
-
-        <script>   
-          MapChart();
-        </script>
-      
       </div>
+  
+    </div>
+    <div class="slidecontainer">
+      <input type="range" min="1" max="52" value="48" step="1" class="slider" id="myRange">
+      <p>Week: <span id="sliderValue">48</span></p>
+
+      <script>
+        var slider = document.getElementById("myRange");
+        var output = document.getElementById("sliderValue");
+        var debounceTimeout;
+
+        slider.oninput = function() {
+          clearTimeout(debounceTimeout); 
+            // Clear the previous timeout
+          debounceTimeout = setTimeout(function() {
+            output.innerHTML = slider.value; // Update the output value
+            MapChart(slider.value); // Pass the slider value to the MapChart function
+          }, 10); // Adjust the debounce delay as needed
+        }
+      </script>
+
+    </div>
+    
+    
     </section>
   
   </aside>
+
+  <script>
+    function displayVisualization(visualizationType) {
+      var map = document.getElementById('dot-plot');
+      map.innerHTML = "";
+      
+      // Display visualization based on selected type
+      switch (visualizationType) {
+        case 'heatmap':
+          map.innerHTML = '<h2>Heatmap Visualization</h2>';
+          ColumnChart();
+          map.innerHTML=ColumnChart();
+          break;
+        case 'choropleth':
+          map.innerHTML = '<h2>Choropleth Visualization</h2>';
+          PieChart();
+          break;
+        case 'bubble':
+          map.innerHTML = '<h2>Bubble Visualization</h2>';
+          GraphChart();
+          break;
+      }
+    }
+  </script>
 </main>
 
 <footer>
-  <p>&copy; 2024 by Duc Thuan Tran & Chung Hee Sii. All rights reserved.</p>
+  <p>&copy; </p>
 </footer>
 
 </body>
