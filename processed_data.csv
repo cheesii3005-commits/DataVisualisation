@@ -32,7 +32,7 @@ Slovenia,1,71,13.2
 Spain,1,202,2
 Sweden,1,398,16.8
 Switzerland,1,23,1.4
-Türkiye,1,0,
+Turkey,1,0,
 United Kingdom,1,842,5
 United States,1,3879,5.6
 Australia,2,0,0
@@ -68,7 +68,7 @@ Slovenia,2,52,10.3
 Spain,2,178,1.8
 Sweden,2,299,14
 Switzerland,2,14,0.9
-Türkiye,2,0,
+Turkey,2,0,
 United Kingdom,2,1060,5.3
 United States,2,3700,5.6
 Australia,3,0,0
@@ -104,7 +104,7 @@ Slovenia,3,50,9.5
 Spain,3,197,2
 Sweden,3,211,10.6
 Switzerland,3,2,0.1
-Türkiye,3,0,
+Turkey,3,0,
 United Kingdom,3,883,4.9
 United States,3,3253,5.1
 Australia,4,0,0
@@ -140,7 +140,7 @@ Slovenia,4,32,7.6
 Spain,4,136,1.4
 Sweden,4,145,7.9
 Switzerland,4,8,0.5
-Türkiye,4,0,
+Turkey,4,0,
 United Kingdom,4,661,4.1
 United States,4,2915,4.7
 Australia,5,1161,34.5
@@ -176,7 +176,7 @@ Slovenia,5,11,2.3
 Spain,5,116,1.1
 Sweden,5,105,5.8
 Switzerland,5,7,0.5
-Türkiye,5,0,
+Turkey,5,0,
 United Kingdom,5,543,3.6
 United States,5,2648,4.2
 Australia,6,96,3
@@ -212,7 +212,7 @@ Slovenia,6,18,4.3
 Spain,6,103,1
 Sweden,6,66,3.8
 Switzerland,6,5,0.4
-Türkiye,6,0,
+Turkey,6,0,
 United Kingdom,6,496,3.5
 United States,6,2351,3.7
 Australia,7,89,2.7
@@ -248,7 +248,7 @@ Slovenia,7,18,3.9
 Spain,7,85,0.9
 Sweden,7,50,2.9
 Switzerland,7,4,0.3
-Türkiye,7,0,
+Turkey,7,0,
 United Kingdom,7,477,3.5
 United States,7,2105,3.4
 Australia,8,90,2.8
@@ -284,7 +284,7 @@ Slovenia,8,25,5.5
 Spain,8,91,0.9
 Sweden,8,42,2.4
 Switzerland,8,6,0.4
-Türkiye,8,0,
+Turkey,8,0,
 United Kingdom,8,476,3.5
 United States,8,2160,3.5
 Australia,9,78,2.4
@@ -320,7 +320,7 @@ Slovenia,9,13,3.1
 Spain,9,82,0.9
 Sweden,9,56,3.1
 Switzerland,9,3,0.2
-Türkiye,9,0,
+Turkey,9,0,
 United Kingdom,9,566,4.2
 United States,9,1998,3.3
 Australia,10,78,2.3
@@ -356,7 +356,7 @@ Slovenia,10,16,3.9
 Spain,10,97,1
 Sweden,10,35,1.9
 Switzerland,10,6,0.4
-Türkiye,10,0,
+Turkey,10,0,
 United Kingdom,10,605,4.6
 United States,10,1854,3
 Australia,11,88,2.6
@@ -392,7 +392,7 @@ Slovenia,11,23,5.7
 Spain,11,123,1.4
 Sweden,11,41,2.3
 Switzerland,11,6,0.4
-Türkiye,11,0,
+Turkey,11,0,
 United Kingdom,11,619,4.5
 United States,11,1767,2.9
 Australia,12,93,2.8
@@ -428,7 +428,7 @@ Slovenia,12,27,6.1
 Spain,12,95,1.1
 Sweden,12,54,3.2
 Switzerland,12,10,0.7
-Türkiye,12,0,
+Turkey,12,0,
 United Kingdom,12,703,5.1
 United States,12,1669,2.7
 Australia,13,103,3.1
@@ -464,7 +464,7 @@ Slovenia,13,17,4.4
 Spain,13,84,1
 Sweden,13,47,2.7
 Switzerland,13,9,0.7
-Türkiye,13,0,
+Turkey,13,0,
 United Kingdom,13,730,5.6
 United States,13,1450,2.4
 Australia,14,123,3.8
@@ -500,7 +500,7 @@ Slovenia,14,32,8.2
 Spain,14,86,1.1
 Sweden,14,51,3
 Switzerland,14,8,0.6
-Türkiye,14,0,
+Turkey,14,0,
 United Kingdom,14,595,5.1
 United States,14,1373,2.3
 Australia,15,131,3.8
@@ -536,7 +536,7 @@ Slovenia,15,20,5.3
 Spain,15,80,1
 Sweden,15,55,3.1
 Switzerland,15,3,0.2
-Türkiye,15,0,
+Turkey,15,0,
 United Kingdom,15,547,4.8
 United States,15,1221,2
 Australia,16,146,4.1
@@ -572,7 +572,7 @@ Slovenia,16,23,5.7
 Spain,16,112,1.4
 Sweden,16,70,3.9
 Switzerland,16,6,0.5
-Türkiye,16,0,
+Turkey,16,0,
 United Kingdom,16,615,4.4
 United States,16,1197,2
 Australia,17,155,4.4
@@ -608,7 +608,7 @@ Slovenia,17,20,5.2
 Spain,17,128,1.6
 Sweden,17,79,4.5
 Switzerland,17,6,0.4
-Türkiye,17,0,
+Turkey,17,0,
 United Kingdom,17,532,3.9
 United States,17,1028,1.8
 Australia,18,173,4.9
@@ -644,7 +644,7 @@ Slovenia,18,20,5.1
 Spain,18,98,1.3
 Sweden,18,74,4.5
 Switzerland,18,5,0.4
-Türkiye,18,0,
+Turkey,18,0,
 United Kingdom,18,367,3.2
 United States,18,951,1.6
 Australia,19,173,4.6
@@ -680,7 +680,7 @@ Slovenia,19,18,4.5
 Spain,19,102,1.4
 Sweden,19,66,4.2
 Switzerland,19,12,1
-Türkiye,19,0,
+Turkey,19,0,
 United Kingdom,19,353,3
 United States,19,839,1.5
 Australia,20,170,4.5
@@ -716,7 +716,7 @@ Slovenia,20,7,1.9
 Spain,20,100,1.3
 Sweden,20,62,3.8
 Switzerland,20,4,0.3
-Türkiye,20,0,
+Turkey,20,0,
 United Kingdom,20,358,2.7
 United States,20,759,1.3
 Australia,21,213,5.6
@@ -752,7 +752,7 @@ Slovenia,21,9,2.2
 Spain,21,99,1.3
 Sweden,21,48,3.2
 Switzerland,21,2,0.2
-Türkiye,21,0,
+Turkey,21,0,
 United Kingdom,21,282,2.3
 United States,21,742,1.3
 Australia,22,232,5.9
@@ -788,7 +788,7 @@ Slovenia,22,6,1.6
 Spain,22,98,1.3
 Sweden,22,37,2.4
 Switzerland,22,2,0.2
-Türkiye,22,0,
+Turkey,22,0,
 United Kingdom,22,209,2.1
 United States,22,697,1.2
 Australia,23,226,6.1
@@ -824,7 +824,7 @@ Slovenia,23,7,2
 Spain,23,89,1.2
 Sweden,23,44,2.8
 Switzerland,23,2,0.2
-Türkiye,23,0,
+Turkey,23,0,
 United Kingdom,23,230,1.9
 United States,23,633,1.1
 Australia,24,183,5
@@ -860,7 +860,7 @@ Slovenia,24,6,1.6
 Spain,24,65,0.9
 Sweden,24,29,1.9
 Switzerland,24,1,0.1
-Türkiye,24,0,
+Turkey,24,0,
 United Kingdom,24,174,1.4
 United States,24,613,1.1
 Australia,25,59,1.5
@@ -896,7 +896,7 @@ Slovenia,25,10,2.5
 Spain,25,42,0.6
 Sweden,25,24,1.5
 Switzerland,25,1,0.1
-Türkiye,25,0,
+Turkey,25,0,
 United Kingdom,25,174,1.5
 United States,25,582,1
 Australia,26,0,0
@@ -932,7 +932,7 @@ Slovenia,26,2,0.5
 Spain,26,11,0.1
 Sweden,26,23,1.5
 Switzerland,26,0,0
-Türkiye,26,0,
+Turkey,26,0,
 United Kingdom,26,142,1.2
 United States,26,544,1
 Australia,27,0,0
@@ -968,7 +968,7 @@ Slovenia,27,2,0.5
 Spain,27,,
 Sweden,27,28,1.8
 Switzerland,27,1,0.1
-Türkiye,27,0,
+Turkey,27,0,
 United Kingdom,27,109,1
 United States,27,491,0.9
 Australia,28,-76,-2
@@ -1004,7 +1004,7 @@ Slovenia,28,3,0.7
 Spain,28,,
 Sweden,28,12,0.8
 Switzerland,28,0,0
-Türkiye,28,0,
+Turkey,28,0,
 United Kingdom,28,81,0.7
 United States,28,507,0.9
 Australia,29,85,2.3
@@ -1040,7 +1040,7 @@ Slovenia,29,1,0.3
 Spain,29,,
 Sweden,29,21,1.4
 Switzerland,29,1,0.1
-Türkiye,29,0,
+Turkey,29,0,
 United Kingdom,29,83,0.8
 United States,29,540,1
 Australia,30,60,1.6
@@ -1076,7 +1076,7 @@ Slovenia,30,1,0.3
 Spain,30,,
 Sweden,30,14,0.9
 Switzerland,30,1,0.1
-Türkiye,30,0,
+Turkey,30,0,
 United Kingdom,30,71,0.6
 United States,30,548,1
 Australia,31,67,1.8
@@ -1112,7 +1112,7 @@ Slovenia,31,2,0.6
 Spain,31,,
 Sweden,31,7,0.5
 Switzerland,31,2,0.2
-Türkiye,31,0,
+Turkey,31,0,
 United Kingdom,31,80,0.7
 United States,31,670,1.2
 Australia,32,0,0
@@ -1148,7 +1148,7 @@ Slovenia,32,1,0.3
 Spain,32,,
 Sweden,32,12,0.8
 Switzerland,32,3,0.2
-Türkiye,32,0,
+Turkey,32,0,
 United Kingdom,32,133,1.2
 United States,32,753,1.4
 Australia,33,56,1.5
@@ -1184,7 +1184,7 @@ Slovenia,33,3,0.8
 Spain,33,,
 Sweden,33,22,1.4
 Switzerland,33,0,0
-Türkiye,33,0,
+Turkey,33,0,
 United Kingdom,33,153,1.3
 United States,33,922,1.7
 Australia,34,53,1.5
@@ -1220,7 +1220,7 @@ Slovenia,34,0,0
 Spain,34,,
 Sweden,34,19,1.2
 Switzerland,34,2,0.1
-Türkiye,34,0,
+Turkey,34,0,
 United Kingdom,34,240,2.1
 United States,34,1063,1.9
 Australia,35,39,1.1
@@ -1256,7 +1256,7 @@ Slovenia,35,3,0.9
 Spain,35,,
 Sweden,35,20,1.4
 Switzerland,35,3,0.2
-Türkiye,35,0,
+Turkey,35,0,
 United Kingdom,35,180,1.9
 United States,35,1189,2.2
 Australia,36,40,1.2
@@ -1292,7 +1292,7 @@ Slovenia,36,2,0.6
 Spain,36,,
 Sweden,36,28,1.7
 Switzerland,36,1,0.1
-Türkiye,36,0,
+Turkey,36,0,
 United Kingdom,36,259,2.2
 United States,36,1312,2.3
 Australia,37,38,1.1
@@ -1328,7 +1328,7 @@ Slovenia,37,7,2
 Spain,37,,
 Sweden,37,41,2.7
 Switzerland,37,4,0.3
-Türkiye,37,0,
+Turkey,37,0,
 United Kingdom,37,290,2.5
 United States,37,1407,2.5
 Australia,38,37,1.1
@@ -1364,7 +1364,7 @@ Slovenia,38,4,1
 Spain,38,,
 Sweden,38,25,1.6
 Switzerland,38,2,0.2
-Türkiye,38,0,
+Turkey,38,0,
 United Kingdom,38,306,2.6
 United States,38,1416,2.5
 Australia,39,33,1
@@ -1400,7 +1400,7 @@ Slovenia,39,8,2.2
 Spain,39,,
 Sweden,39,38,2.4
 Switzerland,39,4,0.3
-Türkiye,39,0,
+Turkey,39,0,
 United Kingdom,39,274,2.4
 United States,39,1453,2.6
 Australia,40,78,2.3
@@ -1436,7 +1436,7 @@ Slovenia,40,9,2.3
 Spain,40,,
 Sweden,40,34,2.1
 Switzerland,40,4,0.3
-Türkiye,40,0,
+Turkey,40,0,
 United Kingdom,40,298,2.6
 United States,40,1400,2.5
 Australia,41,45,1.3
@@ -1472,7 +1472,7 @@ Slovenia,41,21,5.3
 Spain,41,,
 Sweden,41,51,2.8
 Switzerland,41,5,0.4
-Türkiye,41,0,
+Turkey,41,0,
 United Kingdom,41,407,3.4
 United States,41,1312,2.3
 Australia,42,52,1.6
@@ -1508,7 +1508,7 @@ Slovenia,42,24,5.6
 Spain,42,,
 Sweden,42,52,3
 Switzerland,42,6,0.4
-Türkiye,42,0,
+Turkey,42,0,
 United Kingdom,42,344,2.9
 United States,42,1391,2.4
 Australia,43,72,2.2
@@ -1544,7 +1544,7 @@ Slovenia,43,17,4
 Spain,43,,
 Sweden,43,87,4.8
 Switzerland,43,4,0.3
-Türkiye,43,0,
+Turkey,43,0,
 United Kingdom,43,364,3.1
 United States,43,1287,2.2
 Australia,44,51,1.5
@@ -1580,7 +1580,7 @@ Slovenia,44,23,5.5
 Spain,44,,
 Sweden,44,101,5.2
 Switzerland,44,4,0.3
-Türkiye,44,0,
+Turkey,44,0,
 United Kingdom,44,373,3
 United States,44,1245,2.2
 Australia,45,0,0
@@ -1616,7 +1616,7 @@ Slovenia,45,26,6.5
 Spain,45,,
 Sweden,45,167,9
 Switzerland,45,10,0.7
-Türkiye,45,0,
+Turkey,45,0,
 United Kingdom,45,370,2.8
 United States,45,1389,2.3
 Australia,46,204,5.9
@@ -1652,7 +1652,7 @@ Slovenia,46,22,5.2
 Spain,46,,
 Sweden,46,160,8.2
 Switzerland,46,17,1.1
-Türkiye,46,0,
+Turkey,46,0,
 United Kingdom,46,292,2.3
 United States,46,1425,2.4
 Australia,47,89,2.7
@@ -1688,7 +1688,7 @@ Slovenia,47,2,0.4
 Spain,47,,
 Sweden,47,1,0
 Switzerland,47,17,1.1
-Türkiye,47,0,
+Turkey,47,0,
 United Kingdom,47,217,1.7
 United States,47,1420,2.4
 Australia,48,152,
@@ -1724,7 +1724,7 @@ Slovenia,48,,
 Spain,48,,
 Sweden,48,,
 Switzerland,48,16,1
-Türkiye,48,0,
+Turkey,48,0,
 United Kingdom,48,216,1.7
 United States,48,1721,2.8
 Australia,49,172,
@@ -1760,7 +1760,7 @@ Slovenia,49,,
 Spain,49,,
 Sweden,49,,
 Switzerland,49,17,1.1
-Türkiye,49,0,
+Turkey,49,0,
 United Kingdom,49,212,1.6
 United States,49,1786,2.9
 Australia,50,92,
@@ -1796,7 +1796,7 @@ Slovenia,50,,
 Spain,50,,
 Sweden,50,,
 Switzerland,50,15,1
-Türkiye,50,0,
+Turkey,50,0,
 United Kingdom,50,270,2
 United States,50,1838,3
 Australia,51,64,
@@ -1832,7 +1832,7 @@ Slovenia,51,,
 Spain,51,,
 Sweden,51,,
 Switzerland,51,9,0.6
-Türkiye,51,0,
+Turkey,51,0,
 United Kingdom,51,329,2.2
 United States,51,1927,3.1
 Australia,52,71,
@@ -1868,7 +1868,7 @@ Slovenia,52,,
 Spain,52,,
 Sweden,52,,
 Switzerland,52,1,0.1
-Türkiye,52,0,
+Turkey,52,0,
 United Kingdom,52,219,2.5
 United States,52,2210,3.5
 Australia,53,63,
@@ -1904,7 +1904,7 @@ Slovenia,53,,
 Spain,53,,
 Sweden,53,,
 Switzerland,53,0,0
-Türkiye,53,0,
+Turkey,53,0,
 United Kingdom,53,,
 United States,53,2467,3.7
 Australia,54,60,
@@ -1940,7 +1940,7 @@ Slovenia,54,,
 Spain,54,,
 Sweden,54,,
 Switzerland,54,0,0
-Türkiye,54,0,
+Turkey,54,0,
 United Kingdom,54,,
 United States,54,2559,3.8
 Australia,55,137,
@@ -1976,6 +1976,6 @@ Slovenia,55,,
 Spain,55,,
 Sweden,55,,
 Switzerland,55,0,0
-Türkiye,55,0,
+Turkey,55,0,
 United Kingdom,55,,
 United States,55,2330,3.5
