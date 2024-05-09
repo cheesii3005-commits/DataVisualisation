@@ -49,7 +49,6 @@ function MapChart(sliderValue){
         .transition()
         .duration(100)
         .attr("fill", originalColor);
-        //Return original color
 
       d3.selectAll(".tooltip").remove();
   }
@@ -58,14 +57,32 @@ function MapChart(sliderValue){
   //Debug2    
   var clickFunction=function(event, d) 
   {
-    d3.select(this).classed("selected",true); //***
-    d.properties.selected = true;        //***
+    console.log("Hi");
 
+    var selected = !d.properties.selected; 
+    // Toggle selected state
+    d.properties.selected = selected;        //***
+
+    d3.select(this)
+        .attr("fill", function(d) {
+            if (d.properties.selected) {
+                return "#ff69b4"; // Change to pink if selected
+            } else {
+                var value = d.properties.deaths;
+                if (value) {
+                    return color(value);
+                } else {
+                    return "#ccc"; // Default color if no data available
+                }
+            }
+        });
+    
     var selectedCountries = getSelectedCountries();
     exportData2(selectedCountries);
+    console.log(selectedCountries);
+    
   }
     
-
 
        d3.csv("processed_data.csv")
          .then(function(data) {    
@@ -114,11 +131,11 @@ function MapChart(sliderValue){
                 .attr("d", path)          
                 .attr("fill", function(d) {
                         var value = d.properties.deaths;    
-                        var selected = d.properties.selected;
 
-                      if (selected) {
-                          return color("pink"); 
-                      } else if (!selected){
+                      if (d.properties.selected) {
+                          return "#ff69b4"; 
+                      } else 
+                      {
                       if (value) {
                           return color(value); 
                       } else {
@@ -129,9 +146,11 @@ function MapChart(sliderValue){
                 .on("mouseover", mouseoverFunction)
                 .on("mouseout", mouseoutFunction)
                 .on("click", clickFunction);
-            }); 
-      });
 
+                
+          });
+        }); 
+            
 }
 
 //___________________________________________________________//
