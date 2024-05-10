@@ -96,9 +96,9 @@ function MapChart(sliderValue){
         });
     
     var selectedCountries = getSelectedCountries();
-    //exportData2(selectedCountries);
+    exportData2(selectedCountries);
     //console.log(selectedCountries);
-    displayVisualization('line graph', selectedCountries)
+    //displayVisualization('line graph', selectedCountries)
     
   }
     
@@ -191,12 +191,13 @@ function exportData2(countryData) {
 
 function lineChart(chartData) { 
 
-      var w = 600;
-      var h = 350;
+      var svg = d3.select("#dot-plot");
+      var w = parseInt(svg.style('width'));
+      var h = parseInt(svg.style('height'));
       
       var dataset = [];
 
-      var padding = 55;
+      var padding = 10;
 
 
       function lineChar(dataset, svg){
@@ -225,7 +226,7 @@ function lineChart(chartData) {
                           .x(function(d) { return xScale(d.Week); })
                           .y(function(d) { return yScale(d.Deaths); });
 
-          var svg = d3.select("#chart")
+          var svg = d3.select("#dot-plot")
                       .append("svg")
                       .attr("width", w)
                       .attr("height", h);
@@ -270,8 +271,6 @@ function lineChart(chartData) {
           //            .text("Half a million unemployed")
           //            .attr("fill", "red");
 
-          return svg;
-
       }
       d3.csv("processed_data.csv", function(d){
 
@@ -288,10 +287,6 @@ function lineChart(chartData) {
         console.table(dataset, ["Week", "Deaths"]);
         lineChar(dataset);
     })
-      
-
-    
-
 }
 
 
@@ -301,9 +296,6 @@ function displayVisualization(visualizationType, chartData) {
 
   switch (visualizationType) {
     case 'line graph':
-      lineChart(chartData, function(svg) {
-        map.innerHTML = svg; // Set innerHTML after SVG is ready
-      });
       break;
     case 'choropleth':
       map.innerHTML = '<h2>Choropleth Visualization</h2>';
