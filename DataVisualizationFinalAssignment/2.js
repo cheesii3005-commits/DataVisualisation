@@ -43,14 +43,8 @@ function MapChart(sliderValue){
                   .ease(d3.easeCubicInOut)
                   .attr("fill", hoverFill);
 
-              var xPosition = parseFloat(d3.select(this).attr("x")) + xScale.bandwidth() / 2;
-              var yPosition = parseFloat(d3.select(this).attr("y")) + 14;
-              
-
               svg.append("text")
                   .attr("id", "tooltip")
-                  .attr("x", xPosition)
-                  .attr("y", yPosition)
                   .attr("text-anchor", "middle")
                   .attr("font-family", "sans-serif")
                   .attr("font-size", "11px")
@@ -102,8 +96,9 @@ function MapChart(sliderValue){
         });
     
     var selectedCountries = getSelectedCountries();
-    exportData2(selectedCountries);
-    console.log(selectedCountries);
+    //exportData2(selectedCountries);
+    //console.log(selectedCountries);
+    displayVisualization('line graph', selectedCountries)
     
   }
     
@@ -137,13 +132,14 @@ function MapChart(sliderValue){
 
                 for (var j = 0; j < json.features.length; j++)  
                 {
-                    var jsonCountry = json.features[j].properties.sovereignt;
-                    if (Country == jsonCountry) {
-                      json.features[j].properties.week = Week;
-                      json.features[j].properties.deaths = Deaths;
-                      json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;  
-                      break;
-                    }
+                  json.features[i].properties.hoverEnabled = true;
+                  var jsonCountry = json.features[j].properties.sovereignt;
+                  if (Country == jsonCountry) {
+                    json.features[j].properties.week = Week;
+                    json.features[j].properties.deaths = Deaths;
+                    json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;  
+                    break;
+                  }
                 }
 
               }
@@ -156,10 +152,8 @@ function MapChart(sliderValue){
                 .attr("fill", function(d){
                   return oriFill(d);
                 })
-                .call(handleHoverEffect, hoverFill, oriFill)       
+                .call(handleHoverEffect, hoverFill, oriFill)
                 .on("click", clickFunction);
-
-                
           });
         }); 
             
@@ -169,25 +163,25 @@ function MapChart(sliderValue){
 //Data Creation//
 
 //Debug7
-  function getSelectedCountries() {
-      var selectedCountries = [];
-      d3.selectAll("path")
-        .each(function(d) {
-          if (d.properties.selected) {
-            var countryData = {
-              name: d.properties.sovereignt,
-              //week: d.properties.week,
-              //value1: d.properties.value1
-            };
-            selectedCountries.push(countryData);
-          }
-        });
-      return selectedCountries;
-    }
+function getSelectedCountries() {
+    var selectedCountries = [];
+    d3.selectAll("path")
+      .each(function(d) {
+        if (d.properties.selected) {
+          var countryData = {
+            name: d.properties.sovereignt,
+            week: d.properties.week,
+            death: d.Deaths
+          };
+          selectedCountries.push(countryData);
+        }
+      });
+    return selectedCountries;
+}
 
 function exportData2(countryData) {
   var chartData = countryData;
-  ColumnChart(chartData);
+  lineChart(chartData);
 }
 
 
@@ -195,7 +189,129 @@ function exportData2(countryData) {
 //___________________________________________________________//
 //Visualization Function//
 
-function ColumnChart(chartData) { 
-  console.log("Country Name:", chartData.name);
-  // Your column chart drawing code goes here
+function lineChart(chartData) { 
+
+      var w = 600;
+      var h = 350;
+      
+      var dataset = [];
+
+      var padding = 55;
+
+
+      function lineChar(dataset, svg){
+
+          xScale = d3.scaleTime()
+                  .domain([
+                      d3.min(dataset, function(d) { return d.Week; }),
+                      d3.max(dataset, function(d) { return d.Week; })
+                  ])
+                  .range([padding, w - padding]);
+
+          var xAxis = d3.axisBottom()
+                          .ticks(9)
+                          .scale(xScale);
+
+          yScale = d3.scaleLinear()
+                      .domain([0, d3.max(dataset, function(d) { return d.Deaths; })
+                      ])
+                      .range([h - padding, padding]);
+
+          var yAxis = d3.axisLeft()
+                          .ticks(10)
+                          .scale(yScale);
+
+          var line = d3.line()
+                          .x(function(d) { return xScale(d.Week); })
+                          .y(function(d) { return yScale(d.Deaths); });
+
+          var svg = d3.select("#chart")
+                      .append("svg")
+                      .attr("width", w)
+                      .attr("height", h);
+
+                      
+          //var area = d3.area()
+          //            .defined(function(d) { return d.number !== undefined; })
+          //            .x(function(d) { return xScale(d.date)})
+          //            .y0(function() { return yScale.range()[0]; })
+          //            .y1(function(d) { return yScale(d.number); });
+//
+          //        svg.append("path")
+          //            .datum(dataset)
+          //            .attr("class", "area")
+          //            .attr("d", area);
+
+                  svg.append("path")
+                      .datum(dataset)
+                      .attr("class", "line")
+                      .attr("d", line);
+
+                  svg.append("g")
+                      .attr("transform", "translate(0,"+ (h - padding) + ")")
+                      .call(xAxis)
+              
+                  svg.append("g")
+                      .attr("class", "axis")
+                      .attr("transform", "translate("+ padding + ",0)")
+                      .call(yAxis);
+
+          //        svg.append("line")
+          //            .attr("class", "line halfMilMark")
+          //            .attr("x1", padding)
+          //            .attr("y1", yScale(500000))
+          //            .attr("x2", w)
+          //            .attr("y2", yScale(500000));
+//
+          //        svg.append("text")
+          //            .attr("class", "halfMilLabel")
+          //            .attr("x", padding + 10)
+          //            .attr("y", yScale(500000) - 7)
+          //            .text("Half a million unemployed")
+          //            .attr("fill", "red");
+
+          return svg;
+
+      }
+      d3.csv("processed_data.csv", function(d){
+
+        return {
+
+            death: +d.Deaths,
+            week: +d.Week
+
+        };
+
+    }).then(function(data){
+
+        dataset = data;
+        console.table(dataset, ["Week", "Deaths"]);
+        lineChar(dataset);
+    })
+      
+
+    
+
+}
+
+
+function displayVisualization(visualizationType, chartData) {
+  var map = document.getElementById('dot-plot');
+  map.innerHTML = "";
+
+  switch (visualizationType) {
+    case 'line graph':
+      lineChart(chartData, function(svg) {
+        map.innerHTML = svg; // Set innerHTML after SVG is ready
+      });
+      break;
+    case 'choropleth':
+      map.innerHTML = '<h2>Choropleth Visualization</h2>';
+      PieChart();
+      break;
+    case 'bubble':
+      map.innerHTML = '<h2>Bubble Visualization</h2>';
+      GraphChart();
+      break;
+  }
 }

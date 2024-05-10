@@ -26,7 +26,7 @@
     <div id="select-measurement">
       <h3>Select Measurement:</h3>
 
-      <button onclick="displayVisualization('heatmap')">Line Graph</button>
+      <button onclick="displayVisualization('line graph')">Line Graph</button>
       <button onclick="displayVisualization('choropleth')">Area Chart</button>
       <button onclick="displayVisualization('bubble')">Compare</button>
       <button id="export-button" onclick="exportData()">Export Data</button>
@@ -77,17 +77,16 @@
   
   </aside>
 
-  <script>
+  <!-- <script>
     function displayVisualization(visualizationType) {
       var map = document.getElementById('dot-plot');
       map.innerHTML = "";
       
       // Display visualization based on selected type
       switch (visualizationType) {
-        case 'heatmap':
-          map.innerHTML = '<h2>Heatmap Visualization</h2>';
-          ColumnChart();
-          map.innerHTML=ColumnChart();
+        case 'line graph':
+          map.innerHTML = '<h2>Line Graph</h2>';
+          lineChart();
           break;
         case 'choropleth':
           map.innerHTML = '<h2>Choropleth Visualization</h2>';
@@ -99,7 +98,7 @@
           break;
       }
     }
-  </script>
+  </script> -->
 </main>
 
 <footer>

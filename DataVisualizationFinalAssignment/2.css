@@ -47,6 +47,23 @@ html {
     border: 1px solid #ccc;
     overflow: hidden;
   }
+
+  .line {
+    fill: none;
+    stroke: slategrey;
+    stroke-width: 0.5;
+  }
+
+  .line.halfMilMark {
+      stroke: red;
+      stroke-dasharray: 10 5;
+      stroke-dashoffset: 5;
+  }
+
+  .area {
+      fill: steelblue;
+      opacity: 0.3;
+  }
   
   #svg-object {
     width: 100%;
