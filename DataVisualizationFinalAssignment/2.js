@@ -4,6 +4,75 @@ function MapChart(sliderValue){
     var width = 500;
     var height = 450;
 
+    var color = d3.scaleQuantize()
+                   .range(["#feebe2",  // Lightest color
+                            "#fcc5c0",
+                            "#fa9fb5",
+                            "#f070a6",
+                            "#e64c8c",
+                            "#ce2369",
+                            "#b71d4f",
+                            "#9f1636",
+                            "#de2730"   // Darkest color
+                  ]); 
+
+    function oriFill(d){
+      var value = d.properties.deaths;
+                  if (value) {
+                      return color(value);
+                  } else {
+                      return "#ccc"; // Default color if no data available
+                  }
+    }
+    var hoverFill = "orange"
+
+    function handleHoverEffect(element, hoverFill, oriFill){
+      //pre-append the title element
+      element.append("title")
+          .attr("fill", "transparent")
+          .text(function(d){
+              return "This value is " + d;
+          });
+
+      element
+          .on("mouseover", function(event, d){
+
+              d3.select(this)
+                  .transition()
+                  .duration(50)
+                  .ease(d3.easeCubicInOut)
+                  .attr("fill", hoverFill);
+
+              var xPosition = parseFloat(d3.select(this).attr("x")) + xScale.bandwidth() / 2;
+              var yPosition = parseFloat(d3.select(this).attr("y")) + 14;
+              
+
+              svg.append("text")
+                  .attr("id", "tooltip")
+                  .attr("x", xPosition)
+                  .attr("y", yPosition)
+                  .attr("text-anchor", "middle")
+                  .attr("font-family", "sans-serif")
+                  .attr("font-size", "11px")
+                  .attr("font-weight", "bold")
+                  .attr("fill", "black")
+                  .text(d)
+          })
+          .on("mouseout", function(d){
+
+              d3.select(this)
+                  .transition()
+                  .duration(250)
+                  .ease(d3.easeCubicInOut)
+                  .attr("fill", function(d){
+                    return oriFill(d)
+                  });
+
+              d3.select("#tooltip") //select the pre-appended text
+                  .remove()
+          });
+  }
+
   var projection = d3.geoMercator()
                        .translate([width/2, height/2])
                        .scale(48)
@@ -18,42 +87,6 @@ function MapChart(sliderValue){
                .attr("width", width)
                .attr("height", height);
 
-  var color = d3.scaleQuantize()
-                 .range(["#f7fbff", "#deebf7", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b"]); 
-
-  var mouseoverFunction = function(event, d) 
-  {
-    var originalColor = d3.select(this).attr("fill"); 
-    // Store the original color
-        
-      d3.select(this)
-        .transition()
-        .duration(100)
-        .attr("fill", "orange");
-      
-        d3.select(this).attr("original-color", originalColor);
-
-    //var xPosition = parseFloat(d3.select(this).attr("x")) + xScale.bandwidth() / 2;
-    //var yPosition = parseFloat(d3.select(this).attr("y")) - 10;
-        
-      
-    //var bbox = tooltip.node().getBBox();                                                        
-    //tooltip.attr("transform", "translate(" + (-bbox.width / 2) + "," + (-bbox.height - 5) + ")");
-  };
-        
-  var mouseoutFunction = function() 
-  {
-    var originalColor = d3.select(this).attr("original-color");
-
-      d3.select(this)
-        .transition()
-        .duration(100)
-        .attr("fill", originalColor);
-
-      d3.selectAll(".tooltip").remove();
-  }
-
-
   //Debug2    
   var clickFunction=function(event, d) 
   {
@@ -65,16 +98,7 @@ function MapChart(sliderValue){
 
     d3.select(this)
         .attr("fill", function(d) {
-            if (d.properties.selected) {
-                return "#ff69b4"; // Change to pink if selected
-            } else {
-                var value = d.properties.deaths;
-                if (value) {
-                    return color(value);
-                } else {
-                    return "#ccc"; // Default color if no data available
-                }
-            }
+            return "#FF69B4";
         });
     
     var selectedCountries = getSelectedCountries();
@@ -128,23 +152,11 @@ function MapChart(sliderValue){
                 .data(json.features)
                 .enter()
                 .append("path")
-                .attr("d", path)          
-                .attr("fill", function(d) {
-                        var value = d.properties.deaths;    
-
-                      if (d.properties.selected) {
-                          return "#ff69b4"; 
-                      } else 
-                      {
-                      if (value) {
-                          return color(value); 
-                      } else {
-                          return "#ccc";
-                      }
-                    }
-                  })
-                .on("mouseover", mouseoverFunction)
-                .on("mouseout", mouseoutFunction)
+                .attr("d", path)
+                .attr("fill", function(d){
+                  return oriFill(d);
+                })
+                .call(handleHoverEffect, hoverFill, oriFill)       
                 .on("click", clickFunction);
 
                 
