@@ -96,8 +96,8 @@ function MapChart(sliderValue){
         });
     
     var selectedCountries = getSelectedCountries();
-    exportData2(selectedCountries);
-    //console.log(selectedCountries);
+    lineChart(selectedCountries)
+    console.log(selectedCountries);
     //displayVisualization('line graph', selectedCountries)
     
   }
@@ -170,8 +170,6 @@ function getSelectedCountries() {
         if (d.properties.selected) {
           var countryData = {
             name: d.properties.sovereignt,
-            week: d.properties.week,
-            death: d.Deaths
           };
           selectedCountries.push(countryData);
         }
@@ -184,110 +182,94 @@ function exportData2(countryData) {
   lineChart(chartData);
 }
 
-
-
 //___________________________________________________________//
 //Visualization Function//
 
-function lineChart(chartData) { 
+function lineChart(selectedCountries) {
 
-      var svg = d3.select("#dot-plot");
-      var w = parseInt(svg.style('width'));
-      var h = parseInt(svg.style('height'));
-      
-      var dataset = [];
+  var svg = d3.select("#dot-plot");
+  var w = parseInt(svg.style('width'));
+  var h = parseInt(svg.style('height'));
+  var padding = 30;
 
-      var padding = 10;
+  function lineChar(data) {
 
+    svg = svg.append("svg")
+              .attr("width", w)
+              .attr("height", h);
 
-      function lineChar(dataset, svg){
-
-          xScale = d3.scaleTime()
-                  .domain([
-                      d3.min(dataset, function(d) { return d.Week; }),
-                      d3.max(dataset, function(d) { return d.Week; })
-                  ])
-                  .range([padding, w - padding]);
-
-          var xAxis = d3.axisBottom()
-                          .ticks(9)
-                          .scale(xScale);
-
-          yScale = d3.scaleLinear()
-                      .domain([0, d3.max(dataset, function(d) { return d.Deaths; })
-                      ])
-                      .range([h - padding, padding]);
-
-          var yAxis = d3.axisLeft()
-                          .ticks(10)
-                          .scale(yScale);
-
-          var line = d3.line()
-                          .x(function(d) { return xScale(d.Week); })
-                          .y(function(d) { return yScale(d.Deaths); });
-
-          var svg = d3.select("#dot-plot")
-                      .append("svg")
-                      .attr("width", w)
-                      .attr("height", h);
-
-                      
-          //var area = d3.area()
-          //            .defined(function(d) { return d.number !== undefined; })
-          //            .x(function(d) { return xScale(d.date)})
-          //            .y0(function() { return yScale.range()[0]; })
-          //            .y1(function(d) { return yScale(d.number); });
-//
-          //        svg.append("path")
-          //            .datum(dataset)
-          //            .attr("class", "area")
-          //            .attr("d", area);
-
-                  svg.append("path")
-                      .datum(dataset)
-                      .attr("class", "line")
-                      .attr("d", line);
-
-                  svg.append("g")
-                      .attr("transform", "translate(0,"+ (h - padding) + ")")
-                      .call(xAxis)
+    xScale = d3.scaleTime()
+      .domain([
+        d3.min(data, function(d) { return parseInt(d.Week); }),
+        d3.max(data, function(d) { return parseInt(d.Week); })
+      ])
+      .range([padding, w - padding]);
               
-                  svg.append("g")
-                      .attr("class", "axis")
-                      .attr("transform", "translate("+ padding + ",0)")
-                      .call(yAxis);
 
-          //        svg.append("line")
-          //            .attr("class", "line halfMilMark")
-          //            .attr("x1", padding)
-          //            .attr("y1", yScale(500000))
-          //            .attr("x2", w)
-          //            .attr("y2", yScale(500000));
-//
-          //        svg.append("text")
-          //            .attr("class", "halfMilLabel")
-          //            .attr("x", padding + 10)
-          //            .attr("y", yScale(500000) - 7)
-          //            .text("Half a million unemployed")
-          //            .attr("fill", "red");
+    var xAxis = d3.axisBottom()
+                  .ticks(10)
+                  .scale(xScale);
 
+    yScale = d3.scaleLinear()
+                .domain([0, d3.max(data, function(d) { return parseFloat(d.Deaths); })])
+                .range([h - padding, padding]);
+
+    var yAxis = d3.axisLeft()
+                  .ticks(10)
+                  .scale(yScale);
+
+    var line = d3.line()
+                  .x(function(d) { return xScale(d.Week); })
+                  .y(function(d) { return yScale(d.Deaths); });
+
+    var area = d3.area()
+                  .defined(function(d) { return d.Deaths !== undefined; })
+                  .x(function(d) { return xScale(d.Week)})
+                  .y0(function() { return yScale.range()[0]; })
+                  .y1(function(d) { return yScale(d.Deaths); });
+
+    svg.append("path")
+        .datum(data)
+        .attr("class", "area")
+        .attr("d", area)
+        .attr("fill", function(d) { return "rgb(0,0,)" + Math.sqrt(d.Deaths) + ")"; });
+
+    svg.append("path")
+        .attr("class", "line")
+        .datum(data)
+        .attr("d", line); 
+
+    svg.append("g")
+      .attr("transform", "translate(0,"+ (h - padding) + ")")
+      .call(xAxis)
+
+    svg.append("g")
+        .attr("class", "axis")
+        .attr("transform", "translate("+ padding + ",0)")
+        .call(yAxis);
+
+  }
+
+  d3.csv("processed_data.csv").then(function(data) {
+
+    // Filter data based on selected countries
+    var filteredData = data.filter(function(d) {
+      for (var i = 0; i < selectedCountries.length; i++) {
+        if (d.Country === selectedCountries[i].name) {
+          return true;
+        }
       }
-      d3.csv("processed_data.csv", function(d){
+      return false;
+    });
+    console.log(filteredData);
+    console.table(filteredData, ["Week", "Deaths"]);
+    lineChar(filteredData); // Call lineChar with filtered data
 
-        return {
-
-            death: +d.Deaths,
-            week: +d.Week
-
-        };
-
-    }).then(function(data){
-
-        dataset = data;
-        console.table(dataset, ["Week", "Deaths"]);
-        lineChar(dataset);
-    })
+  });
 }
+
+
+
 
 
 function displayVisualization(visualizationType, chartData) {
