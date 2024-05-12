@@ -9,12 +9,35 @@ html {
     flex-direction: column;
     min-height: 100vh;
     font-family: Arial, sans-serif;
+    background-image: linear-gradient(to right, rgb(86, 2, 86) , rgb(255, 0, 123));
   }
   
-  header, footer {
+  header{
     text-align: center;
     padding: 1em;
-    background-color: #f0f0f0;
+    background-color: #6d6969;
+    background-image: linear-gradient(to right, rgb(86, 2, 86) , rgb(255, 0, 123));
+  }
+
+  .topnav {
+    overflow: hidden;
+    background-color: #333;
+  }
+  
+  /* Style the topnav links */
+  .topnav a {
+    float: left;
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+  
+  /* Change color on hover */
+  .topnav a:hover {
+    background-color: #ddd;
+    color: black;
   }
   
   main {
@@ -34,26 +57,26 @@ html {
   
   aside {
     width: 50%;
+    background-color: #4e4c4e;
+    border-radius: 1pc;
   }
   
   #dot-plot {
     height: 575px;
-    background-color: #e9e9e9;
+    background-color: #ccc2c7;
+    opacity: 90%;
+    border-radius: 1.75pc;
+    transition-duration: 10s;
   }
   
   #map-container {
     width: 100%;
     height: 449px;
-    border: 1px solid #ccc;
+    border: 1px solid #0a0a0a;
+    border-radius: 2pc;
     overflow: hidden;
   }
-
-  .line {
-    fill: none;
-    stroke: steelblue;
-    stroke-width: 0.5;
-  }
-
+  
   #svg-object {
     width: 100%;
     height: 100%; 
@@ -61,7 +84,80 @@ html {
   }
   
   footer {
+    text-align: center;
+    padding: 1em;
     margin-top: auto;  
+    background-color: #6d6969;
+    border-radius: 0.5pc;
+  }
+
+  .slidecontainer {
+    width: 100%; /* Width of the outside container */
   }
   
-    
+  /* The slider itself */
+  .slider {
+    -webkit-appearance: none;  /* Override default CSS styles */
+    appearance: none;
+    width: 100%; /* Full-width */
+    height: 25px; /* Specified height */
+    background: #d3d3d3; /* Grey background */
+    outline: none; /* Remove outline */
+    opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
+    -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+    transition: opacity .2s;
+    border-radius: 1.5pc;
+  }
+  
+  /* Mouse-over effects */
+  .slider:hover {
+    opacity: 1; /* Fully shown on mouse-over */
+  }
+  
+  /* The slider handle (use -webkit- (Chrome, Opera, Safari, Edge) and -moz- (Firefox) to override default look) */
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Override default look */
+    appearance: none;
+    width: 25px; /* Set a specific slider handle width */
+    height: 25px; /* Slider handle height */
+    background: #04AA6D; /* Green background */
+    cursor: pointer; /* Cursor on hover */
+    border-radius: 15pc;
+  }
+  
+  .slider::-moz-range-thumb {
+    width: 25px; /* Set a specific slider handle width */
+    height: 25px; /* Slider handle height */
+    background: #04AA6D; /* Green background */
+    cursor: pointer; /* Cursor on hover */
+  }
+  
+  #button1 {
+    background-color: #adb7b1;
+    color: #d4d4d4;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  #export-button {
+    background-color: #adb7b1;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  #button1:hover {
+    background-color: #ddd;
+    color: black;
+  }
+  
