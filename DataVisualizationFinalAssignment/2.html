@@ -11,8 +11,14 @@
 </head>
 <body>
 <header>
-  <h1>Assignment 2</h1>
+  <h1>COVID-19</h1>
 </header>
+
+<div class="topnav">
+  <a href="#">Link</a>
+  <a href="#">Link</a>
+  <a href="#">Link</a>
+</div>
 
 <main>
   <section id="chart-container">
@@ -24,25 +30,24 @@
   <aside>
     <!-- Placeholder for the country diversity rankings and selection controls -->
     <div id="select-measurement">
-      <h3>Select Measurement:</h3>
-
-      <button onclick="displayVisualization('line graph')">Line Graph</button>
-      <button onclick="displayVisualization('choropleth')">Area Chart</button>
-      <button onclick="displayVisualization('bubble')">Compare</button>
+      <h3>Select Chart</h3>
+      <button id=button1 onclick="displayVisualization('line graph')">Line Graph</button>
+      <button id=button1 onclick="displayVisualization('choropleth')">Area Chart</button>
+      <buttonid id=button1 onclick="displayVisualization('bubble')">Bubble</buttonid>
       <button id="export-button" onclick="exportData()">Export Data</button>
       
     </div>
     
     <!-- Placeholder for the world map -->
     <section id="map-section">
-      <h2>World Map
-      </h2>
-      
+      <h2>World Map</h2>
+      <!--
       <input type="text" id="map-search" placeholder="Search Map">
       
       <button id="reset-map">Reset</button>
       
-      <a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
+      --<a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
+      -->
       
       <div id="map-container">
       </div>
@@ -106,4 +111,3 @@
 
 </body>
 </html>
-
