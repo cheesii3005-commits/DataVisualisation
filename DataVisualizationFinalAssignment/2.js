@@ -96,8 +96,8 @@ function MapChart(sliderValue){
         });
     
     var selectedCountries = getSelectedCountries();
-    lineChart(selectedCountries)
-    console.log(selectedCountries);
+    barChart(selectedCountries)
+    //console.log(selectedCountries);
     //displayVisualization('line graph', selectedCountries)
     
   }
@@ -164,18 +164,31 @@ function MapChart(sliderValue){
 
 //Debug7
 function getSelectedCountries() {
-    var selectedCountries = [];
-    d3.selectAll("path")
-      .each(function(d) {
-        if (d.properties.selected) {
-          var countryData = {
-            name: d.properties.sovereignt,
-          };
-          selectedCountries.push(countryData);
+  var selectedCountries = [];
+  d3.selectAll("path")
+    .each(function(d) {
+      if (d.properties.selected) {
+        var countryData = {
+          name: d.properties.sovereignt,
+        };
+        selectedCountries.push(countryData);
+      }
+    });
+
+  var filDat = [];
+  return d3.csv("processed_data.csv").then(function(data) {
+    data.forEach(function(d) {
+      for (var i = 0; i < selectedCountries.length; i++) {
+        if (d.Country === selectedCountries[i].name) {
+          filDat.push(d);
+          break; // Exit the loop if a match is found
         }
-      });
-    return selectedCountries;
+      }
+    });
+    return filDat;
+  });
 }
+
 
 function exportData2(countryData) {
   var chartData = countryData;
@@ -185,89 +198,122 @@ function exportData2(countryData) {
 //___________________________________________________________//
 //Visualization Function//
 
-function lineChart(selectedCountries) {
+function areaChart(data) {
 
   var svg = d3.select("#dot-plot");
   var w = parseInt(svg.style('width'));
   var h = parseInt(svg.style('height'));
   var padding = 30;
 
-  function lineChar(data) {
+  data.then(function(filteredData) {
+
+    console.log(filteredData["Percentage of deaths"]); 
 
     svg = svg.append("svg")
-              .attr("width", w)
-              .attr("height", h);
+      .attr("width", w)
+      .attr("height", h);
 
-    xScale = d3.scaleTime()
-      .domain([
-        d3.min(data, function(d) { return parseInt(d.Week); }),
-        d3.max(data, function(d) { return parseInt(d.Week); })
-      ])
-      .range([padding, w - padding]);
-              
+      xScale = d3.scaleLinear()
+      .domain([1, 55])
+      .range([padding, w - padding])
 
     var xAxis = d3.axisBottom()
-                  .ticks(10)
-                  .scale(xScale);
+      .ticks(10)
+      .scale(xScale);
 
     yScale = d3.scaleLinear()
-                .domain([0, d3.max(data, function(d) { return parseFloat(d.Deaths); })])
-                .range([h - padding, padding]);
+      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })])
+      .range([h - padding, padding]);
 
     var yAxis = d3.axisLeft()
-                  .ticks(10)
-                  .scale(yScale);
+      .ticks(10)
+      .scale(yScale);
 
     var line = d3.line()
-                  .x(function(d) { return xScale(d.Week); })
-                  .y(function(d) { return yScale(d.Deaths); });
+      .x(function(d) { return xScale(d.Week); })
+      .y(function(d) { return !(d.Deaths === '') ? yScale(0) : yScale(d.Deaths); });
 
     var area = d3.area()
-                  .defined(function(d) { return d.Deaths !== undefined; })
-                  .x(function(d) { return xScale(d.Week)})
-                  .y0(function() { return yScale.range()[0]; })
-                  .y1(function(d) { return yScale(d.Deaths); });
+      .defined(function(d) { return d.Deaths !== undefined; })
+      .x(function(d) { return xScale(d.Week)})
+      .y0(function() { return yScale.range()[0]; })
+      .y1(function(d) { return yScale(d.Deaths); });
 
     svg.append("path")
-        .datum(data)
-        .attr("class", "area")
-        .attr("d", area)
-        .attr("fill", function(d) { return "rgb(0,0,)" + Math.sqrt(d.Deaths) + ")"; });
+      .datum(filteredData)
+      .attr("class", "area")
+      .attr("d", area)
+      .attr("fill", function(d) { return "rgb(0,0," + Math.sqrt(d.Deaths) + ")"; });
 
     svg.append("path")
-        .attr("class", "line")
-        .datum(data)
-        .attr("d", line); 
+      .attr("class", "line")
+      .datum(filteredData)
+      .attr("d", line);
 
     svg.append("g")
       .attr("transform", "translate(0,"+ (h - padding) + ")")
       .call(xAxis)
 
     svg.append("g")
-        .attr("class", "axis")
-        .attr("transform", "translate("+ padding + ",0)")
-        .call(yAxis);
-
-  }
-
-  d3.csv("processed_data.csv").then(function(data) {
-
-    // Filter data based on selected countries
-    var filteredData = data.filter(function(d) {
-      for (var i = 0; i < selectedCountries.length; i++) {
-        if (d.Country === selectedCountries[i].name) {
-          return true;
-        }
-      }
-      return false;
-    });
-    console.log(filteredData);
-    console.table(filteredData, ["Week", "Deaths"]);
-    lineChar(filteredData); // Call lineChar with filtered data
-
+      .attr("class", "axis")
+      .attr("transform", "translate("+ padding + ",0)")
+      .call(yAxis);
   });
 }
 
+function barChart(data) {
+
+  var svg = d3.select("#dot-plot");
+  var w = parseInt(svg.style('width'));
+  var h = parseInt(svg.style('height'));
+  var padding = 30;
+
+  data.then(function(filteredData) {
+
+    console.log(filteredData["Percentage of deaths"]); 
+
+    svg = svg.append("svg")
+      .attr("width", w)
+      .attr("height", h);
+
+    xScale = d3.scaleBand()
+      .domain(filteredData.map(function(d) { return d.Week; }))  // Use Week for bars
+      .range([padding, w - padding])
+      .padding(0.1);
+
+    var xAxis = d3.axisBottom()
+      .ticks(10)
+      .scale(xScale);
+
+    yScale = d3.scaleLinear()
+      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })])
+      .range([h - padding, padding]);
+
+    var yAxis = d3.axisLeft()
+      .ticks(10)
+      .scale(yScale);
+
+    svg.selectAll(".bar")
+      .data(filteredData)
+      .enter()
+      .append("rect")
+      .attr("class", "bar")
+      .attr("x", function(d) { return xScale(d.Week); }) 
+      .attr("y", function(d) { return yScale(d.Deaths); })
+      .attr("width", xScale.bandwidth()) 
+      .attr("height", function(d) { return h - padding - yScale(d.Deaths); })
+      .attr("fill", function(d) { return "rgb(0,0," + Math.sqrt(d.Deaths) + ")"; });
+
+    svg.append("g")
+      .attr("transform", "translate(0,"+ (h - padding) + ")")
+      .call(xAxis);
+
+    svg.append("g")
+      .attr("class", "axis")
+      .attr("transform", "translate("+ padding + ",0)")
+      .call(yAxis);
+  });
+}
 
 
 

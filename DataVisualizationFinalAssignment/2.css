@@ -42,7 +42,7 @@ html {
   
   main {
     flex: 1;
-    display: flex;
+    display:flex;
     justify-content: space-between;
     overflow: hidden;  
   }
