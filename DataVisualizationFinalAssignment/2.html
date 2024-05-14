@@ -23,8 +23,15 @@
 <main>
   <section id="chart-container">
     <h2>Weekly Mortality of COVID-19</h2>
+    <button id="des" class="collapse"></button>
+    <div class="desbox">
+      <p>
+        Description Here...
+      </p>
+    </div>
     <!-- Placeholder for the dot plot chart -->
-    <div id="dot-plot"></div>
+    <div id="dot-plot">
+    </div>
   </section>
   
   <aside>
@@ -73,6 +80,21 @@
             MapChart(slider.value); // Pass the slider value to the MapChart function
           }, 3); // Adjust the debounce delay as needed
         }
+
+        var coll = document.getElementsByClassName("collapse");
+
+        for (i = 0; i < coll.length; i++) {
+          coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight){
+              content.style.maxHeight = null;
+            } else {
+              content.style.maxHeight = "50px";
+            } 
+          });
+        }
+
       </script>
 
     </div>
