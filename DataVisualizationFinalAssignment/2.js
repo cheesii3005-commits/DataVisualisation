@@ -3,39 +3,39 @@ function handleHoverEffect(element, hoverFill, oriFill){
   element.append("title")
       .attr("fill", "transparent")
       .text(function(d){
-          return "This value is " + d;
+          return "Death number: " + d.Deaths;
       });
 
   element
       .on("mouseover", function(event, d){
+        d3.select(this)
+            .transition()
+            .duration(50)
+            .ease(d3.easeCubicInOut)
+            .attr("fill", hoverFill);
 
-          d3.select(this)
-              .transition()
-              .duration(50)
-              .ease(d3.easeCubicInOut)
-              .attr("fill", hoverFill);
-
-          element.append("text")
-              .attr("id", "tooltip")
-              .attr("text-anchor", "middle")
-              .attr("font-family", "sans-serif")
-              .attr("font-size", "11px")
-              .attr("font-weight", "bold")
-              .attr("fill", "black")
-              .text(d)
+        element.append("text")
+            .attr("id", "tooltip")
+            .attr("text-anchor", "middle")
+            .attr("font-family", "sans-serif")
+            .attr("font-size", "11px")
+            .attr("font-weight", "bold")
+            .attr("fill", "black")
+            .attr("z-index", "10")
+            .text(d.Deaths)
       })
-      .on("mouseout", function(d){
+      .on("mouseout", function(event, d){
 
-          d3.select(this)
-              .transition()
-              .duration(250)
-              .ease(d3.easeCubicInOut)
-              .attr("fill", function(d){
-                return oriFill(d)
-              });
+        d3.select(this)
+            .transition()
+            .duration(250)
+            .ease(d3.easeCubicInOut)
+            .attr("fill", function(d){
+              return oriFill(d)
+            });
 
-          d3.select("#tooltip") //select the pre-appended text
-              .remove()
+        d3.select("#tooltip") //select the pre-appended text
+            .remove()
       });
 }
 
@@ -46,26 +46,7 @@ function MapChart(sliderValue){
     var width = 500;
     var height = 450;
 
-    var color = d3.scaleQuantize()
-                   .range(["#feebe2",  // Lightest color
-                            "#fcc5c0",
-                            "#fa9fb5",
-                            "#f070a6",
-                            "#e64c8c",
-                            "#ce2369",
-                            "#b71d4f",
-                            "#9f1636",
-                            "#de2730"   // Darkest color
-                  ]); 
 
-    function oriFill(d){
-      var value = d.properties.deaths;
-                  if (value) {
-                      return color(value);
-                  } else {
-                      return "#ccc"; // Default color if no data available
-                  }
-    }
     var hoverFill = "orange"
 
     var projection = d3.geoMercator()
@@ -88,15 +69,6 @@ function MapChart(sliderValue){
             {
               return d.Week == sliderValue;
             });
-
-            color.domain([
-              d3.min(filteredData, function(d) { 
-                return +d.Deaths; 
-              }),
-              d3.max(filteredData, function(d) { 
-                return +d.Deaths; 
-              })
-            ]);
 
             d3.json("place.json")
              .then(function(json) {
@@ -123,6 +95,37 @@ function MapChart(sliderValue){
                 
               }
 
+              var color = d3.scaleQuantize()
+              .range(["#feebe2",  // Lightest color
+                       "#fcc5c0",
+                       "#fa9fb5",
+                       "#f070a6",
+                       "#e64c8c",
+                       "#ce2369",
+                       "#b71d4f",
+                       "#9f1636",
+                       "#de2730"   // Darkest color
+             ])
+             .domain([
+               d3.min(filteredData, function(d) { 
+                 return +d.Deaths; 
+               }),
+               d3.max(filteredData, function(d) { 
+                 return +d.Deaths; 
+               })
+             ]); 
+
+              function oriFill(d){
+              var value = d.properties.deaths;
+                          if (value) {
+                              return color(value);
+                          } else if (value == 0){
+                              return "#fff"; // white for 0
+                          } else {
+                              return "#ccc"; // Default color if no data available
+                          }
+}
+
               svg.selectAll("path")
                 .data(json.features)
                 .enter()
@@ -131,31 +134,52 @@ function MapChart(sliderValue){
                 .attr("fill", function(d){
                   return oriFill(d);
                 })
-                .call(handleHoverEffect, hoverFill, oriFill)
-                .on("click", clickFunction);
+                .on("click", clickFunction)
+                .on("mouseover", function(event, d) {
+                  if (d.properties.selected) return; 
+                  d3.select(this).transition()
+                                  .duration(50)
+                                  .ease(d3.easeCubicInOut)
+                                  .attr("fill", hoverFill);
+                })
+                .on("mouseout", function(event, d) {
+                  if (d.properties.selected) return; 
+                  d3.select(this).transition()
+                                  .duration(250)
+                                  .ease(d3.easeCubicInOut)
+                                  .attr("fill", function(d){
+                                    return oriFill(d)
+                                  });
+                });
               });
             }); 
             
   //Debug2    
-  var clickFunction=function(event, d) 
-  {
-    console.log("Hi");
-
-    var selected = !d.properties.selected; 
-    // Toggle selected state
-    d.properties.selected = selected;        //***
-
+  var clickFunction = function(event, d) {
+  
+    var selected = !d.properties.selected;
+    d.properties.selected = selected;
+  
     d3.select(this)
-        .attr("fill", function(d) {
-            return "#FF69B4";
-        });
+      .attr("fill", function(d) {
+        return selected ? "#FF69B4" : "orange";
+      });
+  
+      var selectedCountries = getSelectedCountries();
+
+      let selection = d3.select("#dot-plot");
+      
+      if (selection.empty()) {
+        console.log("Selection is empty");
+      } else {
+        console.log("Selection found");
+        selection.selectAll("*").remove();
+        selection.selectAll(".axis").remove();
+        BarChart(selectedCountries);
+      }
+      
     
-    var selectedCountries = getSelectedCountries();
-    BarChart(selectedCountries);
-    //console.log(selectedCountries);
-    //displayVisualization('line graph', selectedCountries)
-    
-  }
+  };  
 }
 
 //___________________________________________________________//
@@ -166,11 +190,14 @@ function getSelectedCountries() {
   var selectedCountries = [];
   d3.selectAll("path")
     .each(function(d) {
-      if (d.properties.selected) {
-        var countryData = {
-          name: d.properties.sovereignt,
-        };
-        selectedCountries.push(countryData);
+      // Check if d is not null (valid data point)
+      if (d !== null) {
+        if (d.properties && d.properties.selected) {
+          var countryData = {
+            name: d.properties.sovereignt,
+          };
+          selectedCountries.push(countryData);
+        }
       }
     });
 
@@ -189,6 +216,7 @@ function getSelectedCountries() {
 }
 
 
+
 function exportData2(countryData) {
   var chartData = countryData;
   lineChart(chartData);
@@ -204,6 +232,8 @@ function BarChart(data) {
   var h = parseInt(svg.style('height'));
   var padding = 30;
 
+  var hoverFill = "orange";
+
   data.then(function(filteredData) {
 
     var colorScale = d3.scaleLinear()
@@ -216,6 +246,7 @@ function BarChart(data) {
     console.log(filteredData); 
 
     svg = svg.append("svg")
+      .attr("class", "chart")
       .attr("width", w)
       .attr("height", h);
 
@@ -245,9 +276,11 @@ function BarChart(data) {
       .attr("y", function(d) { return yScale(d.Deaths); })
       .attr("width", xScale.bandwidth())
       .attr("height", function(d) { return h - padding - yScale(d.Deaths); })
-      .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
+      .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
+      .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
 
     svg.append("g")
+      .attr("class", "axis")
       .attr("transform", "translate(0,"+ (h - padding) + ")")
       .call(xAxis);
 
