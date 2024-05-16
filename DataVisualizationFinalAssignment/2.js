@@ -174,7 +174,6 @@ function MapChart(sliderValue){
       } else {
         console.log("Selection found");
         selection.selectAll("*").remove();
-        selection.selectAll(".axis").remove();
         BarChart(selectedCountries);
       }
       
@@ -267,6 +266,25 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
+    var barsEnter = svg.selectAll(".bar")
+      .data(filteredData)
+      .enter();
+
+    // enter transition
+    barsEnter.append("rect")
+      .attr("class", "bar")
+      .attr("x", function(d) { return xScale(d.Week); }) 
+      .attr("y", h - padding) 
+      .attr("width", xScale.bandwidth())
+      .attr("height", 0) 
+      .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
+      .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
+
+    barsEnter.transition()
+      .duration(1000) 
+      .attr("y", function(d) { return yScale(d.Deaths); })
+      .attr("height", function(d) { return h - padding - yScale(d.Deaths); }); 
+
     svg.selectAll(".bar")
       .data(filteredData)
       .enter()
@@ -318,7 +336,7 @@ function AreaChart(data) {
 
     gradient.append("stop")
       .attr("offset", "0%")
-      .attr("style", "stop-color: rgba(81, 17, 128, 0.2);"); // Semi-transparent black at bottom
+      .attr("style", "stop-color: rgba(81, 17, 128, 0.2);"); 
 
     gradient.append("stop")
       .attr("offset", "100%")
