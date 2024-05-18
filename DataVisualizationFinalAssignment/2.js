@@ -358,6 +358,7 @@ function AreaChart(data) {
 
 
   //try to work on this tmr (can ask ai how to get hover position from mouse)
+  //reference: https://d3-graph-gallery.com/graph/line_cursor.html
   var bisect = d3.bisector(function(d) { return d.x; }).left;
 
   data.then(function(filteredData) {
