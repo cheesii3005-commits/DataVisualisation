@@ -465,10 +465,11 @@ function AreaChart(data) {
           .attr("d", area)
           .attr("fill", "url(#areaGradient)")
           .attr("height", 0)
+          .style("opacity", 0)
           .transition()
           .duration(duration) 
           .ease(d3.easeCubicIn) 
-          .style("opacity", 1);
+          .style("opacity", 0.3);
 
 
     svg.append("g")
