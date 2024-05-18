@@ -1,1 +1,2016 @@
+Australia,Week,Deaths,Percentage of deaths
+Austria,Week,Deaths,Percentage of deaths
+Belgium,Week,Deaths,Percentage of deaths
+Canada,Week,Deaths,Percentage of deaths
+Chile,Week,Deaths,Percentage of deaths
+Colombia,Week,Deaths,Percentage of deaths
+Costa Rica,Week,Deaths,Percentage of deaths
+Czechia,Week,Deaths,Percentage of deaths
+Denmark,Week,Deaths,Percentage of deaths
+Estonia,Week,Deaths,Percentage of deaths
+Finland,Week,Deaths,Percentage of deaths
+France,Week,Deaths,Percentage of deaths
+Germany,Week,Deaths,Percentage of deaths
+Greece,Week,Deaths,Percentage of deaths
+Hungary,Week,Deaths,Percentage of deaths
+Iceland,Week,Deaths,Percentage of deaths
+Ireland,Week,Deaths,Percentage of deaths
+Israel,Week,Deaths,Percentage of deaths
+Italy,Week,Deaths,Percentage of deaths
+Japan,Week,Deaths,Percentage of deaths
+Korea,Week,Deaths,Percentage of deaths
+Latvia,Week,Deaths,Percentage of deaths
+Lithuania,Week,Deaths,Percentage of deaths
+Luxembourg,Week,Deaths,Percentage of deaths
+Mexico,Week,Deaths,Percentage of deaths
+New Zealand,Week,Deaths,Percentage of deaths
+Poland,Week,Deaths,Percentage of deaths
+Portugal,Week,Deaths,Percentage of deaths
+Slovak Republic,Week,Deaths,Percentage of deaths
+Slovenia,Week,Deaths,Percentage of deaths
+Spain,Week,Deaths,Percentage of deaths
+Sweden,Week,Deaths,Percentage of deaths
+Switzerland,Week,Deaths,Percentage of deaths
+Türkiye,Week,Deaths,Percentage of deaths
+United Kingdom,Week,Deaths,Percentage of deaths
+United States,Week,Deaths,Percentage of deaths
+Australia,1,0,0
+Austria,1,64,2.7
+Belgium,1,72,2.6
+Canada,1,258,3.6
+Chile,1,158,6.6
+Colombia,1,80,1.5
+Costa Rica,1,19,null
+Czechia,1,58,2
+Denmark,1,70,5.1
+Estonia,1,13,3.3
+Finland,1,132,9.6
+France,1,783,5
+Germany,1,829,3.3
+Greece,1,169,5.6
+Hungary,1,44,1.6
+Iceland,1,null,null
+Ireland,1,59,6.2
+Israel,1,46,4.2
+Italy,1,615,4
+Japan,1,775,null
+Korea,1,195,null
+Latvia,1,31,4.4
+Lithuania,1,0,0
+Luxembourg,1,7,5.1
+Mexico,1,280,null
+New Zealand,1,0,0
+Poland,1,53,0.5
+Portugal,1,61,2.2
+Slovak Republic,1,7,0.5
+Slovenia,1,71,13.2
+Spain,1,202,2
+Sweden,1,398,16.8
+Switzerland,1,23,1.4
+Türkiye,1,0,null
+United Kingdom,1,842,5
+United States,1,3879,5.6
+Australia,2,0,0
+Austria,2,54,2.5
+Belgium,2,58,2.2
+Canada,2,332,4.7
+Chile,2,166,7.4
+Colombia,2,0,0
+Costa Rica,2,19,null
+Czechia,2,39,1.5
+Denmark,2,48,3.7
+Estonia,2,12,2.9
+Finland,2,128,9.6
+France,2,514,3.6
+Germany,2,517,2.3
+Greece,2,206,6.7
+Hungary,2,17,0.6
+Iceland,2,null,null
+Ireland,2,43,4.7
+Israel,2,24,2.3
+Italy,2,568,3.8
+Japan,2,0,null
+Korea,2,0,null
+Latvia,2,26,3.5
+Lithuania,2,0,0
+Luxembourg,2,4,3.9
+Mexico,2,301,null
+New Zealand,2,0,0
+Poland,2,83,0.9
+Portugal,2,58,2.2
+Slovak Republic,2,8,0.7
+Slovenia,2,52,10.3
+Spain,2,178,1.8
+Sweden,2,299,14
+Switzerland,2,14,0.9
+Türkiye,2,0,null
+United Kingdom,2,1060,5.3
+United States,2,3700,5.6
+Australia,3,0,0
+Austria,3,45,2.4
+Belgium,3,27,1.2
+Canada,3,302,4.4
+Chile,3,144,6.2
+Colombia,3,126,2.4
+Costa Rica,3,19,null
+Czechia,3,30,1.2
+Denmark,3,38,3.2
+Estonia,3,8,2.1
+Finland,3,72,5.8
+France,3,403,2.9
+Germany,3,338,1.6
+Greece,3,183,6.2
+Hungary,3,17,0.6
+Iceland,3,null,null
+Ireland,3,40,4.9
+Israel,3,36,3.4
+Italy,3,458,3.1
+Japan,3,0,null
+Korea,3,0,null
+Latvia,3,21,3.3
+Lithuania,3,0,0
+Luxembourg,3,5,5.5
+Mexico,3,261,null
+New Zealand,3,0,0
+Poland,3,39,0.5
+Portugal,3,64,2.4
+Slovak Republic,3,10,0.9
+Slovenia,3,50,9.5
+Spain,3,197,2
+Sweden,3,211,10.6
+Switzerland,3,2,0.1
+Türkiye,3,0,null
+United Kingdom,3,883,4.9
+United States,3,3253,5.1
+Australia,4,0,0
+Austria,4,48,2.7
+Belgium,4,27,1.2
+Canada,4,278,4.2
+Chile,4,124,5.6
+Colombia,4,101,2
+Costa Rica,4,16,null
+Czechia,4,16,0.7
+Denmark,4,19,1.7
+Estonia,4,8,2.4
+Finland,4,64,5.3
+France,4,331,2.4
+Germany,4,331,1.6
+Greece,4,179,6.3
+Hungary,4,9,0.4
+Iceland,4,0,0
+Ireland,4,29,3.8
+Israel,4,26,2.3
+Italy,4,340,2.3
+Japan,4,0,null
+Korea,4,0,null
+Latvia,4,10,1.7
+Lithuania,4,42,5
+Luxembourg,4,3,3.2
+Mexico,4,251,null
+New Zealand,4,0,0
+Poland,4,34,0.4
+Portugal,4,33,1.3
+Slovak Republic,4,4,0.4
+Slovenia,4,32,7.6
+Spain,4,136,1.4
+Sweden,4,145,7.9
+Switzerland,4,8,0.5
+Türkiye,4,0,null
+United Kingdom,4,661,4.1
+United States,4,2915,4.7
+Australia,5,1161,34.5
+Austria,5,47,2.7
+Belgium,5,34,1.4
+Canada,5,252,3.9
+Chile,5,111,4.9
+Colombia,5,58,4.5
+Costa Rica,5,23,null
+Czechia,5,21,0.9
+Denmark,5,22,1.9
+Estonia,5,7,2.2
+Finland,5,45,3.8
+France,5,265,2
+Germany,5,344,1.6
+Greece,5,120,4.3
+Hungary,5,8,0.3
+Iceland,5,null,null
+Ireland,5,15,2.2
+Israel,5,26,2.6
+Italy,5,293,2
+Japan,5,10981,null
+Korea,5,1118,null
+Latvia,5,12,2.1
+Lithuania,5,4,0.5
+Luxembourg,5,2,2.6
+Mexico,5,194,null
+New Zealand,5,146,22.9
+Poland,5,33,0.4
+Portugal,5,27,1
+Slovak Republic,5,5,0.5
+Slovenia,5,11,2.3
+Spain,5,116,1.1
+Sweden,5,105,5.8
+Switzerland,5,7,0.5
+Türkiye,5,0,null
+United Kingdom,5,543,3.6
+United States,5,2648,4.2
+Australia,6,96,3
+Austria,6,37,2.2
+Belgium,6,39,1.7
+Canada,6,226,3.4
+Chile,6,110,4.7
+Colombia,6,32,null
+Costa Rica,6,14,null
+Czechia,6,27,1.2
+Denmark,6,29,2.6
+Estonia,6,7,2.2
+Finland,6,30,2.6
+France,6,172,1.3
+Germany,6,455,2.2
+Greece,6,113,4
+Hungary,6,9,0.3
+Iceland,6,null,null
+Ireland,6,20,2.8
+Israel,6,19,1.8
+Italy,6,282,1.9
+Japan,6,1218,null
+Korea,6,133,null
+Latvia,6,7,1.2
+Lithuania,6,3,0.4
+Luxembourg,6,2,2.1
+Mexico,6,148,null
+New Zealand,6,36,5.7
+Poland,6,31,0.4
+Portugal,6,52,1.8
+Slovak Republic,6,8,0.8
+Slovenia,6,18,4.3
+Spain,6,103,1
+Sweden,6,66,3.8
+Switzerland,6,5,0.4
+Türkiye,6,0,null
+United Kingdom,6,496,3.5
+United States,6,2351,3.7
+Australia,7,89,2.7
+Austria,7,35,2
+Belgium,7,54,2.2
+Canada,7,212,3.3
+Chile,7,82,3.8
+Colombia,7,20,null
+Costa Rica,7,19,null
+Czechia,7,37,1.6
+Denmark,7,28,2.4
+Estonia,7,8,2.4
+Finland,7,35,3
+France,7,180,1.4
+Germany,7,601,2.9
+Greece,7,101,3.5
+Hungary,7,6,0.2
+Iceland,7,null,null
+Ireland,7,18,2.7
+Israel,7,21,2
+Italy,7,307,2
+Japan,7,991,null
+Korea,7,118,null
+Latvia,7,20,3.3
+Lithuania,7,5,0.9
+Luxembourg,7,1,1.2
+Mexico,7,170,null
+New Zealand,7,21,3
+Poland,7,47,0.6
+Portugal,7,57,2.1
+Slovak Republic,7,15,1.4
+Slovenia,7,18,3.9
+Spain,7,85,0.9
+Sweden,7,50,2.9
+Switzerland,7,4,0.3
+Türkiye,7,0,null
+United Kingdom,7,477,3.5
+United States,7,2105,3.4
+Australia,8,90,2.8
+Austria,8,59,3.1
+Belgium,8,57,2.5
+Canada,8,168,2.7
+Chile,8,91,4.3
+Colombia,8,19,null
+Costa Rica,8,16,null
+Czechia,8,47,2.1
+Denmark,8,20,1.7
+Estonia,8,6,2
+Finland,8,30,2.6
+France,8,170,1.3
+Germany,8,599,2.9
+Greece,8,94,3.4
+Hungary,8,11,0.4
+Iceland,8,null,null
+Ireland,8,12,1.8
+Israel,8,26,2.5
+Italy,8,242,1.7
+Japan,8,582,null
+Korea,8,96,null
+Latvia,8,9,1.5
+Lithuania,8,4,0.5
+Luxembourg,8,5,6.1
+Mexico,8,117,null
+New Zealand,8,8,1.2
+Poland,8,42,0.5
+Portugal,8,53,2.1
+Slovak Republic,8,7,0.6
+Slovenia,8,25,5.5
+Spain,8,91,0.9
+Sweden,8,42,2.4
+Switzerland,8,6,0.4
+Türkiye,8,0,null
+United Kingdom,8,476,3.5
+United States,8,2160,3.5
+Australia,9,78,2.4
+Austria,9,64,3.5
+Belgium,9,44,1.9
+Canada,9,165,2.5
+Chile,9,64,2.8
+Colombia,9,14,null
+Costa Rica,9,15,null
+Czechia,9,43,1.9
+Denmark,9,20,1.8
+Estonia,9,6,2
+Finland,9,29,2.6
+France,9,152,1.2
+Germany,9,535,2.5
+Greece,9,96,3.6
+Hungary,9,12,0.4
+Iceland,9,null,null
+Ireland,9,17,2.7
+Israel,9,25,2.3
+Italy,9,204,1.5
+Japan,9,503,null
+Korea,9,73,null
+Latvia,9,17,3.1
+Lithuania,9,3,0.4
+Luxembourg,9,1,1.3
+Mexico,9,98,null
+New Zealand,9,6,0.9
+Poland,9,84,1
+Portugal,9,49,1.9
+Slovak Republic,9,9,0.8
+Slovenia,9,13,3.1
+Spain,9,82,0.9
+Sweden,9,56,3.1
+Switzerland,9,3,0.2
+Türkiye,9,0,null
+United Kingdom,9,566,4.2
+United States,9,1998,3.3
+Australia,10,78,2.3
+Austria,10,60,3.2
+Belgium,10,40,1.7
+Canada,10,161,2.5
+Chile,10,79,3.6
+Colombia,10,10,null
+Costa Rica,10,21,null
+Czechia,10,32,1.4
+Denmark,10,25,2.1
+Estonia,10,3,1
+Finland,10,28,2.6
+France,10,125,1
+Germany,10,572,2.6
+Greece,10,76,3
+Hungary,10,16,0.6
+Iceland,10,null,null
+Ireland,10,10,1.3
+Israel,10,23,2.3
+Italy,10,220,1.6
+Japan,10,428,null
+Korea,10,81,null
+Latvia,10,13,2.4
+Lithuania,10,3,0.4
+Luxembourg,10,1,1.1
+Mexico,10,107,null
+New Zealand,10,12,1.7
+Poland,10,78,0.9
+Portugal,10,42,1.7
+Slovak Republic,10,11,1
+Slovenia,10,16,3.9
+Spain,10,97,1
+Sweden,10,35,1.9
+Switzerland,10,6,0.4
+Türkiye,10,0,null
+United Kingdom,10,605,4.6
+United States,10,1854,3
+Australia,11,88,2.6
+Austria,11,56,3.1
+Belgium,11,57,2.5
+Canada,11,181,2.8
+Chile,11,78,3.5
+Colombia,11,13,null
+Costa Rica,11,25,null
+Czechia,11,66,3
+Denmark,11,31,2.6
+Estonia,11,8,2.7
+Finland,11,35,3.2
+France,11,164,1.3
+Germany,11,626,2.9
+Greece,11,77,3.3
+Hungary,11,11,0.4
+Iceland,11,null,null
+Ireland,11,15,2.1
+Israel,11,32,3.2
+Italy,11,191,1.5
+Japan,11,312,null
+Korea,11,56,null
+Latvia,11,14,2.8
+Lithuania,11,5,0.7
+Luxembourg,11,2,2.1
+Mexico,11,74,null
+New Zealand,11,26,4
+Poland,11,106,1.3
+Portugal,11,57,2.4
+Slovak Republic,11,4,0.4
+Slovenia,11,23,5.7
+Spain,11,123,1.4
+Sweden,11,41,2.3
+Switzerland,11,6,0.4
+Türkiye,11,0,null
+United Kingdom,11,619,4.5
+United States,11,1767,2.9
+Australia,12,93,2.8
+Austria,12,50,2.8
+Belgium,12,54,2.4
+Canada,12,151,2.4
+Chile,12,103,4.6
+Colombia,12,13,null
+Costa Rica,12,18,null
+Czechia,12,51,2.3
+Denmark,12,40,3.5
+Estonia,12,8,2.8
+Finland,12,35,3.3
+France,12,172,1.4
+Germany,12,545,2.6
+Greece,12,66,2.7
+Hungary,12,10,0.4
+Iceland,12,null,null
+Ireland,12,14,2.1
+Israel,12,22,2.2
+Italy,12,189,1.5
+Japan,12,236,null
+Korea,12,52,null
+Latvia,12,11,2
+Lithuania,12,4,0.5
+Luxembourg,12,6,7.9
+Mexico,12,111,null
+New Zealand,12,76,11.3
+Poland,12,109,1.3
+Portugal,12,45,2
+Slovak Republic,12,8,0.7
+Slovenia,12,27,6.1
+Spain,12,95,1.1
+Sweden,12,54,3.2
+Switzerland,12,10,0.7
+Türkiye,12,0,null
+United Kingdom,12,703,5.1
+United States,12,1669,2.7
+Australia,13,103,3.1
+Austria,13,45,2.7
+Belgium,13,31,1.4
+Canada,13,131,2.1
+Chile,13,-3432,-158.5
+Colombia,13,13,null
+Costa Rica,13,17,null
+Czechia,13,42,1.9
+Denmark,13,49,4.4
+Estonia,13,6,1.9
+Finland,13,47,4.1
+France,13,210,1.8
+Germany,13,431,2.1
+Greece,13,50,2
+Hungary,13,15,0.6
+Iceland,13,null,null
+Ireland,13,17,2.7
+Israel,13,24,2.7
+Italy,13,190,1.6
+Japan,13,206,null
+Korea,13,58,null
+Latvia,13,17,3.5
+Lithuania,13,2,0.3
+Luxembourg,13,null,null
+Mexico,13,96,null
+New Zealand,13,25,3.5
+Poland,13,116,1.5
+Portugal,13,44,2
+Slovak Republic,13,5,0.5
+Slovenia,13,17,4.4
+Spain,13,84,1
+Sweden,13,47,2.7
+Switzerland,13,9,0.7
+Türkiye,13,0,null
+United Kingdom,13,730,5.6
+United States,13,1450,2.4
+Australia,14,123,3.8
+Austria,14,31,1.8
+Belgium,14,36,1.7
+Canada,14,147,2.4
+Chile,14,92,4.3
+Colombia,14,12,null
+Costa Rica,14,0,null
+Czechia,14,30,1.4
+Denmark,14,42,3.6
+Estonia,14,8,2.8
+Finland,14,61,5.1
+France,14,188,1.6
+Germany,14,278,1.4
+Greece,14,49,2.2
+Hungary,14,8,0.3
+Iceland,14,null,null
+Ireland,14,17,2.5
+Israel,14,16,1.6
+Italy,14,144,1.2
+Japan,14,143,null
+Korea,14,51,null
+Latvia,14,16,3.2
+Lithuania,14,3,0.4
+Luxembourg,14,null,null
+Mexico,14,84,null
+New Zealand,14,0,0
+Poland,14,62,0.8
+Portugal,14,30,1.4
+Slovak Republic,14,4,0.4
+Slovenia,14,32,8.2
+Spain,14,86,1.1
+Sweden,14,51,3
+Switzerland,14,8,0.6
+Türkiye,14,0,null
+United Kingdom,14,595,5.1
+United States,14,1373,2.3
+Australia,15,131,3.8
+Austria,15,31,1.8
+Belgium,15,17,0.8
+Canada,15,146,2.3
+Chile,15,105,4.8
+Colombia,15,8,null
+Costa Rica,15,0,null
+Czechia,15,22,1
+Denmark,15,51,4.5
+Estonia,15,7,2.3
+Finland,15,76,6.5
+France,15,167,1.4
+Germany,15,304,1.5
+Greece,15,46,1.9
+Hungary,15,11,0.4
+Iceland,15,null,null
+Ireland,15,11,1.6
+Israel,15,22,2.3
+Italy,15,175,1.4
+Japan,15,139,null
+Korea,15,44,null
+Latvia,15,17,3.1
+Lithuania,15,3,0.4
+Luxembourg,15,null,null
+Mexico,15,69,null
+New Zealand,15,29,4.3
+Poland,15,68,0.9
+Portugal,15,36,1.7
+Slovak Republic,15,5,0.5
+Slovenia,15,20,5.3
+Spain,15,80,1
+Sweden,15,55,3.1
+Switzerland,15,3,0.2
+Türkiye,15,0,null
+United Kingdom,15,547,4.8
+United States,15,1221,2
+Australia,16,146,4.1
+Austria,16,38,2.2
+Belgium,16,26,1.3
+Canada,16,119,1.9
+Chile,16,76,3.3
+Colombia,16,8,null
+Costa Rica,16,13,null
+Czechia,16,23,1.1
+Denmark,16,30,2.6
+Estonia,16,14,4.2
+Finland,16,92,7.5
+France,16,282,2.3
+Germany,16,231,1.2
+Greece,16,47,2
+Hungary,16,6,0.2
+Iceland,16,null,null
+Ireland,16,21,3.2
+Israel,16,25,2.6
+Italy,16,201,1.6
+Japan,16,141,null
+Korea,16,51,null
+Latvia,16,8,1.4
+Lithuania,16,2,0.3
+Luxembourg,16,null,null
+Mexico,16,73,null
+New Zealand,16,0,0
+Poland,16,38,0.5
+Portugal,16,39,1.8
+Slovak Republic,16,6,0.6
+Slovenia,16,23,5.7
+Spain,16,112,1.4
+Sweden,16,70,3.9
+Switzerland,16,6,0.5
+Türkiye,16,0,null
+United Kingdom,16,615,4.4
+United States,16,1197,2
+Australia,17,155,4.4
+Austria,17,24,1.5
+Belgium,17,16,0.8
+Canada,17,150,2.4
+Chile,17,61,2.6
+Colombia,17,7,null
+Costa Rica,17,12,null
+Czechia,17,15,0.7
+Denmark,17,38,3.4
+Estonia,17,9,2.8
+Finland,17,106,9.3
+France,17,252,2.1
+Germany,17,162,0.8
+Greece,17,61,2.6
+Hungary,17,8,0.3
+Iceland,17,null,null
+Ireland,17,27,4
+Israel,17,19,2.1
+Italy,17,201,1.7
+Japan,17,166,null
+Korea,17,60,null
+Latvia,17,12,2.2
+Lithuania,17,1,0.1
+Luxembourg,17,null,null
+Mexico,17,72,null
+New Zealand,17,20,3
+Poland,17,35,0.5
+Portugal,17,34,1.5
+Slovak Republic,17,2,0.2
+Slovenia,17,20,5.2
+Spain,17,128,1.6
+Sweden,17,79,4.5
+Switzerland,17,6,0.4
+Türkiye,17,0,null
+United Kingdom,17,532,3.9
+United States,17,1028,1.8
+Australia,18,173,4.9
+Austria,18,22,1.4
+Belgium,18,16,0.8
+Canada,18,141,2.3
+Chile,18,50,2.2
+Colombia,18,9,null
+Costa Rica,18,11,null
+Czechia,18,11,0.5
+Denmark,18,28,2.6
+Estonia,18,1,0.3
+Finland,18,85,7.5
+France,18,239,2
+Germany,18,167,0.9
+Greece,18,55,2.3
+Hungary,18,4,0.2
+Iceland,18,null,null
+Ireland,18,11,1.7
+Israel,18,12,1.4
+Italy,18,210,1.8
+Japan,18,112,null
+Korea,18,47,null
+Latvia,18,12,2.3
+Lithuania,18,2,0.3
+Luxembourg,18,null,null
+Mexico,18,54,null
+New Zealand,18,56,8.5
+Poland,18,8,0.1
+Portugal,18,50,2.4
+Slovak Republic,18,3,0.3
+Slovenia,18,20,5.1
+Spain,18,98,1.3
+Sweden,18,74,4.5
+Switzerland,18,5,0.4
+Türkiye,18,0,null
+United Kingdom,18,367,3.2
+United States,18,951,1.6
+Australia,19,173,4.6
+Austria,19,11,0.7
+Belgium,19,11,0.5
+Canada,19,120,2
+Chile,19,24,1
+Colombia,19,5,null
+Costa Rica,19,4,null
+Czechia,19,9,0.5
+Denmark,19,48,4.2
+Estonia,19,3,1
+Finland,19,97,8.5
+France,19,160,1.4
+Germany,19,109,0.6
+Greece,19,56,2.5
+Hungary,19,4,0.2
+Iceland,19,null,null
+Ireland,19,28,4.2
+Israel,19,7,0.8
+Italy,19,168,1.5
+Japan,19,40,null
+Korea,19,76,null
+Latvia,19,4,0.8
+Lithuania,19,1,0.1
+Luxembourg,19,null,null
+Mexico,19,38,null
+New Zealand,19,0,0
+Poland,19,22,0.3
+Portugal,19,24,1.2
+Slovak Republic,19,1,0.1
+Slovenia,19,18,4.5
+Spain,19,102,1.4
+Sweden,19,66,4.2
+Switzerland,19,12,1
+Türkiye,19,0,null
+United Kingdom,19,353,3
+United States,19,839,1.5
+Australia,20,170,4.5
+Austria,20,14,0.9
+Belgium,20,9,0.4
+Canada,20,0,0
+Chile,20,23,0.9
+Colombia,20,0,null
+Costa Rica,20,0,null
+Czechia,20,6,0.3
+Denmark,20,14,1.3
+Estonia,20,3,1
+Finland,20,92,8.3
+France,20,134,1.2
+Germany,20,85,0.5
+Greece,20,56,2.5
+Hungary,20,5,0.2
+Iceland,20,null,null
+Ireland,20,20,3.2
+Israel,20,16,1.8
+Italy,20,128,1.2
+Japan,20,0,null
+Korea,20,77,null
+Latvia,20,9,1.8
+Lithuania,20,4,0.6
+Luxembourg,20,null,null
+Mexico,20,53,null
+New Zealand,20,101,13.4
+Poland,20,11,0.1
+Portugal,20,42,2
+Slovak Republic,20,1,0.1
+Slovenia,20,7,1.9
+Spain,20,100,1.3
+Sweden,20,62,3.8
+Switzerland,20,4,0.3
+Türkiye,20,0,null
+United Kingdom,20,358,2.7
+United States,20,759,1.3
+Australia,21,213,5.6
+Austria,21,10,0.6
+Belgium,21,5,0.3
+Canada,21,0,0
+Chile,21,17,0.7
+Colombia,21,0,null
+Costa Rica,21,0,null
+Czechia,21,7,0.4
+Denmark,21,13,1.3
+Estonia,21,2,0.7
+Finland,21,64,5.7
+France,21,149,1.3
+Germany,21,72,0.4
+Greece,21,50,2.2
+Hungary,21,3,0.1
+Iceland,21,null,null
+Ireland,21,11,1.8
+Israel,21,7,0.8
+Italy,21,123,1
+Japan,21,0,null
+Korea,21,67,null
+Latvia,21,5,1.1
+Lithuania,21,2,0.3
+Luxembourg,21,null,null
+Mexico,21,50,null
+New Zealand,21,49,6.5
+Poland,21,13,0.2
+Portugal,21,36,1.7
+Slovak Republic,21,1,0.1
+Slovenia,21,9,2.2
+Spain,21,99,1.3
+Sweden,21,48,3.2
+Switzerland,21,2,0.2
+Türkiye,21,0,null
+United Kingdom,21,282,2.3
+United States,21,742,1.3
+Australia,22,232,5.9
+Austria,22,9,0.6
+Belgium,22,5,0.3
+Canada,22,0,0
+Chile,22,17,0.7
+Colombia,22,0,null
+Costa Rica,22,0,null
+Czechia,22,1,0.1
+Denmark,22,9,0.9
+Estonia,22,2,0.7
+Finland,22,65,5.9
+France,22,112,1
+Germany,22,55,0.3
+Greece,22,44,2
+Hungary,22,1,0
+Iceland,22,null,null
+Ireland,22,17,2.7
+Israel,22,9,1
+Italy,22,102,0.9
+Japan,22,0,null
+Korea,22,73,null
+Latvia,22,4,0.8
+Lithuania,22,3,0.4
+Luxembourg,22,null,null
+Mexico,22,37,null
+New Zealand,22,0,0
+Poland,22,8,0.1
+Portugal,22,46,2.2
+Slovak Republic,22,0,0
+Slovenia,22,6,1.6
+Spain,22,98,1.3
+Sweden,22,37,2.4
+Switzerland,22,2,0.2
+Türkiye,22,0,null
+United Kingdom,22,209,2.1
+United States,22,697,1.2
+Australia,23,226,6.1
+Austria,23,7,0.5
+Belgium,23,3,0.1
+Canada,23,0,0
+Chile,23,15,0.6
+Colombia,23,0,null
+Costa Rica,23,0,null
+Czechia,23,1,0.1
+Denmark,23,8,0.8
+Estonia,23,2,0.6
+Finland,23,48,4.3
+France,23,106,0.9
+Germany,23,32,0.2
+Greece,23,39,1.7
+Hungary,23,2,0.1
+Iceland,23,null,null
+Ireland,23,13,2.2
+Israel,23,8,1
+Italy,23,67,0.6
+Japan,23,0,null
+Korea,23,66,null
+Latvia,23,10,2.2
+Lithuania,23,1,0.2
+Luxembourg,23,null,null
+Mexico,23,40,null
+New Zealand,23,96,12.8
+Poland,23,5,0.1
+Portugal,23,40,1.9
+Slovak Republic,23,0,0
+Slovenia,23,7,2
+Spain,23,89,1.2
+Sweden,23,44,2.8
+Switzerland,23,2,0.2
+Türkiye,23,0,null
+United Kingdom,23,230,1.9
+United States,23,633,1.1
+Australia,24,183,5
+Austria,24,5,0.3
+Belgium,24,7,0.3
+Canada,24,0,0
+Chile,24,12,0.5
+Colombia,24,0,null
+Costa Rica,24,1,null
+Czechia,24,2,0.1
+Denmark,24,10,1
+Estonia,24,0,0
+Finland,24,48,4.2
+France,24,67,0.6
+Germany,24,30,0.2
+Greece,24,20,1
+Hungary,24,null,null
+Iceland,24,null,null
+Ireland,24,11,1.7
+Israel,24,6,0.8
+Italy,24,69,0.6
+Japan,24,0,null
+Korea,24,67,null
+Latvia,24,3,0.6
+Lithuania,24,1,0.1
+Luxembourg,24,null,null
+Mexico,24,34,null
+New Zealand,24,39,4.9
+Poland,24,1,0
+Portugal,24,45,2.2
+Slovak Republic,24,0,0
+Slovenia,24,6,1.6
+Spain,24,65,0.9
+Sweden,24,29,1.9
+Switzerland,24,1,0.1
+Türkiye,24,0,null
+United Kingdom,24,174,1.4
+United States,24,613,1.1
+Australia,25,59,1.5
+Austria,25,5,0.3
+Belgium,25,2,0.1
+Canada,25,0,0
+Chile,25,10,0.4
+Colombia,25,0,null
+Costa Rica,25,0,null
+Czechia,25,1,0
+Denmark,25,2,0.2
+Estonia,25,1,0.3
+Finland,25,36,3.4
+France,25,68,0.6
+Germany,25,15,0.1
+Greece,25,20,0.9
+Hungary,25,1,0
+Iceland,25,null,null
+Ireland,25,9,1.5
+Israel,25,3,0.4
+Italy,25,57,0.5
+Japan,25,0,null
+Korea,25,57,null
+Latvia,25,2,0.4
+Lithuania,25,0,0
+Luxembourg,25,null,null
+Mexico,25,33,null
+New Zealand,25,0,0
+Poland,25,1,0
+Portugal,25,26,1.3
+Slovak Republic,25,1,0.1
+Slovenia,25,10,2.5
+Spain,25,42,0.6
+Sweden,25,24,1.5
+Switzerland,25,1,0.1
+Türkiye,25,0,null
+United Kingdom,25,174,1.5
+United States,25,582,1
+Australia,26,0,0
+Austria,26,null,null
+Belgium,26,1,0.1
+Canada,26,0,0
+Chile,26,3,0.1
+Colombia,26,0,null
+Costa Rica,26,0,null
+Czechia,26,0,0
+Denmark,26,null,null
+Estonia,26,0,0
+Finland,26,46,4.2
+France,26,null,null
+Germany,26,8,0
+Greece,26,18,0.8
+Hungary,26,1,0
+Iceland,26,null,null
+Ireland,26,6,1
+Israel,26,6,0.7
+Italy,26,34,0.3
+Japan,26,0,null
+Korea,26,54,null
+Latvia,26,2,0.4
+Lithuania,26,0,0
+Luxembourg,26,null,null
+Mexico,26,32,null
+New Zealand,26,61,8.3
+Poland,26,2,0
+Portugal,26,27,1.3
+Slovak Republic,26,0,0
+Slovenia,26,2,0.5
+Spain,26,11,0.1
+Sweden,26,23,1.5
+Switzerland,26,0,0
+Türkiye,26,0,null
+United Kingdom,26,142,1.2
+United States,26,544,1
+Australia,27,0,0
+Austria,27,null,null
+Belgium,27,null,null
+Canada,27,0,0
+Chile,27,5,0.2
+Colombia,27,0,null
+Costa Rica,27,0,null
+Czechia,27,0,0
+Denmark,27,7,0.7
+Estonia,27,0,0
+Finland,27,23,2.3
+France,27,null,null
+Germany,27,null,null
+Greece,27,16,0.7
+Hungary,27,1,0
+Iceland,27,null,null
+Ireland,27,9,1.4
+Israel,27,6,0.7
+Italy,27,27,0.2
+Japan,27,0,null
+Korea,27,0,null
+Latvia,27,1,0.2
+Lithuania,27,0,0
+Luxembourg,27,null,null
+Mexico,27,23,null
+New Zealand,27,21,2.7
+Poland,27,3,0
+Portugal,27,30,1.6
+Slovak Republic,27,0,0
+Slovenia,27,2,0.5
+Spain,27,null,null
+Sweden,27,28,1.8
+Switzerland,27,1,0.1
+Türkiye,27,0,null
+United Kingdom,27,109,1
+United States,27,491,0.9
+Australia,28,-76,-2
+Austria,28,null,null
+Belgium,28,null,null
+Canada,28,0,0
+Chile,28,8,0.3
+Colombia,28,0,null
+Costa Rica,28,0,null
+Czechia,28,2,0.1
+Denmark,28,3,0.3
+Estonia,28,1,0.4
+Finland,28,18,1.7
+France,28,null,null
+Germany,28,null,null
+Greece,28,17,0.7
+Hungary,28,null,null
+Iceland,28,null,null
+Ireland,28,2,0.3
+Israel,28,4,0.5
+Italy,28,39,0.3
+Japan,28,0,null
+Korea,28,88,null
+Latvia,28,1,0.2
+Lithuania,28,0,0
+Luxembourg,28,null,null
+Mexico,28,24,null
+New Zealand,28,13,1.7
+Poland,28,2,0
+Portugal,28,23,1.2
+Slovak Republic,28,0,0
+Slovenia,28,3,0.7
+Spain,28,null,null
+Sweden,28,12,0.8
+Switzerland,28,0,0
+Türkiye,28,0,null
+United Kingdom,28,81,0.7
+United States,28,507,0.9
+Australia,29,85,2.3
+Austria,29,null,null
+Belgium,29,null,null
+Canada,29,0,0
+Chile,29,11,0.4
+Colombia,29,0,null
+Costa Rica,29,1,null
+Czechia,29,1,0.1
+Denmark,29,1,0.1
+Estonia,29,1,0.3
+Finland,29,25,2.4
+France,29,null,null
+Germany,29,null,null
+Greece,29,17,0.6
+Hungary,29,1,0
+Iceland,29,null,null
+Ireland,29,9,1.5
+Israel,29,6,0.7
+Italy,29,21,0.2
+Japan,29,0,null
+Korea,29,57,null
+Latvia,29,0,0
+Lithuania,29,0,0
+Luxembourg,29,null,null
+Mexico,29,21,null
+New Zealand,29,16,2.1
+Poland,29,0,0
+Portugal,29,31,1.6
+Slovak Republic,29,0,0
+Slovenia,29,1,0.3
+Spain,29,null,null
+Sweden,29,21,1.4
+Switzerland,29,1,0.1
+Türkiye,29,0,null
+United Kingdom,29,83,0.8
+United States,29,540,1
+Australia,30,60,1.6
+Austria,30,null,null
+Belgium,30,null,null
+Canada,30,0,0
+Chile,30,2,0.1
+Colombia,30,0,null
+Costa Rica,30,0,null
+Czechia,30,0,0
+Denmark,30,5,0.5
+Estonia,30,null,null
+Finland,30,11,1.2
+France,30,null,null
+Germany,30,null,null
+Greece,30,26,0.9
+Hungary,30,1,0
+Iceland,30,null,null
+Ireland,30,9,1.5
+Israel,30,8,1
+Italy,30,31,0.2
+Japan,30,0,null
+Korea,30,97,null
+Latvia,30,1,0.2
+Lithuania,30,0,0
+Luxembourg,30,null,null
+Mexico,30,34,null
+New Zealand,30,31,4.4
+Poland,30,3,0
+Portugal,30,37,1.9
+Slovak Republic,30,0,0
+Slovenia,30,1,0.3
+Spain,30,null,null
+Sweden,30,14,0.9
+Switzerland,30,1,0.1
+Türkiye,30,0,null
+United Kingdom,30,71,0.6
+United States,30,548,1
+Australia,31,67,1.8
+Austria,31,null,null
+Belgium,31,null,null
+Canada,31,0,0
+Chile,31,4,0.2
+Colombia,31,0,null
+Costa Rica,31,0,null
+Czechia,31,0,0
+Denmark,31,6,0.6
+Estonia,31,1,0.4
+Finland,31,13,1.3
+France,31,null,null
+Germany,31,null,null
+Greece,31,27,1.1
+Hungary,31,1,0
+Iceland,31,null,null
+Ireland,31,7,1.1
+Israel,31,10,1.1
+Italy,31,36,0.3
+Japan,31,0,null
+Korea,31,98,null
+Latvia,31,1,0.2
+Lithuania,31,1,0.2
+Luxembourg,31,null,null
+Mexico,31,31,null
+New Zealand,31,10,1.3
+Poland,31,0,0
+Portugal,31,45,2.2
+Slovak Republic,31,0,0
+Slovenia,31,2,0.6
+Spain,31,null,null
+Sweden,31,7,0.5
+Switzerland,31,2,0.2
+Türkiye,31,0,null
+United Kingdom,31,80,0.7
+United States,31,670,1.2
+Australia,32,0,0
+Austria,32,null,null
+Belgium,32,null,null
+Canada,32,21,0.4
+Chile,32,6,0.3
+Colombia,32,0,null
+Costa Rica,32,0,null
+Czechia,32,0,0
+Denmark,32,6,0.6
+Estonia,32,0,0
+Finland,32,9,0.8
+France,32,null,null
+Germany,32,null,null
+Greece,32,21,1
+Hungary,32,null,null
+Iceland,32,null,null
+Ireland,32,15,2.5
+Israel,32,17,1.9
+Italy,32,41,0.4
+Japan,32,0,null
+Korea,32,0,null
+Latvia,32,3,0.6
+Lithuania,32,0,0
+Luxembourg,32,null,null
+Mexico,32,33,null
+New Zealand,32,20,2.8
+Poland,32,0,0
+Portugal,32,33,1.5
+Slovak Republic,32,0,0
+Slovenia,32,1,0.3
+Spain,32,null,null
+Sweden,32,12,0.8
+Switzerland,32,3,0.2
+Türkiye,32,0,null
+United Kingdom,32,133,1.2
+United States,32,753,1.4
+Australia,33,56,1.5
+Austria,33,null,null
+Belgium,33,null,null
+Canada,33,20,0.3
+Chile,33,6,0.3
+Colombia,33,0,null
+Costa Rica,33,0,null
+Czechia,33,2,0.1
+Denmark,33,12,1.2
+Estonia,33,0,0
+Finland,33,15,1.5
+France,33,null,null
+Germany,33,null,null
+Greece,33,37,1.6
+Hungary,33,1,0
+Iceland,33,null,null
+Ireland,33,15,2.3
+Israel,33,9,1.1
+Italy,33,49,0.4
+Japan,33,0,null
+Korea,33,146,null
+Latvia,33,1,0.2
+Lithuania,33,0,0
+Luxembourg,33,null,null
+Mexico,33,39,null
+New Zealand,33,0,0
+Poland,33,2,0
+Portugal,33,53,2.6
+Slovak Republic,33,0,0
+Slovenia,33,3,0.8
+Spain,33,null,null
+Sweden,33,22,1.4
+Switzerland,33,0,0
+Türkiye,33,0,null
+United Kingdom,33,153,1.3
+United States,33,922,1.7
+Australia,34,53,1.5
+Austria,34,null,null
+Belgium,34,null,null
+Canada,34,25,0.4
+Chile,34,4,0.2
+Colombia,34,0,null
+Costa Rica,34,0,null
+Czechia,34,3,0.1
+Denmark,34,7,0.7
+Estonia,34,0,0
+Finland,34,12,1.1
+France,34,null,null
+Germany,34,null,null
+Greece,34,43,1.6
+Hungary,34,null,null
+Iceland,34,null,null
+Ireland,34,23,3.5
+Israel,34,10,1.2
+Italy,34,71,0.5
+Japan,34,0,null
+Korea,34,255,null
+Latvia,34,0,0
+Lithuania,34,1,0.2
+Luxembourg,34,null,null
+Mexico,34,50,null
+New Zealand,34,34,4.1
+Poland,34,1,0
+Portugal,34,73,3.2
+Slovak Republic,34,0,0
+Slovenia,34,0,0
+Spain,34,null,null
+Sweden,34,19,1.2
+Switzerland,34,2,0.1
+Türkiye,34,0,null
+United Kingdom,34,240,2.1
+United States,34,1063,1.9
+Australia,35,39,1.1
+Austria,35,null,null
+Belgium,35,null,null
+Canada,35,50,0.8
+Chile,35,7,0.3
+Colombia,35,0,null
+Costa Rica,35,0,null
+Czechia,35,3,0.2
+Denmark,35,10,1
+Estonia,35,0,0
+Finland,35,18,1.8
+France,35,null,null
+Germany,35,null,null
+Greece,35,39,1.7
+Hungary,35,null,null
+Iceland,35,null,null
+Ireland,35,21,3.3
+Israel,35,9,1.1
+Italy,35,86,0.8
+Japan,35,0,null
+Korea,35,0,null
+Latvia,35,0,0
+Lithuania,35,3,0.5
+Luxembourg,35,null,null
+Mexico,35,38,null
+New Zealand,35,0,0
+Poland,35,2,0
+Portugal,35,54,2.6
+Slovak Republic,35,0,0
+Slovenia,35,3,0.9
+Spain,35,null,null
+Sweden,35,20,1.4
+Switzerland,35,3,0.2
+Türkiye,35,0,null
+United Kingdom,35,180,1.9
+United States,35,1189,2.2
+Australia,36,40,1.2
+Austria,36,null,null
+Belgium,36,null,null
+Canada,36,60,1
+Chile,36,10,0.4
+Colombia,36,0,null
+Costa Rica,36,0,null
+Czechia,36,5,0.3
+Denmark,36,18,1.6
+Estonia,36,0,0
+Finland,36,17,1.5
+France,36,null,null
+Germany,36,null,null
+Greece,36,39,1.8
+Hungary,36,3,0.1
+Iceland,36,null,null
+Ireland,36,11,1.7
+Israel,36,16,1.9
+Italy,36,117,1
+Japan,36,0,null
+Korea,36,122,null
+Latvia,36,1,0.2
+Lithuania,36,0,0
+Luxembourg,36,null,null
+Mexico,36,51,null
+New Zealand,36,11,1.4
+Poland,36,2,0
+Portugal,36,56,2.7
+Slovak Republic,36,0,0
+Slovenia,36,2,0.6
+Spain,36,null,null
+Sweden,36,28,1.7
+Switzerland,36,1,0.1
+Türkiye,36,0,null
+United Kingdom,36,259,2.2
+United States,36,1312,2.3
+Australia,37,38,1.1
+Austria,37,null,null
+Belgium,37,null,null
+Canada,37,56,1
+Chile,37,8,0.4
+Colombia,37,0,null
+Costa Rica,37,0,null
+Czechia,37,6,0.3
+Denmark,37,14,1.4
+Estonia,37,0,0
+Finland,37,36,3.3
+France,37,null,null
+Germany,37,null,null
+Greece,37,44,2
+Hungary,37,1,0
+Iceland,37,null,null
+Ireland,37,12,1.9
+Israel,37,10,1.2
+Italy,37,139,1.2
+Japan,37,0,null
+Korea,37,0,null
+Latvia,37,2,0.4
+Lithuania,37,0,0
+Luxembourg,37,null,null
+Mexico,37,35,null
+New Zealand,37,15,2
+Poland,37,3,0
+Portugal,37,60,2.9
+Slovak Republic,37,1,0.1
+Slovenia,37,7,2
+Spain,37,null,null
+Sweden,37,41,2.7
+Switzerland,37,4,0.3
+Türkiye,37,0,null
+United Kingdom,37,290,2.5
+United States,37,1407,2.5
+Australia,38,37,1.1
+Austria,38,null,null
+Belgium,38,null,null
+Canada,38,65,1.1
+Chile,38,16,2.6
+Colombia,38,0,null
+Costa Rica,38,0,null
+Czechia,38,9,0.4
+Denmark,38,10,1
+Estonia,38,1,0.4
+Finland,38,12,1.1
+France,38,null,null
+Germany,38,null,null
+Greece,38,44,1.9
+Hungary,38,5,0.2
+Iceland,38,null,null
+Ireland,38,12,1.9
+Israel,38,9,1
+Italy,38,140,1.3
+Japan,38,0,null
+Korea,38,0,null
+Latvia,38,3,0.6
+Lithuania,38,1,0.1
+Luxembourg,38,null,null
+Mexico,38,40,null
+New Zealand,38,20,2.5
+Poland,38,2,0
+Portugal,38,68,3.3
+Slovak Republic,38,3,0.3
+Slovenia,38,4,1
+Spain,38,null,null
+Sweden,38,25,1.6
+Switzerland,38,2,0.2
+Türkiye,38,0,null
+United Kingdom,38,306,2.6
+United States,38,1416,2.5
+Australia,39,33,1
+Austria,39,null,null
+Belgium,39,null,null
+Canada,39,77,1.3
+Chile,39,25,null
+Colombia,39,0,null
+Costa Rica,39,0,null
+Czechia,39,9,0.5
+Denmark,39,16,1.5
+Estonia,39,0,0
+Finland,39,null,null
+France,39,null,null
+Germany,39,null,null
+Greece,39,56,2.6
+Hungary,39,3,0.1
+Iceland,39,null,null
+Ireland,39,8,1.3
+Israel,39,10,1.1
+Italy,39,143,1.3
+Japan,39,0,null
+Korea,39,0,null
+Latvia,39,4,0.8
+Lithuania,39,1,0.1
+Luxembourg,39,null,null
+Mexico,39,42,null
+New Zealand,39,18,2.5
+Poland,39,7,0.1
+Portugal,39,42,2
+Slovak Republic,39,1,0.1
+Slovenia,39,8,2.2
+Spain,39,null,null
+Sweden,39,38,2.4
+Switzerland,39,4,0.3
+Türkiye,39,0,null
+United Kingdom,39,274,2.4
+United States,39,1453,2.6
+Australia,40,78,2.3
+Austria,40,null,null
+Belgium,40,null,null
+Canada,40,101,1.6
+Chile,40,27,null
+Colombia,40,0,null
+Costa Rica,40,0,null
+Czechia,40,16,0.8
+Denmark,40,19,1.8
+Estonia,40,0,0
+Finland,40,null,null
+France,40,null,null
+Germany,40,null,null
+Greece,40,56,2.6
+Hungary,40,4,0.2
+Iceland,40,null,null
+Ireland,40,17,2.4
+Israel,40,0,0
+Italy,40,182,1.6
+Japan,40,0,null
+Korea,40,0,null
+Latvia,40,5,1
+Lithuania,40,3,0.5
+Luxembourg,40,null,null
+Mexico,40,28,null
+New Zealand,40,14,1.9
+Poland,40,1,0
+Portugal,40,37,1.8
+Slovak Republic,40,1,0.1
+Slovenia,40,9,2.3
+Spain,40,null,null
+Sweden,40,34,2.1
+Switzerland,40,4,0.3
+Türkiye,40,0,null
+United Kingdom,40,298,2.6
+United States,40,1400,2.5
+Australia,41,45,1.3
+Austria,41,null,null
+Belgium,41,null,null
+Canada,41,79,1.3
+Chile,41,34,null
+Colombia,41,0,null
+Costa Rica,41,0,null
+Czechia,41,17,0.8
+Denmark,41,24,2.2
+Estonia,41,0,0
+Finland,41,null,null
+France,41,null,null
+Germany,41,null,null
+Greece,41,56,2.7
+Hungary,41,3,0.1
+Iceland,41,null,null
+Ireland,41,12,1.8
+Israel,41,1,0.1
+Italy,41,195,1.7
+Japan,41,0,null
+Korea,41,0,null
+Latvia,41,2,0.4
+Lithuania,41,3,0.4
+Luxembourg,41,null,null
+Mexico,41,25,null
+New Zealand,41,15,2
+Poland,41,2,0
+Portugal,41,53,2.5
+Slovak Republic,41,1,0.1
+Slovenia,41,21,5.3
+Spain,41,null,null
+Sweden,41,51,2.8
+Switzerland,41,5,0.4
+Türkiye,41,0,null
+United Kingdom,41,407,3.4
+United States,41,1312,2.3
+Australia,42,52,1.6
+Austria,42,null,null
+Belgium,42,null,null
+Canada,42,95,1.5
+Chile,42,52,null
+Colombia,42,0,null
+Costa Rica,42,0,null
+Czechia,42,18,0.8
+Denmark,42,32,3
+Estonia,42,1,0.3
+Finland,42,null,null
+France,42,null,null
+Germany,42,null,null
+Greece,42,54,2.4
+Hungary,42,9,0.4
+Iceland,42,null,null
+Ireland,42,14,1.9
+Israel,42,5,0.5
+Italy,42,194,1.7
+Japan,42,0,null
+Korea,42,0,null
+Latvia,42,6,1.1
+Lithuania,42,3,0.4
+Luxembourg,42,null,null
+Mexico,42,16,null
+New Zealand,42,40,5.3
+Poland,42,8,0.1
+Portugal,42,40,2
+Slovak Republic,42,5,0.5
+Slovenia,42,24,5.6
+Spain,42,null,null
+Sweden,42,52,3
+Switzerland,42,6,0.4
+Türkiye,42,0,null
+United Kingdom,42,344,2.9
+United States,42,1391,2.4
+Australia,43,72,2.2
+Austria,43,null,null
+Belgium,43,null,null
+Canada,43,92,1.6
+Chile,43,37,null
+Colombia,43,0,null
+Costa Rica,43,0,null
+Czechia,43,18,0.8
+Denmark,43,47,4.2
+Estonia,43,3,0.9
+Finland,43,null,null
+France,43,null,null
+Germany,43,null,null
+Greece,43,73,3.2
+Hungary,43,7,0.3
+Iceland,43,null,null
+Ireland,43,15,2.2
+Israel,43,4,0.4
+Italy,43,160,1.4
+Japan,43,0,null
+Korea,43,0,null
+Latvia,43,11,2
+Lithuania,43,0,0
+Luxembourg,43,null,null
+Mexico,43,10,null
+New Zealand,43,0,0
+Poland,43,21,0.3
+Portugal,43,28,1.3
+Slovak Republic,43,1,0.1
+Slovenia,43,17,4
+Spain,43,null,null
+Sweden,43,87,4.8
+Switzerland,43,4,0.3
+Türkiye,43,0,null
+United Kingdom,43,364,3.1
+United States,43,1287,2.2
+Australia,44,51,1.5
+Austria,44,null,null
+Belgium,44,null,null
+Canada,44,77,1.2
+Chile,44,56,null
+Colombia,44,0,null
+Costa Rica,44,0,null
+Czechia,44,37,1.7
+Denmark,44,37,3.1
+Estonia,44,6,1.9
+Finland,44,null,null
+France,44,null,null
+Germany,44,null,null
+Greece,44,62,2.8
+Hungary,44,10,0.4
+Iceland,44,null,null
+Ireland,44,6,0.9
+Israel,44,0,0
+Italy,44,114,1
+Japan,44,0,null
+Korea,44,0,null
+Latvia,44,7,1.2
+Lithuania,44,4,0.5
+Luxembourg,44,null,null
+Mexico,44,15,null
+New Zealand,44,29,3.9
+Poland,44,9,0.1
+Portugal,44,20,0.9
+Slovak Republic,44,2,0.2
+Slovenia,44,23,5.5
+Spain,44,null,null
+Sweden,44,101,5.2
+Switzerland,44,4,0.3
+Türkiye,44,0,null
+United Kingdom,44,373,3
+United States,44,1245,2.2
+Australia,45,0,0
+Austria,45,null,null
+Belgium,45,null,null
+Canada,45,88,1.4
+Chile,45,46,null
+Colombia,45,0,null
+Costa Rica,45,0,null
+Czechia,45,26,1.2
+Denmark,45,40,3.6
+Estonia,45,2,0.6
+Finland,45,null,null
+France,45,null,null
+Germany,45,null,null
+Greece,45,55,2.5
+Hungary,45,13,0.5
+Iceland,45,null,null
+Ireland,45,7,1
+Israel,45,0,0
+Italy,45,186,1.5
+Japan,45,0,null
+Korea,45,0,null
+Latvia,45,11,2.2
+Lithuania,45,4,0.5
+Luxembourg,45,null,null
+Mexico,45,8,null
+New Zealand,45,19,2.7
+Poland,45,26,0.3
+Portugal,45,15,0.7
+Slovak Republic,45,3,0.3
+Slovenia,45,26,6.5
+Spain,45,null,null
+Sweden,45,167,9
+Switzerland,45,10,0.7
+Türkiye,45,0,null
+United Kingdom,45,370,2.8
+United States,45,1389,2.3
+Australia,46,204,5.9
+Austria,46,null,null
+Belgium,46,null,null
+Canada,46,94,null
+Chile,46,57,null
+Colombia,46,0,null
+Costa Rica,46,0,null
+Czechia,46,37,1.6
+Denmark,46,19,1.7
+Estonia,46,5,1.5
+Finland,46,null,null
+France,46,null,null
+Germany,46,null,null
+Greece,46,28,1.3
+Hungary,46,11,0.4
+Iceland,46,null,null
+Ireland,46,3,0.4
+Israel,46,0,0
+Italy,46,176,1.4
+Japan,46,0,null
+Korea,46,0,null
+Latvia,46,17,3
+Lithuania,46,2,0.3
+Luxembourg,46,null,null
+Mexico,46,6,null
+New Zealand,46,38,5.4
+Poland,46,24,0.3
+Portugal,46,26,1.2
+Slovak Republic,46,2,0.2
+Slovenia,46,22,5.2
+Spain,46,null,null
+Sweden,46,160,8.2
+Switzerland,46,17,1.1
+Türkiye,46,0,null
+United Kingdom,46,292,2.3
+United States,46,1425,2.4
+Australia,47,89,2.7
+Austria,47,null,null
+Belgium,47,null,null
+Canada,47,84,null
+Chile,47,57,null
+Colombia,47,0,null
+Costa Rica,47,0,null
+Czechia,47,27,1.2
+Denmark,47,14,1.2
+Estonia,47,1,0.3
+Finland,47,null,null
+France,47,null,null
+Germany,47,null,null
+Greece,47,45,1.9
+Hungary,47,null,null
+Iceland,47,null,null
+Ireland,47,0,0
+Israel,47,0,0
+Italy,47,23,0.2
+Japan,47,0,null
+Korea,47,0,null
+Latvia,47,18,3.1
+Lithuania,47,4,0.5
+Luxembourg,47,null,null
+Mexico,47,9,null
+New Zealand,47,20,2.7
+Poland,47,64,0.8
+Portugal,47,19,0.9
+Slovak Republic,47,1,0.1
+Slovenia,47,2,0.4
+Spain,47,null,null
+Sweden,47,1,0
+Switzerland,47,17,1.1
+Türkiye,47,0,null
+United Kingdom,47,217,1.7
+United States,47,1420,2.4
+Australia,48,152,null
+Austria,48,null,null
+Belgium,48,null,null
+Canada,48,88,null
+Chile,48,48,null
+Colombia,48,0,null
+Costa Rica,48,0,null
+Czechia,48,null,null
+Denmark,48,null,null
+Estonia,48,null,null
+Finland,48,null,null
+France,48,null,null
+Germany,48,null,null
+Greece,48,null,null
+Hungary,48,null,null
+Iceland,48,null,null
+Ireland,48,null,null
+Israel,48,0,0
+Italy,48,null,null
+Japan,48,0,null
+Korea,48,0,null
+Latvia,48,null,null
+Lithuania,48,null,null
+Luxembourg,48,null,null
+Mexico,48,9,null
+New Zealand,48,27,3.5
+Poland,48,null,null
+Portugal,48,null,null
+Slovak Republic,48,null,null
+Slovenia,48,null,null
+Spain,48,null,null
+Sweden,48,null,null
+Switzerland,48,16,1
+Türkiye,48,0,null
+United Kingdom,48,216,1.7
+United States,48,1721,2.8
+Australia,49,172,null
+Austria,49,null,null
+Belgium,49,null,null
+Canada,49,54,null
+Chile,49,48,null
+Colombia,49,0,null
+Costa Rica,49,0,null
+Czechia,49,null,null
+Denmark,49,null,null
+Estonia,49,null,null
+Finland,49,null,null
+France,49,null,null
+Germany,49,null,null
+Greece,49,null,null
+Hungary,49,null,null
+Iceland,49,null,null
+Ireland,49,null,null
+Israel,49,0,0
+Italy,49,null,null
+Japan,49,0,null
+Korea,49,0,null
+Latvia,49,null,null
+Lithuania,49,null,null
+Luxembourg,49,null,null
+Mexico,49,2,null
+New Zealand,49,20,2.7
+Poland,49,null,null
+Portugal,49,null,null
+Slovak Republic,49,null,null
+Slovenia,49,null,null
+Spain,49,null,null
+Sweden,49,null,null
+Switzerland,49,17,1.1
+Türkiye,49,0,null
+United Kingdom,49,212,1.6
+United States,49,1786,2.9
+Australia,50,92,null
+Austria,50,null,null
+Belgium,50,null,null
+Canada,50,44,null
+Chile,50,42,null
+Colombia,50,0,null
+Costa Rica,50,0,null
+Czechia,50,null,null
+Denmark,50,null,null
+Estonia,50,null,null
+Finland,50,null,null
+France,50,null,null
+Germany,50,null,null
+Greece,50,null,null
+Hungary,50,null,null
+Iceland,50,null,null
+Ireland,50,null,null
+Israel,50,0,0
+Italy,50,null,null
+Japan,50,0,null
+Korea,50,0,null
+Latvia,50,null,null
+Lithuania,50,null,null
+Luxembourg,50,null,null
+Mexico,50,8,null
+New Zealand,50,27,3.8
+Poland,50,null,null
+Portugal,50,null,null
+Slovak Republic,50,null,null
+Slovenia,50,null,null
+Spain,50,null,null
+Sweden,50,null,null
+Switzerland,50,15,1
+Türkiye,50,0,null
+United Kingdom,50,270,2
+United States,50,1838,3
+Australia,51,64,null
+Austria,51,null,null
+Belgium,51,null,null
+Canada,51,36,null
+Chile,51,32,null
+Colombia,51,0,null
+Costa Rica,51,0,null
+Czechia,51,null,null
+Denmark,51,null,null
+Estonia,51,null,null
+Finland,51,null,null
+France,51,null,null
+Germany,51,null,null
+Greece,51,null,null
+Hungary,51,null,null
+Iceland,51,null,null
+Ireland,51,null,null
+Israel,51,0,0
+Italy,51,null,null
+Japan,51,0,null
+Korea,51,0,null
+Latvia,51,null,null
+Lithuania,51,null,null
+Luxembourg,51,null,null
+Mexico,51,6,null
+New Zealand,51,27,3.9
+Poland,51,null,null
+Portugal,51,null,null
+Slovak Republic,51,null,null
+Slovenia,51,null,null
+Spain,51,null,null
+Sweden,51,null,null
+Switzerland,51,9,0.6
+Türkiye,51,0,null
+United Kingdom,51,329,2.2
+United States,51,1927,3.1
+Australia,52,71,null
+Austria,52,null,null
+Belgium,52,null,null
+Canada,52,33,null
+Chile,52,24,null
+Colombia,52,0,null
+Costa Rica,52,0,null
+Czechia,52,null,null
+Denmark,52,null,null
+Estonia,52,null,null
+Finland,52,null,null
+France,52,null,null
+Germany,52,null,null
+Greece,52,null,null
+Hungary,52,null,null
+Iceland,52,null,null
+Ireland,52,null,null
+Israel,52,0,0
+Italy,52,null,null
+Japan,52,0,null
+Korea,52,0,null
+Latvia,52,null,null
+Lithuania,52,null,null
+Luxembourg,52,null,null
+Mexico,52,3,null
+New Zealand,52,0,0
+Poland,52,null,null
+Portugal,52,null,null
+Slovak Republic,52,null,null
+Slovenia,52,null,null
+Spain,52,null,null
+Sweden,52,null,null
+Switzerland,52,1,0.1
+Türkiye,52,0,null
+United Kingdom,52,219,2.5
+United States,52,2210,3.5
+Australia,53,63,null
+Austria,53,null,null
+Belgium,53,null,null
+Canada,53,15,null
+Chile,53,16,null
+Colombia,53,0,null
+Costa Rica,53,0,null
+Czechia,53,null,null
+Denmark,53,null,null
+Estonia,53,null,null
+Finland,53,null,null
+France,53,null,null
+Germany,53,null,null
+Greece,53,null,null
+Hungary,53,null,null
+Iceland,53,null,null
+Ireland,53,null,null
+Israel,53,0,0
+Italy,53,null,null
+Japan,53,0,null
+Korea,53,0,null
+Latvia,53,null,null
+Lithuania,53,null,null
+Luxembourg,53,null,null
+Mexico,53,0,null
+New Zealand,53,0,0
+Poland,53,null,null
+Portugal,53,null,null
+Slovak Republic,53,null,null
+Slovenia,53,null,null
+Spain,53,null,null
+Sweden,53,null,null
+Switzerland,53,0,0
+Türkiye,53,0,null
+United Kingdom,53,null,null
+United States,53,2467,3.7
+Australia,54,60,null
+Austria,54,null,null
+Belgium,54,null,null
+Canada,54,1,null
+Chile,54,20,null
+Colombia,54,0,null
+Costa Rica,54,0,null
+Czechia,54,null,null
+Denmark,54,null,null
+Estonia,54,null,null
+Finland,54,null,null
+France,54,null,null
+Germany,54,null,null
+Greece,54,null,null
+Hungary,54,null,null
+Iceland,54,null,null
+Ireland,54,null,null
+Israel,54,0,0
+Italy,54,null,null
+Japan,54,0,null
+Korea,54,0,null
+Latvia,54,null,null
+Lithuania,54,null,null
+Luxembourg,54,null,null
+Mexico,54,0,null
+New Zealand,54,22,3.3
+Poland,54,null,null
+Portugal,54,null,null
+Slovak Republic,54,null,null
+Slovenia,54,null,null
+Spain,54,null,null
+Sweden,54,null,null
+Switzerland,54,0,0
+Türkiye,54,0,null
+United Kingdom,54,null,null
+United States,54,2559,3.8
+Australia,55,137,null
+Austria,55,null,null
+Belgium,55,null,null
+Canada,55,0,null
+Chile,55,20,null
+Colombia,55,0,null
+Costa Rica,55,0,null
+Czechia,55,null,null
+Denmark,55,null,null
+Estonia,55,null,null
+Finland,55,null,null
+France,55,null,null
+Germany,55,null,null
+Greece,55,null,null
+Hungary,55,null,null
+Iceland,55,null,null
+Ireland,55,null,null
+Israel,55,0,0
+Italy,55,null,null
+Japan,55,0,null
+Korea,55,0,null
+Latvia,55,null,null
+Lithuania,55,null,null
+Luxembourg,55,null,null
+Mexico,55,0,null
+New Zealand,55,77,11.2
+Poland,55,null,null
+Portugal,55,null,null
+Slovak Republic,55,null,null
+Slovenia,55,null,null
+Spain,55,null,null
+Sweden,55,null,null
+Switzerland,55,0,0
+Türkiye,55,0,null
+United Kingdom,55,null,null
 United States,55,2330,3.5

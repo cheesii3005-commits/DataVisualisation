@@ -54,12 +54,14 @@ def transform_and_write_data(filename, output_filename):
             country = country_names[j // 2]
 
             # Extract death and rate values (assuming odd-indexed elements are values)
-            death = row_data[j] if j < len(row_data) else ''  # Handle potential missing value
+            death = ''
+            if j < len(row_data):
+                death = row_data[j] if row_data[j] else 'null'  # Handle potential missing value
 
             # Extract rate value (assuming two elements after country)
             rate = ''
             if j + 1 < len(row_data):
-                rate = row_data[j + 1] if row_data[j + 1] else ''  # Handle potential missing value
+                rate = row_data[j + 1] if row_data[j + 1] else 'null'  # Handle potential missing value
 
             # Add week, death, and rate to the transformed data
             data_dict = {}

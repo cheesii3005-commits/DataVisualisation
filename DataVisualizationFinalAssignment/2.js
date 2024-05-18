@@ -1,3 +1,7 @@
+// global var
+var type = "bar"
+
+
 function handleHoverEffect(element, hoverFill, oriFill){
   //pre-append the title element
   element.append("title")
@@ -42,17 +46,17 @@ function handleHoverEffect(element, hoverFill, oriFill){
 
 //Debug1
 function MapChart(sliderValue){
-    var sliderValue = sliderValue;
-    var width = 500;
-    var height = 450;
+  var sliderValue = sliderValue;
+  var width = 500;
+  var height = 450;
 
 
-    var hoverFill = "orange"
+  var hoverFill = "orange"
 
-    var projection = d3.geoMercator()
-                        .translate([width/2, height/2])
-                        .scale(48)
-                        .center([10, 54]); 
+  var projection = d3.geoMercator()
+                      .translate([width/2, height/2])
+                      .scale(48)
+                      .center([10, 54]); 
                   
   var path = d3.geoPath()
                 .projection(projection);
@@ -73,7 +77,7 @@ function MapChart(sliderValue){
             d3.json("place.json")
              .then(function(json) {
 
-               // Merge data
+               // merge data
               for (var i = 0; i < filteredData.length; i++) {
                 var Country = filteredData[i].Country; 
                 var Week = filteredData[i].Week;
@@ -96,35 +100,40 @@ function MapChart(sliderValue){
               }
 
               var color = d3.scaleQuantize()
-              .range(["#feebe2",  // Lightest color
-                       "#fcc5c0",
-                       "#fa9fb5",
-                       "#f070a6",
-                       "#e64c8c",
-                       "#ce2369",
-                       "#b71d4f",
-                       "#9f1636",
-                       "#de2730"   // Darkest color
-             ])
-             .domain([
-               d3.min(filteredData, function(d) { 
-                 return +d.Deaths; 
-               }),
-               d3.max(filteredData, function(d) { 
-                 return +d.Deaths; 
-               })
-             ]); 
-
-              function oriFill(d){
-              var value = d.properties.deaths;
-                          if (value) {
-                              return color(value);
-                          } else if (value == 0){
-                              return "#fff"; // white for 0
-                          } else {
-                              return "#ccc"; // Default color if no data available
-                          }
-}
+              .range(["#feebe2",  // lightest color
+                      "#fcc5c0",
+                      "#fa9fb5",
+                      "#f070a6",
+                      "#e64c8c",
+                      "#ce2369",
+                      "#b71d4f",
+                      "#9f1636",
+                      "#de2730"   // darkest color
+              ])
+              .domain([
+                d3.min(filteredData.filter(function(d) { return d.Deaths !== ''; }), function(d) { 
+                  return +d.Deaths; 
+                }),
+                d3.max(filteredData.filter(function(d) { return d.Deaths !== ''; }), function(d) { 
+                  return +d.Deaths; 
+                })
+              ]);
+            
+            function oriFill(d) {
+              var value = d.properties ? d.properties.deaths : undefined; // Handle missing properties
+              if (value !== undefined) {
+                if (value === 0) {
+                  return "#fff"; // white for 0
+                } else if (value === '') {
+                  return "#aaa"; // default color for empty string
+                } else {
+                  return color(value);
+                }
+              } else {
+                return "#ccc";
+              }
+            }
+            
 
               svg.selectAll("path")
                 .data(json.features)
@@ -156,7 +165,7 @@ function MapChart(sliderValue){
             
   //Debug2    
   var clickFunction = function(event, d) {
-  
+
     var selected = !d.properties.selected;
     d.properties.selected = selected;
   
@@ -165,20 +174,65 @@ function MapChart(sliderValue){
         return selected ? "#FF69B4" : "orange";
       });
   
-      var selectedCountries = getSelectedCountries();
-
-      let selection = d3.select("#dot-plot");
-      
-      if (selection.empty()) {
-        console.log("Selection is empty");
-      } else {
-        console.log("Selection found");
-        selection.selectAll("*").remove();
-        BarChart(selectedCountries);
-      }
-      
-    
+    var selectedCountries = getSelectedCountries();
+  
+    if (selected) {
+      // clear the chart area before redrawing
+      d3.select("#dot-plot").selectAll("*").remove();
+      showChart(selectedCountries, type);
+    } else {
+      // country is being deselected (selected is false)
+    }
   };  
+}
+
+function showChart(selectedCountries, chartType) {
+
+  // Clear the chart area before redrawing
+  d3.select("#dot-plot").selectAll("*").remove();
+
+  chartType = type
+
+  // Call the appropriate chart function based on chartType
+  switch (chartType) {
+    case "bar":
+      BarChart(selectedCountries);
+      break;
+    case "area":
+      AreaChart(selectedCountries);
+      break;
+    // Add additional cases for other chart types
+    default:
+      console.log("Unsupported chart type:", chartType);
+      break;
+  }
+}
+
+
+function callBar(event, d) {
+  
+  var selectedCountries = getSelectedCountries();
+
+  if(selectedCountries){
+    d3.select("#dot-plot").selectAll("*").remove();
+    type = "bar"
+    showChart(selectedCountries, type);
+  } else {
+    console.log("No countries selected");
+  }
+}
+
+function callArea(event, d) {
+  
+  var selectedCountries = getSelectedCountries();
+
+  if(selectedCountries){
+    d3.select("#dot-plot").selectAll("*").remove();
+    type = "area"
+    showChart(selectedCountries, type);
+  } else {
+    console.log("No countries selected");
+  }
 }
 
 //___________________________________________________________//
@@ -266,36 +320,21 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
-    var barsEnter = svg.selectAll(".bar")
-      .data(filteredData)
-      .enter();
-
-    // enter transition
-    barsEnter.append("rect")
-      .attr("class", "bar")
-      .attr("x", function(d) { return xScale(d.Week); }) 
-      .attr("y", h - padding) 
-      .attr("width", xScale.bandwidth())
-      .attr("height", 0) 
-      .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
-      .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
-
-    barsEnter.transition()
-      .duration(1000) 
-      .attr("y", function(d) { return yScale(d.Deaths); })
-      .attr("height", function(d) { return h - padding - yScale(d.Deaths); }); 
-
     svg.selectAll(".bar")
       .data(filteredData)
       .enter()
       .append("rect")
-      .attr("class", "bar")
-      .attr("x", function(d) { return xScale(d.Week); }) 
-      .attr("y", function(d) { return yScale(d.Deaths); })
-      .attr("width", xScale.bandwidth())
-      .attr("height", function(d) { return h - padding - yScale(d.Deaths); })
-      .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
-      .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
+        .attr("class", "bar")
+        .attr("x", function(d) { return xScale(d.Week); }) 
+        .attr("y", h - padding)  // Initial y at bottom
+        .attr("width", xScale.bandwidth())
+        .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
+        .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
+        .transition()
+        .duration(1000)
+        .ease(d3.easeCubicInOut)
+        .attr("y", function(d) { return yScale(d.Deaths); }) 
+        .attr("height", function(d) { return h - padding - yScale(d.Deaths); });
 
     svg.append("g")
       .attr("class", "axis")
@@ -317,6 +356,10 @@ function AreaChart(data) {
   var padding = 30;
   var duration = 500;
 
+
+  //try to work on this tmr (can ask ai how to get hover position from mouse)
+  var bisect = d3.bisector(function(d) { return d.x; }).left;
+
   data.then(function(filteredData) {
 
     console.log(filteredData); 
@@ -326,6 +369,40 @@ function AreaChart(data) {
       .attr("height", h);
 
     var defs = svg.append("defs");
+
+    var defs = svg.append("defs");
+
+    var focus = svg
+    .append('g')
+    .append('circle')
+      .style("fill", "none")
+      .attr("stroke", "black")
+      .attr('r', 8.5)
+      .style("opacity", 0)
+
+  // Create the text that travels along the curve of chart
+    var focusText = svg
+      .append('g')
+      .append('text')
+        .style("opacity", 0)
+        .attr("text-anchor", "left")
+        .attr("alignment-baseline", "middle")
+
+    var gradient = defs.append("linearGradient")
+      .attr("id", "lineGradient")
+      .attr("x1", "0%")
+      .attr("y1", "100%")
+      .attr("x2", "0%")
+      .attr("y2", "0%");
+
+    gradient.append("stop")
+      .attr("offset", "0%")
+      .attr("style", "stop-color: #f53beb;");
+
+    gradient.append("stop")
+      .attr("offset", "100%")
+      .attr("style", "stop-color: #4318a8;");
+
 
     var gradient = defs.append("linearGradient")
       .attr("id", "areaGradient")
@@ -373,6 +450,7 @@ function AreaChart(data) {
         .datum(filteredData)
         .attr("class", "line")
         .attr("d", line)
+        .attr("stroke", "url(#lineGradient)")
         .style("opacity", 0)
         .transition()
         .delay(duration)
@@ -400,12 +478,43 @@ function AreaChart(data) {
       .attr("class", "axis")
       .attr("transform", "translate("+ padding + ",0)")
       .call(yAxis);
+
+      svg
+      .append('rect')
+      .style("fill", "none")
+      .style("pointer-events", "all")
+      .attr('width', w)
+      .attr('height', h)
+      .on('mouseover', mouseover)
+      .on('mousemove', mousemove)
+      .on('mouseout', mouseout);
+  
+  
+    // What happens when the mouse move -> show the annotations at the right positions.
+    function mouseover() {
+      focus.style("opacity", 1)
+      focusText.style("opacity",1)
+    }
+  
+    function mousemove() {
+      // recover coordinate we need
+      var x0 = x.invert(d3.mouse(this)[0]);
+      var i = bisect(data, x0, 1);
+      selectedData = data[i]
+      focus
+        .attr("cx", x(selectedData.x))
+        .attr("cy", y(selectedData.y))
+      focusText
+        .html("x:" + selectedData.x + "  -  " + "y:" + selectedData.y)
+        .attr("x", x(selectedData.x)+15)
+        .attr("y", y(selectedData.y))
+      }
+    function mouseout() {
+      focus.style("opacity", 0)
+      focusText.style("opacity", 0)
+    }
   });
 }
-
-
-
-
 
 //___________________________________________________________//
 //Interface Function//

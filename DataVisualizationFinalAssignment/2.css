@@ -78,8 +78,7 @@ html {
   }
 
   .line {
-    stroke: #6f00ff; 
-    stroke-width: 0.7px; 
+    stroke-width: 2px; 
     fill: none;
   }
   
