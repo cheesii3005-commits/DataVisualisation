@@ -359,7 +359,7 @@ function AreaChart(data) {
 
   //try to work on this tmr (can ask ai how to get hover position from mouse)
   //reference: https://d3-graph-gallery.com/graph/line_cursor.html
-  var bisect = d3.bisector(function(d) { return d.x; }).left;
+  var bisect = d3.bisector(function(d) { return d.Week; }).left;
 
   data.then(function(filteredData) {
 
@@ -381,7 +381,7 @@ function AreaChart(data) {
       .attr('r', 8.5)
       .style("opacity", 0)
 
-  // Create the text that travels along the curve of chart
+  //Create the text that travels along the curve of chart
     var focusText = svg
       .append('g')
       .append('text')
@@ -481,14 +481,44 @@ function AreaChart(data) {
       .attr("transform", "translate("+ padding + ",0)")
       .call(yAxis);
 
-      svg
+    svg
       .append('rect')
       .style("fill", "none")
       .style("pointer-events", "all")
       .attr('width', w)
       .attr('height', h)
       .on('mouseover', mouseover)
-      .on('mousemove', mousemove)
+      .on('mousemove', function(event) {
+        var x0 = xScale.invert(d3.pointer(event)[0]);
+        var i = bisect(filteredData, x0, 0);
+        var selectedData = filteredData[i]; // Access data point using index
+        console.log(selectedData)
+
+        if(selectedData.Deaths !== "" && selectedData.Week !== undefined){
+          focus
+            .attr("stroke", "black")
+            .attr("cx", xScale(selectedData.Week)) 
+            .attr("cy", yScale(selectedData.Deaths)); 
+          focusText
+            .html("Week: " + selectedData.Week + " - Deaths: " + selectedData.Deaths)
+            .attr("fill", "black")
+            .attr("x", xScale(selectedData.Week) + 15)
+            .attr("y", yScale(selectedData.Deaths));
+        } else if (selectedData.Week === undefined) {
+          focusText
+            .html("Week out of range")
+        } else if (selectedData.Deaths === "" || selectedData.Deaths === undefined) {
+          focus
+            .attr("stroke", "grey")
+            .attr("cx", xScale(selectedData.Week)) 
+            .attr("cy", yScale(selectedData.Deaths)); 
+          focusText
+            .html("Week: " + selectedData.Week + " - Deaths: Missing")
+            .attr("fill", "grey")
+            .attr("x", xScale(selectedData.Week) + 15)
+            .attr("y", yScale(selectedData.Deaths));
+        }
+      })
       .on('mouseout', mouseout);
   
   
@@ -498,19 +528,6 @@ function AreaChart(data) {
       focusText.style("opacity",1)
     }
   
-    function mousemove() {
-      // recover coordinate we need
-      var x0 = x.invert(d3.mouse(this)[0]);
-      var i = bisect(data, x0, 1);
-      selectedData = data[i]
-      focus
-        .attr("cx", x(selectedData.x))
-        .attr("cy", y(selectedData.y))
-      focusText
-        .html("x:" + selectedData.x + "  -  " + "y:" + selectedData.y)
-        .attr("x", x(selectedData.x)+15)
-        .attr("y", y(selectedData.y))
-      }
     function mouseout() {
       focus.style("opacity", 0)
       focusText.style("opacity", 0)
