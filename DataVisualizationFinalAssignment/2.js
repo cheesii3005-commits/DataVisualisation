@@ -501,7 +501,15 @@ function AreaChart(data) {
           focus
             .transition()
             .duration(40)
-            .style("fill", function() { return "rgb(0,0," + Math.round(selectedData.Deaths) + ")"})
+            .style("fill", function() { 
+              var deathRange = d3.extent(filteredData, function(d) { return parseFloat(d.Deaths); });  //extent = min max value
+
+              var deathRatio = (selectedData.Deaths - deathRange[0]) / (deathRange[1] - deathRange[0]); 
+
+              var blueValue = Math.round(deathRatio * 255); 
+              
+              return "rgb(0, 0, " + blueValue + ")"; 
+            })
             .attr("cx", xScale(selectedData.Week)) 
             .attr("cy", yScale(selectedData.Deaths)); 
           focusText
