@@ -119,6 +119,9 @@ function MapChart(sliderValue){
                 })
               ]);
             
+
+            // Note: Just found out that this is not working yet, need to be the sum of every data
+            // Look at Australia
             function oriFill(d) {
               var value = d.properties ? d.properties.deaths : undefined; // Handle missing properties
               if (value !== undefined) {
@@ -283,7 +286,7 @@ function BarChart(data) {
   var svg = d3.select("#dot-plot");
   var w = parseInt(svg.style('width'));
   var h = parseInt(svg.style('height'));
-  var padding = 30;
+  var padding = 40;
 
   var hoverFill = "orange";
 
@@ -500,7 +503,7 @@ function AreaChart(data) {
         if(selectedData.Deaths !== "" && selectedData.Week !== undefined){
           focus
             .transition()
-            .duration(40)
+            .duration(50)
             .style("fill", function() { 
               var deathRange = d3.extent(filteredData, function(d) { return parseFloat(d.Deaths); });  //extent = min max value
 
@@ -515,7 +518,7 @@ function AreaChart(data) {
           focusText
             .html("Week: " + selectedData.Week + " - Deaths: " + selectedData.Deaths)
             .transition()
-            .duration(40)
+            .duration(50)
             .attr("fill", "black")
             .attr("x", xScale(selectedData.Week) + 15)
             .attr("y", yScale(selectedData.Deaths));
