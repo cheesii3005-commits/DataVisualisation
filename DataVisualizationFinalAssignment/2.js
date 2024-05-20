@@ -7,7 +7,7 @@ function handleHoverEffect(element, hoverFill, oriFill){
   element.append("title")
       .attr("fill", "transparent")
       .text(function(d){
-          return "Death number: " + d.Deaths;
+          return "Death number: " + (d.Deaths === '' ? "Missing" : d.Deaths);
       });
 
   element
@@ -309,7 +309,7 @@ function BarChart(data) {
       .padding(0.1);
 
     var xAxis = d3.axisBottom()
-      .ticks(10)
+      .ticks(11)
       .scale(xScale);
 
     yScale = d3.scaleLinear()
@@ -329,12 +329,15 @@ function BarChart(data) {
         .attr("y", h - padding)  // Initial y at bottom
         .attr("width", xScale.bandwidth())
         .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
-        .call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
         .transition()
         .duration(1000)
         .ease(d3.easeCubicInOut)
-        .attr("y", function(d) { return yScale(d.Deaths); }) 
-        .attr("height", function(d) { return h - padding - yScale(d.Deaths); });
+        .attr("opacity", function(d) { return d.Deaths === '' ? 0.5 : 1})
+        .attr("y", function(d) { return yScale(d.Deaths === '' ? d3.max(filteredData, function(d) { return parseFloat(d.Deaths); }) : d.Deaths); }) 
+        .attr("height", function(d) { return d.Deaths === '' ? h - padding - yScale(d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })) : h - padding - yScale(d.Deaths); })
+        .on('end', function(d) {
+          d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
+        });
 
     svg.append("g")
       .attr("class", "axis")
@@ -376,8 +379,8 @@ function AreaChart(data) {
     var focus = svg
     .append('g')
     .append('circle')
-      .style("fill", "none")
-      .attr("stroke", "black")
+      .style("fill", "purple")
+      //.style("z-index", 100)
       .attr('r', 8.5)
       .style("opacity", 0)
 
@@ -496,11 +499,15 @@ function AreaChart(data) {
 
         if(selectedData.Deaths !== "" && selectedData.Week !== undefined){
           focus
-            .attr("stroke", "black")
+            .transition()
+            .duration(40)
+            .style("fill", function() { return "rgb(0,0," + Math.round(selectedData.Deaths) + ")"})
             .attr("cx", xScale(selectedData.Week)) 
             .attr("cy", yScale(selectedData.Deaths)); 
           focusText
             .html("Week: " + selectedData.Week + " - Deaths: " + selectedData.Deaths)
+            .transition()
+            .duration(40)
             .attr("fill", "black")
             .attr("x", xScale(selectedData.Week) + 15)
             .attr("y", yScale(selectedData.Deaths));
@@ -509,11 +516,15 @@ function AreaChart(data) {
             .html("Week out of range")
         } else if (selectedData.Deaths === "" || selectedData.Deaths === undefined) {
           focus
-            .attr("stroke", "grey")
+            .transition()
+            .duration(40)
+            .style("fill", "grey")
             .attr("cx", xScale(selectedData.Week)) 
             .attr("cy", yScale(selectedData.Deaths)); 
           focusText
             .html("Week: " + selectedData.Week + " - Deaths: Missing")
+            .transition()
+            .duration(40)
             .attr("fill", "grey")
             .attr("x", xScale(selectedData.Week) + 15)
             .attr("y", yScale(selectedData.Deaths));
@@ -524,7 +535,7 @@ function AreaChart(data) {
   
     // What happens when the mouse move -> show the annotations at the right positions.
     function mouseover() {
-      focus.style("opacity", 1)
+      focus.style("opacity", 0.8)
       focusText.style("opacity",1)
     }
   
