@@ -87,13 +87,14 @@ function MapChart(sliderValue){
 
                 for (var j = 0; j < json.features.length; j++)  
                 {
-                  json.features[i].properties.hoverEnabled = true;
                   var jsonCountry = json.features[j].properties.sovereignt;
-                  if (Country == jsonCountry) {
+                  if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
                     json.features[j].properties.week = Week;
                     json.features[j].properties.deaths = Deaths;
                     json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;  
                     break;
+                  } else {
+                    console.log(Country)
                   }
                 }
                 
@@ -111,43 +112,31 @@ function MapChart(sliderValue){
                       "#de2730"   // darkest color
               ])
               .domain([
-                d3.min(filteredData.filter(function(d) { return d.Deaths !== ''; }), function(d) { 
-                  return +d.Deaths; 
+                d3.min(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) { 
+                  return +d.properties.deaths; 
                 }),
-                d3.max(filteredData.filter(function(d) { return d.Deaths !== ''; }), function(d) { 
-                  return +d.Deaths; 
+                d3.max(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) { 
+                  return +d.properties.deaths; 
                 })
               ]);
-            
 
-            // Note: Just found out that this is not working yet, need to be the sum of every data
+            // Note: Just found out that this is not working yet
             // Look at Australia
-            // May remove parameter so it directly access the data
-            function oriFill(data) {
-              console.log(data);
-              var value = d.properties ? d.properties.deaths : undefined; // Handle missing properties
-              if (value !== undefined) {
-                if (value === 0) {
-                  return "#fff"; // white for 0
-                } else if (value === '') {
-                  return "#aaa"; // default color for empty string
-                } else {
-                  return color(value);
-                }
-              } else {
-                return "#ccc";
-              }
-            }
             
+            function oriFill(d) {
+              var matchingData = filteredData.find(function(f) {
+                return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+              });
+            
+              return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000"; // change to ddd after, put 0 now for debug 
+            }
 
               svg.selectAll("path")
                 .data(json.features)
                 .enter()
                 .append("path")
                 .attr("d", path)
-                .attr("fill", function(d){
-                  return oriFill(d);
-                })
+                .attr("fill", oriFill)
                 .on("click", clickFunction)
                 .on("mouseover", function(event, d) {
                   if (d.properties.selected) return; 
@@ -155,15 +144,19 @@ function MapChart(sliderValue){
                                   .duration(50)
                                   .ease(d3.easeCubicInOut)
                                   .attr("fill", hoverFill);
+
+                  d3.select(this).append("title")
+                          .attr("fill", "transparent")
+                          .text(function(d){
+                              return "Country: " + (d.properties.sovereignt);
+                          });
                 })
                 .on("mouseout", function(event, d) {
                   if (d.properties.selected) return; 
                   d3.select(this).transition()
                                   .duration(250)
                                   .ease(d3.easeCubicInOut)
-                                  .attr("fill", function(d){
-                                    return oriFill(d)
-                                  });
+                                  .attr("fill", oriFill);
                 });
               });
             }); 
@@ -222,8 +215,14 @@ function callBar(event, d) {
     d3.select("#dot-plot").selectAll("*").remove();
     type = "bar"
     showChart(selectedCountries, type);
+    console.log(selectedCountries.length)
   } else {
     console.log("No countries selected");
+  }
+
+  if (selectedCountries.length === undefined) { //doesn't work
+    console.log("0");
+    d3.selectAll(".axis").remove();
   }
 }
 
@@ -233,6 +232,7 @@ function callArea(event, d) {
 
   if(selectedCountries){
     d3.select("#dot-plot").selectAll("*").remove();
+    d3.select(".domain").remove();
     type = "area"
     showChart(selectedCountries, type);
   } else {
@@ -482,12 +482,13 @@ function AreaChart(data) {
 
     svg.append("g")
       .attr("transform", "translate(0,"+ (h - padding) + ")")
-      .call(xAxis)
+      .call(xAxis);
 
     svg.append("g")
       .attr("class", "axis")
       .attr("transform", "translate("+ padding + ",0)")
-      .call(yAxis);
+      .call(yAxis)
+      .select(".domain").remove();
 
     svg
       .append('rect')
@@ -504,8 +505,6 @@ function AreaChart(data) {
 
         if(selectedData.Deaths !== "" && selectedData.Week !== undefined){
           focus
-            .transition()
-            .duration(50)
             .style("fill", function() { 
               var deathRange = d3.extent(filteredData, function(d) { return parseFloat(d.Deaths); });  //extent = min max value
 

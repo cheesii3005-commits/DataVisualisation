@@ -19,7 +19,7 @@ Ireland,1,59,6.2
 Israel,1,46,4.2
 Italy,1,615,4
 Japan,1,775,
-Korea,1,195,
+South Korea,1,195,
 Latvia,1,31,4.4
 Lithuania,1,0,0
 Luxembourg,1,7,5.1
@@ -27,14 +27,14 @@ Mexico,1,280,
 New Zealand,1,0,0
 Poland,1,53,0.5
 Portugal,1,61,2.2
-Slovak Republic,1,7,0.5
+Slovakia,1,7,0.5
 Slovenia,1,71,13.2
 Spain,1,202,2
 Sweden,1,398,16.8
 Switzerland,1,23,1.4
 Turkey,1,0,
 United Kingdom,1,842,5
-United States,1,3879,5.6
+United States of America,1,3879,5.6
 Australia,2,0,0
 Austria,2,54,2.5
 Belgium,2,58,2.2
@@ -55,7 +55,7 @@ Ireland,2,43,4.7
 Israel,2,24,2.3
 Italy,2,568,3.8
 Japan,2,0,
-Korea,2,0,
+South Korea,2,0,
 Latvia,2,26,3.5
 Lithuania,2,0,0
 Luxembourg,2,4,3.9
@@ -63,14 +63,14 @@ Mexico,2,301,
 New Zealand,2,0,0
 Poland,2,83,0.9
 Portugal,2,58,2.2
-Slovak Republic,2,8,0.7
+Slovakia,2,8,0.7
 Slovenia,2,52,10.3
 Spain,2,178,1.8
 Sweden,2,299,14
 Switzerland,2,14,0.9
 Turkey,2,0,
 United Kingdom,2,1060,5.3
-United States,2,3700,5.6
+United States of America,2,3700,5.6
 Australia,3,0,0
 Austria,3,45,2.4
 Belgium,3,27,1.2
@@ -91,7 +91,7 @@ Ireland,3,40,4.9
 Israel,3,36,3.4
 Italy,3,458,3.1
 Japan,3,0,
-Korea,3,0,
+South Korea,3,0,
 Latvia,3,21,3.3
 Lithuania,3,0,0
 Luxembourg,3,5,5.5
@@ -99,14 +99,14 @@ Mexico,3,261,
 New Zealand,3,0,0
 Poland,3,39,0.5
 Portugal,3,64,2.4
-Slovak Republic,3,10,0.9
+Slovakia,3,10,0.9
 Slovenia,3,50,9.5
 Spain,3,197,2
 Sweden,3,211,10.6
 Switzerland,3,2,0.1
 Turkey,3,0,
 United Kingdom,3,883,4.9
-United States,3,3253,5.1
+United States of America,3,3253,5.1
 Australia,4,0,0
 Austria,4,48,2.7
 Belgium,4,27,1.2
@@ -127,7 +127,7 @@ Ireland,4,29,3.8
 Israel,4,26,2.3
 Italy,4,340,2.3
 Japan,4,0,
-Korea,4,0,
+South Korea,4,0,
 Latvia,4,10,1.7
 Lithuania,4,42,5
 Luxembourg,4,3,3.2
@@ -135,14 +135,14 @@ Mexico,4,251,
 New Zealand,4,0,0
 Poland,4,34,0.4
 Portugal,4,33,1.3
-Slovak Republic,4,4,0.4
+Slovakia,4,4,0.4
 Slovenia,4,32,7.6
 Spain,4,136,1.4
 Sweden,4,145,7.9
 Switzerland,4,8,0.5
 Turkey,4,0,
 United Kingdom,4,661,4.1
-United States,4,2915,4.7
+United States of America,4,2915,4.7
 Australia,5,1161,34.5
 Austria,5,47,2.7
 Belgium,5,34,1.4
@@ -163,7 +163,7 @@ Ireland,5,15,2.2
 Israel,5,26,2.6
 Italy,5,293,2
 Japan,5,10981,
-Korea,5,1118,
+South Korea,5,1118,
 Latvia,5,12,2.1
 Lithuania,5,4,0.5
 Luxembourg,5,2,2.6
@@ -171,14 +171,14 @@ Mexico,5,194,
 New Zealand,5,146,22.9
 Poland,5,33,0.4
 Portugal,5,27,1
-Slovak Republic,5,5,0.5
+Slovakia,5,5,0.5
 Slovenia,5,11,2.3
 Spain,5,116,1.1
 Sweden,5,105,5.8
 Switzerland,5,7,0.5
 Turkey,5,0,
 United Kingdom,5,543,3.6
-United States,5,2648,4.2
+United States of America,5,2648,4.2
 Australia,6,96,3
 Austria,6,37,2.2
 Belgium,6,39,1.7
@@ -199,7 +199,7 @@ Ireland,6,20,2.8
 Israel,6,19,1.8
 Italy,6,282,1.9
 Japan,6,1218,
-Korea,6,133,
+South Korea,6,133,
 Latvia,6,7,1.2
 Lithuania,6,3,0.4
 Luxembourg,6,2,2.1
@@ -207,14 +207,14 @@ Mexico,6,148,
 New Zealand,6,36,5.7
 Poland,6,31,0.4
 Portugal,6,52,1.8
-Slovak Republic,6,8,0.8
+Slovakia,6,8,0.8
 Slovenia,6,18,4.3
 Spain,6,103,1
 Sweden,6,66,3.8
 Switzerland,6,5,0.4
 Turkey,6,0,
 United Kingdom,6,496,3.5
-United States,6,2351,3.7
+United States of America,6,2351,3.7
 Australia,7,89,2.7
 Austria,7,35,2
 Belgium,7,54,2.2
@@ -235,7 +235,7 @@ Ireland,7,18,2.7
 Israel,7,21,2
 Italy,7,307,2
 Japan,7,991,
-Korea,7,118,
+South Korea,7,118,
 Latvia,7,20,3.3
 Lithuania,7,5,0.9
 Luxembourg,7,1,1.2
@@ -243,14 +243,14 @@ Mexico,7,170,
 New Zealand,7,21,3
 Poland,7,47,0.6
 Portugal,7,57,2.1
-Slovak Republic,7,15,1.4
+Slovakia,7,15,1.4
 Slovenia,7,18,3.9
 Spain,7,85,0.9
 Sweden,7,50,2.9
 Switzerland,7,4,0.3
 Turkey,7,0,
 United Kingdom,7,477,3.5
-United States,7,2105,3.4
+United States of America,7,2105,3.4
 Australia,8,90,2.8
 Austria,8,59,3.1
 Belgium,8,57,2.5
@@ -271,7 +271,7 @@ Ireland,8,12,1.8
 Israel,8,26,2.5
 Italy,8,242,1.7
 Japan,8,582,
-Korea,8,96,
+South Korea,8,96,
 Latvia,8,9,1.5
 Lithuania,8,4,0.5
 Luxembourg,8,5,6.1
@@ -279,14 +279,14 @@ Mexico,8,117,
 New Zealand,8,8,1.2
 Poland,8,42,0.5
 Portugal,8,53,2.1
-Slovak Republic,8,7,0.6
+Slovakia,8,7,0.6
 Slovenia,8,25,5.5
 Spain,8,91,0.9
 Sweden,8,42,2.4
 Switzerland,8,6,0.4
 Turkey,8,0,
 United Kingdom,8,476,3.5
-United States,8,2160,3.5
+United States of America,8,2160,3.5
 Australia,9,78,2.4
 Austria,9,64,3.5
 Belgium,9,44,1.9
@@ -307,7 +307,7 @@ Ireland,9,17,2.7
 Israel,9,25,2.3
 Italy,9,204,1.5
 Japan,9,503,
-Korea,9,73,
+South Korea,9,73,
 Latvia,9,17,3.1
 Lithuania,9,3,0.4
 Luxembourg,9,1,1.3
@@ -315,14 +315,14 @@ Mexico,9,98,
 New Zealand,9,6,0.9
 Poland,9,84,1
 Portugal,9,49,1.9
-Slovak Republic,9,9,0.8
+Slovakia,9,9,0.8
 Slovenia,9,13,3.1
 Spain,9,82,0.9
 Sweden,9,56,3.1
 Switzerland,9,3,0.2
 Turkey,9,0,
 United Kingdom,9,566,4.2
-United States,9,1998,3.3
+United States of America,9,1998,3.3
 Australia,10,78,2.3
 Austria,10,60,3.2
 Belgium,10,40,1.7
@@ -343,7 +343,7 @@ Ireland,10,10,1.3
 Israel,10,23,2.3
 Italy,10,220,1.6
 Japan,10,428,
-Korea,10,81,
+South Korea,10,81,
 Latvia,10,13,2.4
 Lithuania,10,3,0.4
 Luxembourg,10,1,1.1
@@ -351,14 +351,14 @@ Mexico,10,107,
 New Zealand,10,12,1.7
 Poland,10,78,0.9
 Portugal,10,42,1.7
-Slovak Republic,10,11,1
+Slovakia,10,11,1
 Slovenia,10,16,3.9
 Spain,10,97,1
 Sweden,10,35,1.9
 Switzerland,10,6,0.4
 Turkey,10,0,
 United Kingdom,10,605,4.6
-United States,10,1854,3
+United States of America,10,1854,3
 Australia,11,88,2.6
 Austria,11,56,3.1
 Belgium,11,57,2.5
@@ -379,7 +379,7 @@ Ireland,11,15,2.1
 Israel,11,32,3.2
 Italy,11,191,1.5
 Japan,11,312,
-Korea,11,56,
+South Korea,11,56,
 Latvia,11,14,2.8
 Lithuania,11,5,0.7
 Luxembourg,11,2,2.1
@@ -387,14 +387,14 @@ Mexico,11,74,
 New Zealand,11,26,4
 Poland,11,106,1.3
 Portugal,11,57,2.4
-Slovak Republic,11,4,0.4
+Slovakia,11,4,0.4
 Slovenia,11,23,5.7
 Spain,11,123,1.4
 Sweden,11,41,2.3
 Switzerland,11,6,0.4
 Turkey,11,0,
 United Kingdom,11,619,4.5
-United States,11,1767,2.9
+United States of America,11,1767,2.9
 Australia,12,93,2.8
 Austria,12,50,2.8
 Belgium,12,54,2.4
@@ -415,7 +415,7 @@ Ireland,12,14,2.1
 Israel,12,22,2.2
 Italy,12,189,1.5
 Japan,12,236,
-Korea,12,52,
+South Korea,12,52,
 Latvia,12,11,2
 Lithuania,12,4,0.5
 Luxembourg,12,6,7.9
@@ -423,19 +423,19 @@ Mexico,12,111,
 New Zealand,12,76,11.3
 Poland,12,109,1.3
 Portugal,12,45,2
-Slovak Republic,12,8,0.7
+Slovakia,12,8,0.7
 Slovenia,12,27,6.1
 Spain,12,95,1.1
 Sweden,12,54,3.2
 Switzerland,12,10,0.7
 Turkey,12,0,
 United Kingdom,12,703,5.1
-United States,12,1669,2.7
+United States of America,12,1669,2.7
 Australia,13,103,3.1
 Austria,13,45,2.7
 Belgium,13,31,1.4
 Canada,13,131,2.1
-Chile,13,-3432,-158.5
+Chile,13,0,0
 Colombia,13,13,
 Costa Rica,13,17,
 Czechia,13,42,1.9
@@ -451,7 +451,7 @@ Ireland,13,17,2.7
 Israel,13,24,2.7
 Italy,13,190,1.6
 Japan,13,206,
-Korea,13,58,
+South Korea,13,58,
 Latvia,13,17,3.5
 Lithuania,13,2,0.3
 Luxembourg,13,,
@@ -459,14 +459,14 @@ Mexico,13,96,
 New Zealand,13,25,3.5
 Poland,13,116,1.5
 Portugal,13,44,2
-Slovak Republic,13,5,0.5
+Slovakia,13,5,0.5
 Slovenia,13,17,4.4
 Spain,13,84,1
 Sweden,13,47,2.7
 Switzerland,13,9,0.7
 Turkey,13,0,
 United Kingdom,13,730,5.6
-United States,13,1450,2.4
+United States of America,13,1450,2.4
 Australia,14,123,3.8
 Austria,14,31,1.8
 Belgium,14,36,1.7
@@ -487,7 +487,7 @@ Ireland,14,17,2.5
 Israel,14,16,1.6
 Italy,14,144,1.2
 Japan,14,143,
-Korea,14,51,
+South Korea,14,51,
 Latvia,14,16,3.2
 Lithuania,14,3,0.4
 Luxembourg,14,,
@@ -495,14 +495,14 @@ Mexico,14,84,
 New Zealand,14,0,0
 Poland,14,62,0.8
 Portugal,14,30,1.4
-Slovak Republic,14,4,0.4
+Slovakia,14,4,0.4
 Slovenia,14,32,8.2
 Spain,14,86,1.1
 Sweden,14,51,3
 Switzerland,14,8,0.6
 Turkey,14,0,
 United Kingdom,14,595,5.1
-United States,14,1373,2.3
+United States of America,14,1373,2.3
 Australia,15,131,3.8
 Austria,15,31,1.8
 Belgium,15,17,0.8
@@ -523,7 +523,7 @@ Ireland,15,11,1.6
 Israel,15,22,2.3
 Italy,15,175,1.4
 Japan,15,139,
-Korea,15,44,
+South Korea,15,44,
 Latvia,15,17,3.1
 Lithuania,15,3,0.4
 Luxembourg,15,,
@@ -531,14 +531,14 @@ Mexico,15,69,
 New Zealand,15,29,4.3
 Poland,15,68,0.9
 Portugal,15,36,1.7
-Slovak Republic,15,5,0.5
+Slovakia,15,5,0.5
 Slovenia,15,20,5.3
 Spain,15,80,1
 Sweden,15,55,3.1
 Switzerland,15,3,0.2
 Turkey,15,0,
 United Kingdom,15,547,4.8
-United States,15,1221,2
+United States of America,15,1221,2
 Australia,16,146,4.1
 Austria,16,38,2.2
 Belgium,16,26,1.3
@@ -559,7 +559,7 @@ Ireland,16,21,3.2
 Israel,16,25,2.6
 Italy,16,201,1.6
 Japan,16,141,
-Korea,16,51,
+South Korea,16,51,
 Latvia,16,8,1.4
 Lithuania,16,2,0.3
 Luxembourg,16,,
@@ -567,14 +567,14 @@ Mexico,16,73,
 New Zealand,16,0,0
 Poland,16,38,0.5
 Portugal,16,39,1.8
-Slovak Republic,16,6,0.6
+Slovakia,16,6,0.6
 Slovenia,16,23,5.7
 Spain,16,112,1.4
 Sweden,16,70,3.9
 Switzerland,16,6,0.5
 Turkey,16,0,
 United Kingdom,16,615,4.4
-United States,16,1197,2
+United States of America,16,1197,2
 Australia,17,155,4.4
 Austria,17,24,1.5
 Belgium,17,16,0.8
@@ -595,7 +595,7 @@ Ireland,17,27,4
 Israel,17,19,2.1
 Italy,17,201,1.7
 Japan,17,166,
-Korea,17,60,
+South Korea,17,60,
 Latvia,17,12,2.2
 Lithuania,17,1,0.1
 Luxembourg,17,,
@@ -603,14 +603,14 @@ Mexico,17,72,
 New Zealand,17,20,3
 Poland,17,35,0.5
 Portugal,17,34,1.5
-Slovak Republic,17,2,0.2
+Slovakia,17,2,0.2
 Slovenia,17,20,5.2
 Spain,17,128,1.6
 Sweden,17,79,4.5
 Switzerland,17,6,0.4
 Turkey,17,0,
 United Kingdom,17,532,3.9
-United States,17,1028,1.8
+United States of America,17,1028,1.8
 Australia,18,173,4.9
 Austria,18,22,1.4
 Belgium,18,16,0.8
@@ -631,7 +631,7 @@ Ireland,18,11,1.7
 Israel,18,12,1.4
 Italy,18,210,1.8
 Japan,18,112,
-Korea,18,47,
+South Korea,18,47,
 Latvia,18,12,2.3
 Lithuania,18,2,0.3
 Luxembourg,18,,
@@ -639,14 +639,14 @@ Mexico,18,54,
 New Zealand,18,56,8.5
 Poland,18,8,0.1
 Portugal,18,50,2.4
-Slovak Republic,18,3,0.3
+Slovakia,18,3,0.3
 Slovenia,18,20,5.1
 Spain,18,98,1.3
 Sweden,18,74,4.5
 Switzerland,18,5,0.4
 Turkey,18,0,
 United Kingdom,18,367,3.2
-United States,18,951,1.6
+United States of America,18,951,1.6
 Australia,19,173,4.6
 Austria,19,11,0.7
 Belgium,19,11,0.5
@@ -667,7 +667,7 @@ Ireland,19,28,4.2
 Israel,19,7,0.8
 Italy,19,168,1.5
 Japan,19,40,
-Korea,19,76,
+South Korea,19,76,
 Latvia,19,4,0.8
 Lithuania,19,1,0.1
 Luxembourg,19,,
@@ -675,14 +675,14 @@ Mexico,19,38,
 New Zealand,19,0,0
 Poland,19,22,0.3
 Portugal,19,24,1.2
-Slovak Republic,19,1,0.1
+Slovakia,19,1,0.1
 Slovenia,19,18,4.5
 Spain,19,102,1.4
 Sweden,19,66,4.2
 Switzerland,19,12,1
 Turkey,19,0,
 United Kingdom,19,353,3
-United States,19,839,1.5
+United States of America,19,839,1.5
 Australia,20,170,4.5
 Austria,20,14,0.9
 Belgium,20,9,0.4
@@ -703,7 +703,7 @@ Ireland,20,20,3.2
 Israel,20,16,1.8
 Italy,20,128,1.2
 Japan,20,0,
-Korea,20,77,
+South Korea,20,77,
 Latvia,20,9,1.8
 Lithuania,20,4,0.6
 Luxembourg,20,,
@@ -711,14 +711,14 @@ Mexico,20,53,
 New Zealand,20,101,13.4
 Poland,20,11,0.1
 Portugal,20,42,2
-Slovak Republic,20,1,0.1
+Slovakia,20,1,0.1
 Slovenia,20,7,1.9
 Spain,20,100,1.3
 Sweden,20,62,3.8
 Switzerland,20,4,0.3
 Turkey,20,0,
 United Kingdom,20,358,2.7
-United States,20,759,1.3
+United States of America,20,759,1.3
 Australia,21,213,5.6
 Austria,21,10,0.6
 Belgium,21,5,0.3
@@ -739,7 +739,7 @@ Ireland,21,11,1.8
 Israel,21,7,0.8
 Italy,21,123,1
 Japan,21,0,
-Korea,21,67,
+South Korea,21,67,
 Latvia,21,5,1.1
 Lithuania,21,2,0.3
 Luxembourg,21,,
@@ -747,14 +747,14 @@ Mexico,21,50,
 New Zealand,21,49,6.5
 Poland,21,13,0.2
 Portugal,21,36,1.7
-Slovak Republic,21,1,0.1
+Slovakia,21,1,0.1
 Slovenia,21,9,2.2
 Spain,21,99,1.3
 Sweden,21,48,3.2
 Switzerland,21,2,0.2
 Turkey,21,0,
 United Kingdom,21,282,2.3
-United States,21,742,1.3
+United States of America,21,742,1.3
 Australia,22,232,5.9
 Austria,22,9,0.6
 Belgium,22,5,0.3
@@ -775,7 +775,7 @@ Ireland,22,17,2.7
 Israel,22,9,1
 Italy,22,102,0.9
 Japan,22,0,
-Korea,22,73,
+South Korea,22,73,
 Latvia,22,4,0.8
 Lithuania,22,3,0.4
 Luxembourg,22,,
@@ -783,14 +783,14 @@ Mexico,22,37,
 New Zealand,22,0,0
 Poland,22,8,0.1
 Portugal,22,46,2.2
-Slovak Republic,22,0,0
+Slovakia,22,0,0
 Slovenia,22,6,1.6
 Spain,22,98,1.3
 Sweden,22,37,2.4
 Switzerland,22,2,0.2
 Turkey,22,0,
 United Kingdom,22,209,2.1
-United States,22,697,1.2
+United States of America,22,697,1.2
 Australia,23,226,6.1
 Austria,23,7,0.5
 Belgium,23,3,0.1
@@ -811,7 +811,7 @@ Ireland,23,13,2.2
 Israel,23,8,1
 Italy,23,67,0.6
 Japan,23,0,
-Korea,23,66,
+South Korea,23,66,
 Latvia,23,10,2.2
 Lithuania,23,1,0.2
 Luxembourg,23,,
@@ -819,14 +819,14 @@ Mexico,23,40,
 New Zealand,23,96,12.8
 Poland,23,5,0.1
 Portugal,23,40,1.9
-Slovak Republic,23,0,0
+Slovakia,23,0,0
 Slovenia,23,7,2
 Spain,23,89,1.2
 Sweden,23,44,2.8
 Switzerland,23,2,0.2
 Turkey,23,0,
 United Kingdom,23,230,1.9
-United States,23,633,1.1
+United States of America,23,633,1.1
 Australia,24,183,5
 Austria,24,5,0.3
 Belgium,24,7,0.3
@@ -847,7 +847,7 @@ Ireland,24,11,1.7
 Israel,24,6,0.8
 Italy,24,69,0.6
 Japan,24,0,
-Korea,24,67,
+South Korea,24,67,
 Latvia,24,3,0.6
 Lithuania,24,1,0.1
 Luxembourg,24,,
@@ -855,14 +855,14 @@ Mexico,24,34,
 New Zealand,24,39,4.9
 Poland,24,1,0
 Portugal,24,45,2.2
-Slovak Republic,24,0,0
+Slovakia,24,0,0
 Slovenia,24,6,1.6
 Spain,24,65,0.9
 Sweden,24,29,1.9
 Switzerland,24,1,0.1
 Turkey,24,0,
 United Kingdom,24,174,1.4
-United States,24,613,1.1
+United States of America,24,613,1.1
 Australia,25,59,1.5
 Austria,25,5,0.3
 Belgium,25,2,0.1
@@ -883,7 +883,7 @@ Ireland,25,9,1.5
 Israel,25,3,0.4
 Italy,25,57,0.5
 Japan,25,0,
-Korea,25,57,
+South Korea,25,57,
 Latvia,25,2,0.4
 Lithuania,25,0,0
 Luxembourg,25,,
@@ -891,14 +891,14 @@ Mexico,25,33,
 New Zealand,25,0,0
 Poland,25,1,0
 Portugal,25,26,1.3
-Slovak Republic,25,1,0.1
+Slovakia,25,1,0.1
 Slovenia,25,10,2.5
 Spain,25,42,0.6
 Sweden,25,24,1.5
 Switzerland,25,1,0.1
 Turkey,25,0,
 United Kingdom,25,174,1.5
-United States,25,582,1
+United States of America,25,582,1
 Australia,26,0,0
 Austria,26,,
 Belgium,26,1,0.1
@@ -919,7 +919,7 @@ Ireland,26,6,1
 Israel,26,6,0.7
 Italy,26,34,0.3
 Japan,26,0,
-Korea,26,54,
+South Korea,26,54,
 Latvia,26,2,0.4
 Lithuania,26,0,0
 Luxembourg,26,,
@@ -927,14 +927,14 @@ Mexico,26,32,
 New Zealand,26,61,8.3
 Poland,26,2,0
 Portugal,26,27,1.3
-Slovak Republic,26,0,0
+Slovakia,26,0,0
 Slovenia,26,2,0.5
 Spain,26,11,0.1
 Sweden,26,23,1.5
 Switzerland,26,0,0
 Turkey,26,0,
 United Kingdom,26,142,1.2
-United States,26,544,1
+United States of America,26,544,1
 Australia,27,0,0
 Austria,27,,
 Belgium,27,,
@@ -955,7 +955,7 @@ Ireland,27,9,1.4
 Israel,27,6,0.7
 Italy,27,27,0.2
 Japan,27,0,
-Korea,27,0,
+South Korea,27,0,
 Latvia,27,1,0.2
 Lithuania,27,0,0
 Luxembourg,27,,
@@ -963,15 +963,15 @@ Mexico,27,23,
 New Zealand,27,21,2.7
 Poland,27,3,0
 Portugal,27,30,1.6
-Slovak Republic,27,0,0
+Slovakia,27,0,0
 Slovenia,27,2,0.5
 Spain,27,,
 Sweden,27,28,1.8
 Switzerland,27,1,0.1
 Turkey,27,0,
 United Kingdom,27,109,1
-United States,27,491,0.9
-Australia,28,-76,-2
+United States of America,27,491,0.9
+Australia,28,0,0
 Austria,28,,
 Belgium,28,,
 Canada,28,0,0
@@ -991,7 +991,7 @@ Ireland,28,2,0.3
 Israel,28,4,0.5
 Italy,28,39,0.3
 Japan,28,0,
-Korea,28,88,
+South Korea,28,88,
 Latvia,28,1,0.2
 Lithuania,28,0,0
 Luxembourg,28,,
@@ -999,14 +999,14 @@ Mexico,28,24,
 New Zealand,28,13,1.7
 Poland,28,2,0
 Portugal,28,23,1.2
-Slovak Republic,28,0,0
+Slovakia,28,0,0
 Slovenia,28,3,0.7
 Spain,28,,
 Sweden,28,12,0.8
 Switzerland,28,0,0
 Turkey,28,0,
 United Kingdom,28,81,0.7
-United States,28,507,0.9
+United States of America,28,507,0.9
 Australia,29,85,2.3
 Austria,29,,
 Belgium,29,,
@@ -1027,7 +1027,7 @@ Ireland,29,9,1.5
 Israel,29,6,0.7
 Italy,29,21,0.2
 Japan,29,0,
-Korea,29,57,
+South Korea,29,57,
 Latvia,29,0,0
 Lithuania,29,0,0
 Luxembourg,29,,
@@ -1035,14 +1035,14 @@ Mexico,29,21,
 New Zealand,29,16,2.1
 Poland,29,0,0
 Portugal,29,31,1.6
-Slovak Republic,29,0,0
+Slovakia,29,0,0
 Slovenia,29,1,0.3
 Spain,29,,
 Sweden,29,21,1.4
 Switzerland,29,1,0.1
 Turkey,29,0,
 United Kingdom,29,83,0.8
-United States,29,540,1
+United States of America,29,540,1
 Australia,30,60,1.6
 Austria,30,,
 Belgium,30,,
@@ -1063,7 +1063,7 @@ Ireland,30,9,1.5
 Israel,30,8,1
 Italy,30,31,0.2
 Japan,30,0,
-Korea,30,97,
+South Korea,30,97,
 Latvia,30,1,0.2
 Lithuania,30,0,0
 Luxembourg,30,,
@@ -1071,14 +1071,14 @@ Mexico,30,34,
 New Zealand,30,31,4.4
 Poland,30,3,0
 Portugal,30,37,1.9
-Slovak Republic,30,0,0
+Slovakia,30,0,0
 Slovenia,30,1,0.3
 Spain,30,,
 Sweden,30,14,0.9
 Switzerland,30,1,0.1
 Turkey,30,0,
 United Kingdom,30,71,0.6
-United States,30,548,1
+United States of America,30,548,1
 Australia,31,67,1.8
 Austria,31,,
 Belgium,31,,
@@ -1099,7 +1099,7 @@ Ireland,31,7,1.1
 Israel,31,10,1.1
 Italy,31,36,0.3
 Japan,31,0,
-Korea,31,98,
+South Korea,31,98,
 Latvia,31,1,0.2
 Lithuania,31,1,0.2
 Luxembourg,31,,
@@ -1107,14 +1107,14 @@ Mexico,31,31,
 New Zealand,31,10,1.3
 Poland,31,0,0
 Portugal,31,45,2.2
-Slovak Republic,31,0,0
+Slovakia,31,0,0
 Slovenia,31,2,0.6
 Spain,31,,
 Sweden,31,7,0.5
 Switzerland,31,2,0.2
 Turkey,31,0,
 United Kingdom,31,80,0.7
-United States,31,670,1.2
+United States of America,31,670,1.2
 Australia,32,0,0
 Austria,32,,
 Belgium,32,,
@@ -1135,7 +1135,7 @@ Ireland,32,15,2.5
 Israel,32,17,1.9
 Italy,32,41,0.4
 Japan,32,0,
-Korea,32,0,
+South Korea,32,0,
 Latvia,32,3,0.6
 Lithuania,32,0,0
 Luxembourg,32,,
@@ -1143,14 +1143,14 @@ Mexico,32,33,
 New Zealand,32,20,2.8
 Poland,32,0,0
 Portugal,32,33,1.5
-Slovak Republic,32,0,0
+Slovakia,32,0,0
 Slovenia,32,1,0.3
 Spain,32,,
 Sweden,32,12,0.8
 Switzerland,32,3,0.2
 Turkey,32,0,
 United Kingdom,32,133,1.2
-United States,32,753,1.4
+United States of America,32,753,1.4
 Australia,33,56,1.5
 Austria,33,,
 Belgium,33,,
@@ -1171,7 +1171,7 @@ Ireland,33,15,2.3
 Israel,33,9,1.1
 Italy,33,49,0.4
 Japan,33,0,
-Korea,33,146,
+South Korea,33,146,
 Latvia,33,1,0.2
 Lithuania,33,0,0
 Luxembourg,33,,
@@ -1179,14 +1179,14 @@ Mexico,33,39,
 New Zealand,33,0,0
 Poland,33,2,0
 Portugal,33,53,2.6
-Slovak Republic,33,0,0
+Slovakia,33,0,0
 Slovenia,33,3,0.8
 Spain,33,,
 Sweden,33,22,1.4
 Switzerland,33,0,0
 Turkey,33,0,
 United Kingdom,33,153,1.3
-United States,33,922,1.7
+United States of America,33,922,1.7
 Australia,34,53,1.5
 Austria,34,,
 Belgium,34,,
@@ -1207,7 +1207,7 @@ Ireland,34,23,3.5
 Israel,34,10,1.2
 Italy,34,71,0.5
 Japan,34,0,
-Korea,34,255,
+South Korea,34,255,
 Latvia,34,0,0
 Lithuania,34,1,0.2
 Luxembourg,34,,
@@ -1215,14 +1215,14 @@ Mexico,34,50,
 New Zealand,34,34,4.1
 Poland,34,1,0
 Portugal,34,73,3.2
-Slovak Republic,34,0,0
+Slovakia,34,0,0
 Slovenia,34,0,0
 Spain,34,,
 Sweden,34,19,1.2
 Switzerland,34,2,0.1
 Turkey,34,0,
 United Kingdom,34,240,2.1
-United States,34,1063,1.9
+United States of America,34,1063,1.9
 Australia,35,39,1.1
 Austria,35,,
 Belgium,35,,
@@ -1243,7 +1243,7 @@ Ireland,35,21,3.3
 Israel,35,9,1.1
 Italy,35,86,0.8
 Japan,35,0,
-Korea,35,0,
+South Korea,35,0,
 Latvia,35,0,0
 Lithuania,35,3,0.5
 Luxembourg,35,,
@@ -1251,14 +1251,14 @@ Mexico,35,38,
 New Zealand,35,0,0
 Poland,35,2,0
 Portugal,35,54,2.6
-Slovak Republic,35,0,0
+Slovakia,35,0,0
 Slovenia,35,3,0.9
 Spain,35,,
 Sweden,35,20,1.4
 Switzerland,35,3,0.2
 Turkey,35,0,
 United Kingdom,35,180,1.9
-United States,35,1189,2.2
+United States of America,35,1189,2.2
 Australia,36,40,1.2
 Austria,36,,
 Belgium,36,,
@@ -1279,7 +1279,7 @@ Ireland,36,11,1.7
 Israel,36,16,1.9
 Italy,36,117,1
 Japan,36,0,
-Korea,36,122,
+South Korea,36,122,
 Latvia,36,1,0.2
 Lithuania,36,0,0
 Luxembourg,36,,
@@ -1287,14 +1287,14 @@ Mexico,36,51,
 New Zealand,36,11,1.4
 Poland,36,2,0
 Portugal,36,56,2.7
-Slovak Republic,36,0,0
+Slovakia,36,0,0
 Slovenia,36,2,0.6
 Spain,36,,
 Sweden,36,28,1.7
 Switzerland,36,1,0.1
 Turkey,36,0,
 United Kingdom,36,259,2.2
-United States,36,1312,2.3
+United States of America,36,1312,2.3
 Australia,37,38,1.1
 Austria,37,,
 Belgium,37,,
@@ -1315,7 +1315,7 @@ Ireland,37,12,1.9
 Israel,37,10,1.2
 Italy,37,139,1.2
 Japan,37,0,
-Korea,37,0,
+South Korea,37,0,
 Latvia,37,2,0.4
 Lithuania,37,0,0
 Luxembourg,37,,
@@ -1323,14 +1323,14 @@ Mexico,37,35,
 New Zealand,37,15,2
 Poland,37,3,0
 Portugal,37,60,2.9
-Slovak Republic,37,1,0.1
+Slovakia,37,1,0.1
 Slovenia,37,7,2
 Spain,37,,
 Sweden,37,41,2.7
 Switzerland,37,4,0.3
 Turkey,37,0,
 United Kingdom,37,290,2.5
-United States,37,1407,2.5
+United States of America,37,1407,2.5
 Australia,38,37,1.1
 Austria,38,,
 Belgium,38,,
@@ -1351,7 +1351,7 @@ Ireland,38,12,1.9
 Israel,38,9,1
 Italy,38,140,1.3
 Japan,38,0,
-Korea,38,0,
+South Korea,38,0,
 Latvia,38,3,0.6
 Lithuania,38,1,0.1
 Luxembourg,38,,
@@ -1359,14 +1359,14 @@ Mexico,38,40,
 New Zealand,38,20,2.5
 Poland,38,2,0
 Portugal,38,68,3.3
-Slovak Republic,38,3,0.3
+Slovakia,38,3,0.3
 Slovenia,38,4,1
 Spain,38,,
 Sweden,38,25,1.6
 Switzerland,38,2,0.2
 Turkey,38,0,
 United Kingdom,38,306,2.6
-United States,38,1416,2.5
+United States of America,38,1416,2.5
 Australia,39,33,1
 Austria,39,,
 Belgium,39,,
@@ -1387,7 +1387,7 @@ Ireland,39,8,1.3
 Israel,39,10,1.1
 Italy,39,143,1.3
 Japan,39,0,
-Korea,39,0,
+South Korea,39,0,
 Latvia,39,4,0.8
 Lithuania,39,1,0.1
 Luxembourg,39,,
@@ -1395,14 +1395,14 @@ Mexico,39,42,
 New Zealand,39,18,2.5
 Poland,39,7,0.1
 Portugal,39,42,2
-Slovak Republic,39,1,0.1
+Slovakia,39,1,0.1
 Slovenia,39,8,2.2
 Spain,39,,
 Sweden,39,38,2.4
 Switzerland,39,4,0.3
 Turkey,39,0,
 United Kingdom,39,274,2.4
-United States,39,1453,2.6
+United States of America,39,1453,2.6
 Australia,40,78,2.3
 Austria,40,,
 Belgium,40,,
@@ -1423,7 +1423,7 @@ Ireland,40,17,2.4
 Israel,40,0,0
 Italy,40,182,1.6
 Japan,40,0,
-Korea,40,0,
+South Korea,40,0,
 Latvia,40,5,1
 Lithuania,40,3,0.5
 Luxembourg,40,,
@@ -1431,14 +1431,14 @@ Mexico,40,28,
 New Zealand,40,14,1.9
 Poland,40,1,0
 Portugal,40,37,1.8
-Slovak Republic,40,1,0.1
+Slovakia,40,1,0.1
 Slovenia,40,9,2.3
 Spain,40,,
 Sweden,40,34,2.1
 Switzerland,40,4,0.3
 Turkey,40,0,
 United Kingdom,40,298,2.6
-United States,40,1400,2.5
+United States of America,40,1400,2.5
 Australia,41,45,1.3
 Austria,41,,
 Belgium,41,,
@@ -1459,7 +1459,7 @@ Ireland,41,12,1.8
 Israel,41,1,0.1
 Italy,41,195,1.7
 Japan,41,0,
-Korea,41,0,
+South Korea,41,0,
 Latvia,41,2,0.4
 Lithuania,41,3,0.4
 Luxembourg,41,,
@@ -1467,14 +1467,14 @@ Mexico,41,25,
 New Zealand,41,15,2
 Poland,41,2,0
 Portugal,41,53,2.5
-Slovak Republic,41,1,0.1
+Slovakia,41,1,0.1
 Slovenia,41,21,5.3
 Spain,41,,
 Sweden,41,51,2.8
 Switzerland,41,5,0.4
 Turkey,41,0,
 United Kingdom,41,407,3.4
-United States,41,1312,2.3
+United States of America,41,1312,2.3
 Australia,42,52,1.6
 Austria,42,,
 Belgium,42,,
@@ -1495,7 +1495,7 @@ Ireland,42,14,1.9
 Israel,42,5,0.5
 Italy,42,194,1.7
 Japan,42,0,
-Korea,42,0,
+South Korea,42,0,
 Latvia,42,6,1.1
 Lithuania,42,3,0.4
 Luxembourg,42,,
@@ -1503,14 +1503,14 @@ Mexico,42,16,
 New Zealand,42,40,5.3
 Poland,42,8,0.1
 Portugal,42,40,2
-Slovak Republic,42,5,0.5
+Slovakia,42,5,0.5
 Slovenia,42,24,5.6
 Spain,42,,
 Sweden,42,52,3
 Switzerland,42,6,0.4
 Turkey,42,0,
 United Kingdom,42,344,2.9
-United States,42,1391,2.4
+United States of America,42,1391,2.4
 Australia,43,72,2.2
 Austria,43,,
 Belgium,43,,
@@ -1531,7 +1531,7 @@ Ireland,43,15,2.2
 Israel,43,4,0.4
 Italy,43,160,1.4
 Japan,43,0,
-Korea,43,0,
+South Korea,43,0,
 Latvia,43,11,2
 Lithuania,43,0,0
 Luxembourg,43,,
@@ -1539,14 +1539,14 @@ Mexico,43,10,
 New Zealand,43,0,0
 Poland,43,21,0.3
 Portugal,43,28,1.3
-Slovak Republic,43,1,0.1
+Slovakia,43,1,0.1
 Slovenia,43,17,4
 Spain,43,,
 Sweden,43,87,4.8
 Switzerland,43,4,0.3
 Turkey,43,0,
 United Kingdom,43,364,3.1
-United States,43,1287,2.2
+United States of America,43,1287,2.2
 Australia,44,51,1.5
 Austria,44,,
 Belgium,44,,
@@ -1567,7 +1567,7 @@ Ireland,44,6,0.9
 Israel,44,0,0
 Italy,44,114,1
 Japan,44,0,
-Korea,44,0,
+South Korea,44,0,
 Latvia,44,7,1.2
 Lithuania,44,4,0.5
 Luxembourg,44,,
@@ -1575,14 +1575,14 @@ Mexico,44,15,
 New Zealand,44,29,3.9
 Poland,44,9,0.1
 Portugal,44,20,0.9
-Slovak Republic,44,2,0.2
+Slovakia,44,2,0.2
 Slovenia,44,23,5.5
 Spain,44,,
 Sweden,44,101,5.2
 Switzerland,44,4,0.3
 Turkey,44,0,
 United Kingdom,44,373,3
-United States,44,1245,2.2
+United States of America,44,1245,2.2
 Australia,45,0,0
 Austria,45,,
 Belgium,45,,
@@ -1603,7 +1603,7 @@ Ireland,45,7,1
 Israel,45,0,0
 Italy,45,186,1.5
 Japan,45,0,
-Korea,45,0,
+South Korea,45,0,
 Latvia,45,11,2.2
 Lithuania,45,4,0.5
 Luxembourg,45,,
@@ -1611,14 +1611,14 @@ Mexico,45,8,
 New Zealand,45,19,2.7
 Poland,45,26,0.3
 Portugal,45,15,0.7
-Slovak Republic,45,3,0.3
+Slovakia,45,3,0.3
 Slovenia,45,26,6.5
 Spain,45,,
 Sweden,45,167,9
 Switzerland,45,10,0.7
 Turkey,45,0,
 United Kingdom,45,370,2.8
-United States,45,1389,2.3
+United States of America,45,1389,2.3
 Australia,46,204,5.9
 Austria,46,,
 Belgium,46,,
@@ -1639,7 +1639,7 @@ Ireland,46,3,0.4
 Israel,46,0,0
 Italy,46,176,1.4
 Japan,46,0,
-Korea,46,0,
+South Korea,46,0,
 Latvia,46,17,3
 Lithuania,46,2,0.3
 Luxembourg,46,,
@@ -1647,14 +1647,14 @@ Mexico,46,6,
 New Zealand,46,38,5.4
 Poland,46,24,0.3
 Portugal,46,26,1.2
-Slovak Republic,46,2,0.2
+Slovakia,46,2,0.2
 Slovenia,46,22,5.2
 Spain,46,,
 Sweden,46,160,8.2
 Switzerland,46,17,1.1
 Turkey,46,0,
 United Kingdom,46,292,2.3
-United States,46,1425,2.4
+United States of America,46,1425,2.4
 Australia,47,89,2.7
 Austria,47,,
 Belgium,47,,
@@ -1675,7 +1675,7 @@ Ireland,47,0,0
 Israel,47,0,0
 Italy,47,23,0.2
 Japan,47,0,
-Korea,47,0,
+South Korea,47,0,
 Latvia,47,18,3.1
 Lithuania,47,4,0.5
 Luxembourg,47,,
@@ -1683,14 +1683,14 @@ Mexico,47,9,
 New Zealand,47,20,2.7
 Poland,47,64,0.8
 Portugal,47,19,0.9
-Slovak Republic,47,1,0.1
+Slovakia,47,1,0.1
 Slovenia,47,2,0.4
 Spain,47,,
 Sweden,47,1,0
 Switzerland,47,17,1.1
 Turkey,47,0,
 United Kingdom,47,217,1.7
-United States,47,1420,2.4
+United States of America,47,1420,2.4
 Australia,48,152,
 Austria,48,,
 Belgium,48,,
@@ -1711,7 +1711,7 @@ Ireland,48,,
 Israel,48,0,0
 Italy,48,,
 Japan,48,0,
-Korea,48,0,
+South Korea,48,0,
 Latvia,48,,
 Lithuania,48,,
 Luxembourg,48,,
@@ -1719,14 +1719,14 @@ Mexico,48,9,
 New Zealand,48,27,3.5
 Poland,48,,
 Portugal,48,,
-Slovak Republic,48,,
+Slovakia,48,,
 Slovenia,48,,
 Spain,48,,
 Sweden,48,,
 Switzerland,48,16,1
 Turkey,48,0,
 United Kingdom,48,216,1.7
-United States,48,1721,2.8
+United States of America,48,1721,2.8
 Australia,49,172,
 Austria,49,,
 Belgium,49,,
@@ -1747,7 +1747,7 @@ Ireland,49,,
 Israel,49,0,0
 Italy,49,,
 Japan,49,0,
-Korea,49,0,
+South Korea,49,0,
 Latvia,49,,
 Lithuania,49,,
 Luxembourg,49,,
@@ -1755,14 +1755,14 @@ Mexico,49,2,
 New Zealand,49,20,2.7
 Poland,49,,
 Portugal,49,,
-Slovak Republic,49,,
+Slovakia,49,,
 Slovenia,49,,
 Spain,49,,
 Sweden,49,,
 Switzerland,49,17,1.1
 Turkey,49,0,
 United Kingdom,49,212,1.6
-United States,49,1786,2.9
+United States of America,49,1786,2.9
 Australia,50,92,
 Austria,50,,
 Belgium,50,,
@@ -1783,7 +1783,7 @@ Ireland,50,,
 Israel,50,0,0
 Italy,50,,
 Japan,50,0,
-Korea,50,0,
+South Korea,50,0,
 Latvia,50,,
 Lithuania,50,,
 Luxembourg,50,,
@@ -1791,14 +1791,14 @@ Mexico,50,8,
 New Zealand,50,27,3.8
 Poland,50,,
 Portugal,50,,
-Slovak Republic,50,,
+Slovakia,50,,
 Slovenia,50,,
 Spain,50,,
 Sweden,50,,
 Switzerland,50,15,1
 Turkey,50,0,
 United Kingdom,50,270,2
-United States,50,1838,3
+United States of America,50,1838,3
 Australia,51,64,
 Austria,51,,
 Belgium,51,,
@@ -1819,7 +1819,7 @@ Ireland,51,,
 Israel,51,0,0
 Italy,51,,
 Japan,51,0,
-Korea,51,0,
+South Korea,51,0,
 Latvia,51,,
 Lithuania,51,,
 Luxembourg,51,,
@@ -1827,14 +1827,14 @@ Mexico,51,6,
 New Zealand,51,27,3.9
 Poland,51,,
 Portugal,51,,
-Slovak Republic,51,,
+Slovakia,51,,
 Slovenia,51,,
 Spain,51,,
 Sweden,51,,
 Switzerland,51,9,0.6
 Turkey,51,0,
 United Kingdom,51,329,2.2
-United States,51,1927,3.1
+United States of America,51,1927,3.1
 Australia,52,71,
 Austria,52,,
 Belgium,52,,
@@ -1855,7 +1855,7 @@ Ireland,52,,
 Israel,52,0,0
 Italy,52,,
 Japan,52,0,
-Korea,52,0,
+South Korea,52,0,
 Latvia,52,,
 Lithuania,52,,
 Luxembourg,52,,
@@ -1863,14 +1863,14 @@ Mexico,52,3,
 New Zealand,52,0,0
 Poland,52,,
 Portugal,52,,
-Slovak Republic,52,,
+Slovakia,52,,
 Slovenia,52,,
 Spain,52,,
 Sweden,52,,
 Switzerland,52,1,0.1
 Turkey,52,0,
 United Kingdom,52,219,2.5
-United States,52,2210,3.5
+United States of America,52,2210,3.5
 Australia,53,63,
 Austria,53,,
 Belgium,53,,
@@ -1891,7 +1891,7 @@ Ireland,53,,
 Israel,53,0,0
 Italy,53,,
 Japan,53,0,
-Korea,53,0,
+South Korea,53,0,
 Latvia,53,,
 Lithuania,53,,
 Luxembourg,53,,
@@ -1899,14 +1899,14 @@ Mexico,53,0,
 New Zealand,53,0,0
 Poland,53,,
 Portugal,53,,
-Slovak Republic,53,,
+Slovakia,53,,
 Slovenia,53,,
 Spain,53,,
 Sweden,53,,
 Switzerland,53,0,0
 Turkey,53,0,
 United Kingdom,53,,
-United States,53,2467,3.7
+United States of America,53,2467,3.7
 Australia,54,60,
 Austria,54,,
 Belgium,54,,
@@ -1927,7 +1927,7 @@ Ireland,54,,
 Israel,54,0,0
 Italy,54,,
 Japan,54,0,
-Korea,54,0,
+South Korea,54,0,
 Latvia,54,,
 Lithuania,54,,
 Luxembourg,54,,
@@ -1935,14 +1935,14 @@ Mexico,54,0,
 New Zealand,54,22,3.3
 Poland,54,,
 Portugal,54,,
-Slovak Republic,54,,
+Slovakia,54,,
 Slovenia,54,,
 Spain,54,,
 Sweden,54,,
 Switzerland,54,0,0
 Turkey,54,0,
 United Kingdom,54,,
-United States,54,2559,3.8
+United States of America,54,2559,3.8
 Australia,55,137,
 Austria,55,,
 Belgium,55,,
@@ -1963,7 +1963,7 @@ Ireland,55,,
 Israel,55,0,0
 Italy,55,,
 Japan,55,0,
-Korea,55,0,
+South Korea,55,0,
 Latvia,55,,
 Lithuania,55,,
 Luxembourg,55,,
@@ -1971,11 +1971,11 @@ Mexico,55,0,
 New Zealand,55,77,11.2
 Poland,55,,
 Portugal,55,,
-Slovak Republic,55,,
+Slovakia,55,,
 Slovenia,55,,
 Spain,55,,
 Sweden,55,,
 Switzerland,55,0,0
 Turkey,55,0,
 United Kingdom,55,,
-United States,55,2330,3.5
+United States of America,55,2330,3.5
