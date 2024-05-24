@@ -122,7 +122,9 @@ function MapChart(sliderValue){
 
             // Note: Just found out that this is not working yet, need to be the sum of every data
             // Look at Australia
-            function oriFill(d) {
+            // May remove parameter so it directly access the data
+            function oriFill(data) {
+              console.log(data);
               var value = d.properties ? d.properties.deaths : undefined; // Handle missing properties
               if (value !== undefined) {
                 if (value === 0) {
