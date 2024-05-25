@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Weekly Mortality of COVID-19</title>
-<link rel="stylesheet" href="2.css">
+<link rel="stylesheet" href="test.css">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="2.js"></script>
 <!-- <script src="2_1.js"></script> -->
@@ -14,97 +14,65 @@
   <h1>COVID-19</h1>
 </header>
 
-<div class="topnav">
-  <a href="#">Link</a>
-  <a href="#">Link</a>
-  <a href="#">Link</a>
+<div class="navbar" id="navbar">
+  <div class="logo">
+    <a href="#" style="font-size: 20px;">Chung & Mark</a>
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </div>
 </div>
 
 <main>
-  <section id="chart-container">
-    <h2>Weekly Mortality of COVID-19</h2>
-    <button id="des" class="collapse"></button>
-    <div class="desbox">
-      <p>
-        Description Here...
-      </p>
-    </div>
-    <!-- Placeholder for the dot plot chart -->
-    <div id="dot-plot">
-    </div>
-  </section>
-  
-  <aside>
-    <!-- Placeholder for the country diversity rankings and selection controls -->
-    <div id="select-measurement">
-      <h3>Select Chart</h3>
-      <button id=button1 onclick="callBar()">Bar Chart</button>
-      <button id=button1 onclick="callArea()">Area Chart</button>
-      <buttonid id=button1 onclick="displayVisualization('bubble')">Bubble</buttonid>
-      <button id="export-button" onclick="exportData()">Export Data</button>
-      
-    </div>
+  <div class="flex-container" id="flexContainer">
     
-    <!-- Placeholder for the world map -->
-    <section id="map-section">
-      <h2>World Map</h2>
-      <!--
-      <input type="text" id="map-search" placeholder="Search Map">
-      
-      <button id="reset-map">Reset</button>
-      
-      --<a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
-      -->
-      
-      <div id="map-container">
+    <section id="chart-container">
+      <h2>Weekly Mortality of COVID-19</h2>
+      <button id="des" class="collapse"></button>
+      <div class="desbox">
+        <p>
+          Description Here...
+        </p>
       </div>
-  
-    </div>
-    <div class="slidecontainer">
-      <input type="range" min="1" max="55" value="17" step="1" class="slider" id="myRange">
-      <p>Week: <span id="sliderValue">17</span></p>
-
-      <script>
-        var slider = document.getElementById("myRange");
-        var output = document.getElementById("sliderValue");
-        var debounceTimeout;
-
-        MapChart(slider.value);
-
-        slider.oninput = function() {
-          clearTimeout(debounceTimeout); 
-            // Clear the previous timeout
-            output.innerHTML = slider.value;
-          debounceTimeout = setTimeout(function() {
-            //output.innerHTML = slider.value; // Update the output value
-            var mapContainer = document.getElementById("map-container");
-            mapContainer.innerHTML = "";
-            MapChart(slider.value); // Pass the slider value to the MapChart function
-          }, 3); // Adjust the debounce delay as needed
-        }
-
-        var coll = document.getElementsByClassName("collapse");
-
-        for (i = 0; i < coll.length; i++) {
-          coll[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var content = this.nextElementSibling;
-            if (content.style.maxHeight){
-              content.style.maxHeight = null;
-            } else {
-              content.style.maxHeight = "50px";
-            } 
-          });
-        }
-
-      </script>
-
-    </div>
-    
-    
+      <!-- Placeholder for the dot plot chart -->
+      <div id="dot-plot">
+      </div>
     </section>
-  
-  </aside>
+    
+    <aside class="flex-item">
+      <div id="select-measurement">
+        <h3>Select Chart</h3>
+        <button id=button1 onclick="callBar()">Bar Chart</button>
+        <button id=button1 onclick="callArea()">Area Chart</button>
+        <button id=button1 onclick="displayVisualization('bubble')">Bubble</buttonid>
+        <button id="export-button" onclick="exportData()">Export Data</button>
+        
+      </div>
+      <!-- Placeholder for the country diversity rankings and selection controls -->
+      
+      <!-- Placeholder for the world map -->
+      <section id="map-section">
+        <h2 style="text-align:center;padding-top:10px">World Map</h2>
+        <!--
+        <input type="text" id="map-search" placeholder="Search Map">
+        
+        <button id="reset-map">Reset</button>
+        
+        --<a href="map.html" target="_blank" style="display: block; margin-top: 10px;">View Full-Size Map</a>
+        -->
+        
+        <div id="map-container">
+        </div>
+        <div class="slidecontainer">
+          <input type="range" min="1" max="55" value="17" step="1" class="slider" id="myRange">
+          <p style="padding-bottom:10;">Week: <span id="sliderValue">17</span></p>
+        </div>
+      </section>
+    </aside>
+  </div>
 
   <script>
     function displayVisualization(visualizationType) {
@@ -126,6 +94,59 @@
           break;
       }
     }
+
+    var slider = document.getElementById("myRange");
+    var output = document.getElementById("sliderValue");
+    var debounceTimeout;
+
+    MapChart(slider.value);
+
+    slider.oninput = function() {
+      clearTimeout(debounceTimeout); 
+        // Clear the previous timeout
+        output.innerHTML = slider.value;
+      debounceTimeout = setTimeout(function() {
+        //output.innerHTML = slider.value; // Update the output value
+        var mapContainer = document.getElementById("map-container");
+        mapContainer.innerHTML = "";
+        MapChart(slider.value); // Pass the slider value to the MapChart function
+      }, 3); // Adjust the debounce delay as needed
+    }
+
+    var coll = document.getElementsByClassName("collapse");
+
+    for (i = 0; i < coll.length; i++) {
+      coll[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.maxHeight){
+          content.style.maxHeight = null;
+        } else {
+          content.style.maxHeight = "50px";
+        } 
+      });
+    }
+
+    window.onscroll = function() {stickNavbar()};
+
+    const navbar = document.getElementById("navbar");
+    const sticky = navbar.offsetTop;
+
+    function stickNavbar() {
+      if (window.pageYOffset > sticky) {
+        navbar.classList.add("sticky");
+      } else {
+        navbar.classList.remove("sticky");
+      }
+    }
+
+    const flexContainer = document.getElementById('flexContainer');
+
+    window.addEventListener('scroll', function() {
+      const scrolled = window.scrollY / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      flexContainer.style.opacity = Math.min(scrolled, 1);
+    });
+
   </script>
 </main>
 

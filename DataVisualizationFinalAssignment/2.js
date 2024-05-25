@@ -120,8 +120,6 @@ function MapChart(sliderValue){
                 })
               ]);
 
-            // Note: Just found out that this is not working yet
-            // Look at Australia
             
             function oriFill(d) {
               var matchingData = filteredData.find(function(f) {
