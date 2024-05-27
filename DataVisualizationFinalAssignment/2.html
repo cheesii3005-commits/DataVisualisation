@@ -144,7 +144,7 @@
 
     window.addEventListener('scroll', function() {
       const scrolled = window.scrollY / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
-      flexContainer.style.opacity = Math.min(scrolled, 1);
+      flexContainer.style.opacity = Math.min(scrolled + .2, 1);
     });
 
   </script>

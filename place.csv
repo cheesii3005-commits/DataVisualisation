@@ -1,39 +1,4 @@
-Australia,Week,Deaths,Percentage of deaths
-Austria,Week,Deaths,Percentage of deaths
-Belgium,Week,Deaths,Percentage of deaths
-Canada,Week,Deaths,Percentage of deaths
-Chile,Week,Deaths,Percentage of deaths
-Colombia,Week,Deaths,Percentage of deaths
-Costa Rica,Week,Deaths,Percentage of deaths
-Czechia,Week,Deaths,Percentage of deaths
-Denmark,Week,Deaths,Percentage of deaths
-Estonia,Week,Deaths,Percentage of deaths
-Finland,Week,Deaths,Percentage of deaths
-France,Week,Deaths,Percentage of deaths
-Germany,Week,Deaths,Percentage of deaths
-Greece,Week,Deaths,Percentage of deaths
-Hungary,Week,Deaths,Percentage of deaths
-Iceland,Week,Deaths,Percentage of deaths
-Ireland,Week,Deaths,Percentage of deaths
-Israel,Week,Deaths,Percentage of deaths
-Italy,Week,Deaths,Percentage of deaths
-Japan,Week,Deaths,Percentage of deaths
-Korea,Week,Deaths,Percentage of deaths
-Latvia,Week,Deaths,Percentage of deaths
-Lithuania,Week,Deaths,Percentage of deaths
-Luxembourg,Week,Deaths,Percentage of deaths
-Mexico,Week,Deaths,Percentage of deaths
-New Zealand,Week,Deaths,Percentage of deaths
-Poland,Week,Deaths,Percentage of deaths
-Portugal,Week,Deaths,Percentage of deaths
-Slovak Republic,Week,Deaths,Percentage of deaths
-Slovenia,Week,Deaths,Percentage of deaths
-Spain,Week,Deaths,Percentage of deaths
-Sweden,Week,Deaths,Percentage of deaths
-Switzerland,Week,Deaths,Percentage of deaths
-Türkiye,Week,Deaths,Percentage of deaths
-United Kingdom,Week,Deaths,Percentage of deaths
-United States,Week,Deaths,Percentage of deaths
+Country,Week,Deaths,Percentage of deaths
 Australia,1,0,0
 Austria,1,64,2.7
 Belgium,1,72,2.6
