@@ -109,8 +109,8 @@
         //output.innerHTML = slider.value; // Update the output value
         var mapContainer = document.getElementById("map-container");
         mapContainer.innerHTML = "";
-        MapChart(slider.value); // Pass the slider value to the MapChart function
-      }, 3); // Adjust the debounce delay as needed
+        MapChart(slider.value); // Pass the slider value to the update function
+      }, 2); // Adjust the debounce delay as needed
     }
 
     var coll = document.getElementsByClassName("collapse");
