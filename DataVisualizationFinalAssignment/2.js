@@ -130,19 +130,35 @@ function MapChart(sliderValue){
         });
     });
 
-    var clickFunction = function(event, d) { 
-       var selected = !d.properties.selected;
-        d.properties.selected = selected;
-        d3.select(this)
-            .attr("fill", function(d) {
-                return selected ? "#FF69B4" : oriFill(d);
-            });
-        var selectedCountries = getSelectedCountries();
-        if (selected) {
-            d3.select("#dot-plot").selectAll("*").remove();
-            showChart(selectedCountries, type);
-        }
-    };
+// Global variable to keep track of the currently selected country
+var selectedCountry = null;
+
+var clickFunction = function(event, d) {
+    if (selectedCountry) {
+        selectedCountry.properties.selected = false;
+        d3.select(this).attr("fill", function(d) {
+            return "orange";
+        });
+    }
+
+    var selected = !d.properties.selected;
+    d.properties.selected = selected;
+
+    d3.select(this)
+        .attr("fill", function(d) {
+            return selected ? "#FF69B4" : "orange";
+        });
+
+    selectedCountry = d;
+
+    var selectedCountries = getSelectedCountries();
+
+    if (selected) {
+        d3.select("#dot-plot").selectAll("*").remove();
+        showChart(selectedCountries, type);
+    }
+};
+
 }
 
 function showChart(selectedCountries, chartType) {
