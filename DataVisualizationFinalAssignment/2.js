@@ -535,6 +535,7 @@ function AreaChart(data) {
   });
 }
 
+
 //___________________________________________________________//
 //Interface Function//
 function displayVisualization(visualizationType, chartData) {
