@@ -3,183 +3,162 @@ var type = "bar"
 
 
 function handleHoverEffect(element, hoverFill, oriFill){
-  //pre-append the title element
-  element.append("title")
-      .attr("fill", "transparent")
-      .text(function(d){
-          return "Death number: " + (d.Deaths === '' ? "Missing" : d.Deaths);
-      });
+    var tooltip = d3.select("#tooltip");
 
-  element
-      .on("mouseover", function(event, d){
-        d3.select(this)
-            .transition()
-            .duration(50)
-            .ease(d3.easeCubicInOut)
-            .attr("fill", hoverFill);
+    element
+        .on("mouseover", function(event, d){
+            d3.selectAll("path")
+                .transition()
+                .duration(200)
+                .style("opacity", .5);
 
-        element.append("text")
-            .attr("id", "tooltip")
-            .attr("text-anchor", "middle")
-            .attr("font-family", "sans-serif")
-            .attr("font-size", "11px")
-            .attr("font-weight", "bold")
-            .attr("fill", "black")
-            .attr("z-index", "10")
-            .text(d.Deaths)
-      })
-      .on("mouseout", function(event, d){
+            d3.select(this)
+                .transition()
+                .duration(200)
+                .style("opacity", 2)
+                .style("stroke", "white");
 
-        d3.select(this)
-            .transition()
-            .duration(250)
-            .ease(d3.easeCubicInOut)
-            .attr("fill", function(d){
-              return oriFill(d)
-            });
+            // Set tooltip content and position
+            tooltip.transition()
+                .duration(200)
+                .style("opacity", .9);
+            tooltip.html("Country: " + d.properties.sovereignt + "<br/>" + "Death number: " + (d.properties.deaths === '' ? "Missing" : d.properties.deaths))
+                .style("left", (event.pageX + 5) + "px")
+                .style("top", (event.pageY - 28) + "px");
+        })
+        .on("mousemove", function(event) {
+            // Move the tooltip with the mouse
+            tooltip
+              .style("left", (event.pageX + 10) + "px")
+              .style("top", (event.pageY - 20) + "px");
+          })
+        .on("mouseout", function(event, d){
+            d3.selectAll("path")
+                .transition()
+                .duration(200)
+                .style("opacity", .8);
 
-        d3.select("#tooltip") //select the pre-appended text
-            .remove()
-      });
+            d3.select(this)
+                .transition()
+                .duration(200)
+                .style("stroke", "transparent");
+
+            // Hide tooltip
+            tooltip.transition()
+                .duration(500)
+                .style("opacity", 0);
+        });
 }
 
 
-//Debug1
 function MapChart(sliderValue){
-  var sliderValue = sliderValue;
-  var width = 500;
-  var height = 450;
+    var sliderValue = sliderValue;
+    var width = 500;
+    var height = 450;
+    var hoverFill = "orange";
+    var projection = d3.geoMercator().translate([width/2, height/2]).scale(48).center([10, 54]);
+    var path = d3.geoPath()
+                 .projection(projection);
+    var svg = d3.select("#map-container")
+                .append("svg")
+                .attr("width", width)
+                .attr("height", height);
 
+    var g = svg.append("g");
 
-  var hoverFill = "orange"
+    // Define zoom behavior
+    var zoom = d3.zoom()
+        .scaleExtent([1, 8]) // Limit zoom level
+        .on("zoom", function(event) {
+            g.attr("transform", event.transform); // Apply transform to the group
+        });
 
-  var projection = d3.geoMercator()
-                      .translate([width/2, height/2])
-                      .scale(48)
-                      .center([10, 54]); 
-                  
-  var path = d3.geoPath()
-                .projection(projection);
+    // Apply zoom behavior to the SVG
+    svg.call(zoom);
 
+    d3.csv("processed_data.csv").then(function(data) {    
+        var filteredData = data.filter(function(d) {
+            return d.Week == sliderValue;
+        });
 
-  var svg = d3.select("#map-container")
-               .append("svg")
-               .attr("width", width)
-               .attr("height", height);
-
-               d3.csv("processed_data.csv")
-               .then(function(data) {    
-            var filteredData = data.filter(function(d) 
-            {
-              return d.Week == sliderValue;
-            });
-
-            d3.json("place.json")
-             .then(function(json) {
-
-               // merge data
-              for (var i = 0; i < filteredData.length; i++) {
-                var Country = filteredData[i].Country; 
+        d3.json("place.json").then(function(json) {
+            for (var i = 0; i < filteredData.length; i++) {
+                var Country = filteredData[i].Country;
                 var Week = filteredData[i].Week;
                 var Deaths = parseFloat(filteredData[i].Deaths);
                 var Percentage_of_deaths = parseFloat(filteredData[i]["Percentage of deaths"]);
-                //Debug3--
 
-                for (var j = 0; j < json.features.length; j++)  
-                {
-                  var jsonCountry = json.features[j].properties.sovereignt;
-                  if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
-                    json.features[j].properties.week = Week;
-                    json.features[j].properties.deaths = Deaths;
-                    json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;  
-                    break;
-                  } else {
-                    console.log(Country)
-                  }
+                for (var j = 0; j < json.features.length; j++) {
+                    var jsonCountry = json.features[j].properties.sovereignt;
+                    if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
+                        json.features[j].properties.week = Week;
+                        json.features[j].properties.deaths = Deaths;
+                        json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;
+                        break;
+                    }
                 }
-                
-              }
-
-              var color = d3.scaleQuantize()
-              .range(["#feebe2",  // lightest color
-                      "#fcc5c0",
-                      "#fa9fb5",
-                      "#f070a6",
-                      "#e64c8c",
-                      "#ce2369",
-                      "#b71d4f",
-                      "#9f1636",
-                      "#de2730"   // darkest color
-              ])
-              .domain([
-                d3.min(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) { 
-                  return +d.properties.deaths; 
-                }),
-                d3.max(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) { 
-                  return +d.properties.deaths; 
-                })
-              ]);
-
-            
-            function oriFill(d) {
-              var matchingData = filteredData.find(function(f) {
-                return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
-              });
-            
-              return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000"; // change to ddd after, put 0 now for debug 
             }
 
-              svg.selectAll("path")
+            var color = d3.scaleQuantize()
+            .range(["#feebe2", "#fcc5c0", "#fa9fb5", "#f070a6", "#e64c8c", "#ce2369", "#b71d4f", "#9f1636", "#de2730"])
+            .domain([
+                d3.min(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
+                    return +d.properties.deaths;
+                }),
+                d3.max(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
+                    return +d.properties.deaths;
+                })
+            ]);
+
+            function oriFill(d) {
+                var matchingData = filteredData.find(function(f) {
+                    return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                });
+                return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
+            }
+
+            var countries = g.selectAll("path")
                 .data(json.features)
                 .enter()
                 .append("path")
                 .attr("d", path)
                 .attr("fill", oriFill)
-                .on("click", clickFunction)
-                .on("mouseover", function(event, d) {
-                  if (d.properties.selected) return; 
-                  d3.select(this).transition()
-                                  .duration(50)
-                                  .ease(d3.easeCubicInOut)
-                                  .attr("fill", hoverFill);
-
-                  d3.select(this).append("title")
-                          .attr("fill", "transparent")
-                          .text(function(d){
-                              return "Country: " + (d.properties.sovereignt);
-                          });
-                })
-                .on("mouseout", function(event, d) {
-                  if (d.properties.selected) return; 
-                  d3.select(this).transition()
-                                  .duration(250)
-                                  .ease(d3.easeCubicInOut)
-                                  .attr("fill", oriFill);
-                });
-              });
-            }); 
+                .on("click", clickFunction);
             
-  //Debug2    
-  var clickFunction = function(event, d) {
+            // Apply hover effect with tooltip
+            handleHoverEffect(countries, hoverFill, oriFill);
+        });
+    });
+
+// Global variable to keep track of the currently selected country
+var selectedCountry = null;
+
+var clickFunction = function(event, d) {
+    if (selectedCountry) {
+        selectedCountry.properties.selected = false;
+        d3.select(this).attr("fill", function(d) {
+            return "orange";
+        });
+    }
 
     var selected = !d.properties.selected;
     d.properties.selected = selected;
-  
+
     d3.select(this)
-      .attr("fill", function(d) {
-        return selected ? "#FF69B4" : "orange";
-      });
-  
+        .attr("fill", function(d) {
+            return selected ? "#FF69B4" : "orange";
+        });
+
+    selectedCountry = d;
+
     var selectedCountries = getSelectedCountries();
-  
+
     if (selected) {
-      // clear the chart area before redrawing
-      d3.select("#dot-plot").selectAll("*").remove();
-      showChart(selectedCountries, type);
-    } else {
-      // country is being deselected (selected is false)
+        d3.select("#dot-plot").selectAll("*").remove();
+        showChart(selectedCountries, type);
     }
-  };  
+};
+
 }
 
 function showChart(selectedCountries, chartType) {
@@ -555,6 +534,7 @@ function AreaChart(data) {
     }
   });
 }
+
 
 //___________________________________________________________//
 //Interface Function//
