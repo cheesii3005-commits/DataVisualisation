@@ -2,9 +2,8 @@
 var type = "bar"
 
 
-function handleHoverEffect(element, hoverFill, oriFill, countriesInCSV){
+function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
     var tooltip = d3.select("#tooltip");
-
     element
         .on("mouseover", function(event, d){
           //1***If */
@@ -12,18 +11,20 @@ function handleHoverEffect(element, hoverFill, oriFill, countriesInCSV){
 
             d3.selectAll("path")
                 .transition()
-                .duration(200)
+                .duration(100)
+                .ease(d3.easeCubicInOut)
                 .style("opacity", .5);
 
             d3.select(this)
                 .transition()
-                .duration(200)
+                .duration(0)
                 .style("opacity", 2)
-                .style("stroke", "white");
+                .style("stroke", "white")
+                .style("stroke-width", "0.7px");
 
             // Set tooltip content and position
             tooltip.transition()
-                .duration(200)
+                .duration(100)
                 .style("opacity", .9);
             tooltip.html("Country: " + d.properties.sovereignt + "<br/>" + "Death number: " + (d.properties.deaths === '' ? "Missing" : d.properties.deaths))
                 .style("left", (event.pageX + 5) + "px")
@@ -41,17 +42,16 @@ function handleHoverEffect(element, hoverFill, oriFill, countriesInCSV){
           if (!countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
             d3.selectAll("path")
                 .transition()
-                .duration(200)
-                .style("opacity", .8);
+                .duration(100)
+                .ease(d3.easeCubicInOut)
+                .style("opacity", 1);
 
             d3.select(this)
-                .transition()
-                .duration(200)
-                .style("stroke", "transparent");
+                .style("stroke", "none");
 
             // Hide tooltip
             tooltip.transition()
-                .duration(500)
+                .duration(100)
                 .style("opacity", 0);
         });
 }
@@ -91,81 +91,91 @@ function MapChart(sliderValue){
             return d.Week == sliderValue;
         });
 
+      d3.csv("weekly-covid-deaths.csv") // Load the new dataset
+      .then(function (weeklyDeathsData) {
+        var supData = weeklyDeathsData.filter(function (d) {
+          return d.Week == sliderValue;
+        });
+
         //3***Filter Countries in CSV */
-        var countriesInCSV = filteredData.map(function(d) {
-          return d.Country.toLowerCase().trim();
-      });
+          var countriesInCSV = supData.map(function(d) {
+            return d.Entity.toLowerCase().trim();
+          });
 
-        d3.json("place.json").then(function(json) {
-            for (var i = 0; i < filteredData.length; i++) {
-                var Country = filteredData[i].Country;
-                var Week = filteredData[i].Week;
-                var Deaths = parseFloat(filteredData[i].Deaths);
-                var Percentage_of_deaths = parseFloat(filteredData[i]["Percentage of deaths"]);
+          d3.json("place.json").then(function(json) {
+            for (var k = 0; k < supData.length; k++){
+              var Country = supData[k].Entity;
+              var Week = parseFloat(supData[k].Week);
+              var Deaths = parseFloat(supData[k].Deaths);
 
-                for (var j = 0; j < json.features.length; j++) {
-                    var jsonCountry = json.features[j].properties.sovereignt;
-                    if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
-                        json.features[j].properties.week = Week;
-                        json.features[j].properties.deaths = Deaths;
-                        json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;
-                        break;
-                    }
-                }
+              for (var i = 0; i < filteredData.length; i++) {
+                  var Percentage_of_deaths = parseFloat(filteredData[i]["Percentage of deaths"]);
+
+                  for (var j = 0; j < json.features.length; j++) {
+                      var jsonCountry = json.features[j].properties.sovereignt;
+                      if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
+                          json.features[j].properties.week = Week;
+                          json.features[j].properties.deaths = Deaths;
+                          json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;
+                          break;
+                      }
+                  }
+              }
             }
 
-            var color = d3.scaleQuantize()
-            .range(["#feebe2", "#fcc5c0", "#fa9fb5", "#f070a6", "#e64c8c", "#ce2369", "#b71d4f", "#9f1636", "#de2730"])
-            .domain([
-                d3.min(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
-                    return +d.properties.deaths;
-                }),
-                d3.max(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
-                    return +d.properties.deaths;
-                })
-            ]);
+              var color = d3.scaleQuantize()
+              .range(["#feebe2", "#fcc5c0", "#fa9fb5", "#f070a6", "#e64c8c", "#ce2369", "#b71d4f", "#9f1636", "#de2730"])
+              .domain([
+                  d3.min(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
+                      return +d.properties.deaths;
+                  }),
+                  d3.max(json.features.filter(function(d) { return (d.properties.deaths !== '' && d.properties.deaths >= 0); }), function(d) {
+                      return +d.properties.deaths;
+                  })
+              ]);
 
-            function oriFill(d) {
-                var matchingData = filteredData.find(function(f) {
-                    return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
-                });
-                return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
-            }
+              function oriFill(d) {
+                  var matchingData = supData.find(function(f) {
+                      return f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                  });
+                  return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
+              }
 
-            ////4.Append circles to represent value based on radius (Zoom and Drag)-4.1
-            var circles = g.selectAll("circle")
-                .data(json.features)
-                .enter()
-                .append("circle")
-                .attr("cx", function(d) {
-                    return projection(d3.geoCentroid(d))[0];
-                })
-                .attr("cy", function(d) {
-                    return projection(d3.geoCentroid(d))[1];
-                })
-                .attr("r", function(d) {
-                    var matchingData = filteredData.find(function(f) {
-                        return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
-                    });
-                    return matchingData ? Math.sqrt(matchingData.Deaths) * 0.5 : 0; // Adjust the scale factor as needed
-                })
-                .attr("fill", "red") // Set the fill color of the circles
-                .attr("opacity", 0.5); // Set the opacity of the circles
+              ////4.Append circles to represent value based on radius (Zoom and Drag)-4.1
+              var circles = g.selectAll("circle")
+                  .data(json.features)
+                  .enter()
+                  .append("circle")
+                  .attr("cx", function(d) {
+                      return projection(d3.geoCentroid(d))[0];
+                  })
+                  .attr("cy", function(d) {
+                      return projection(d3.geoCentroid(d))[1];
+                  })
+                  .attr("r", function(d) {
+                      var matchingData = filteredData.find(function(f) {
+                          return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                      });
+                      return matchingData ? Math.sqrt(matchingData.Deaths) * 0.5 : 0; // Adjust the scale factor as needed
+                  })
+                  .attr("fill", "red") // Set the fill color of the circles
+                  .attr("opacity", 0.5); // Set the opacity of the circles
 
-            var countries = g.selectAll("path")
-                .data(json.features)
-                .enter()
-                .append("path")
-                .attr("d", path)
-                .attr("fill", oriFill)
-                //*** */
-                .on("click", clickFunction);
-            
-            // Apply hover effect with tooltip
-            //5.*** */
-            handleHoverEffect(countries, hoverFill, oriFill, countriesInCSV);
+              var countries = g.selectAll("path")
+                  .data(json.features)
+                  .enter()
+                  .append("path")
+                  .attr("d", path)
+                  .attr("fill", oriFill)
+                  //*** */
+                  .on("click", clickFunction);
+              
+              // Apply hover effect with tooltip
+              //5.*** */
+              handleMapHoverEffect(countries, hoverFill, oriFill, countriesInCSV);
         });
     });
+});
 
 // Global variable to keep track of the currently selected country
 var selectedCountry = null;
@@ -173,7 +183,6 @@ var selectedCountry = null;
 var clickFunction = function(event, d) {
     if (selectedCountry) {
         selectedCountry.properties.selected = false;
-        //6.*** *
     }
 
     var selected = !d.properties.selected;
@@ -272,10 +281,10 @@ function getSelectedCountries() {
     });
 
   var filDat = [];
-  return d3.csv("processed_data.csv").then(function(data) {
+  return d3.csv("weekly-covid-deaths.csv").then(function(data) {
     data.forEach(function(d) {
       for (var i = 0; i < selectedCountries.length; i++) {
-        if (d.Country === selectedCountries[i].name) {
+        if (d.Entity === selectedCountries[i].name) {
           filDat.push(d);
           break; // Exit the loop if a match is found
         }
@@ -295,6 +304,52 @@ function exportData2(countryData) {
 //___________________________________________________________//
 //Visualization Function//
 
+
+function handleHoverEffect(element, hoverFill, oriFill){
+  //pre-append the title element
+  var tooltip = d3.select("#tooltip");
+
+  element
+      .on("mouseover", function(event, d){
+        d3.select(this)
+            .transition()
+            .duration(50)
+            .ease(d3.easeCubicInOut)
+            .attr("fill", hoverFill);
+
+        tooltip.transition()
+            .duration(100)
+            .style("opacity", .9);
+        tooltip.html("Death number: " + (d.Deaths === '' ? "Missing" : d.Deaths))
+            .style("left", (event.pageX + 5) + "px")
+            .style("top", (event.pageY - 28) + "px");
+      })
+      .on("mousemove", function(event) {
+        // Move the tooltip with the mouse
+        tooltip
+          .style("left", (event.pageX + 10) + "px")
+          .style("top", (event.pageY - 20) + "px");
+      })
+      .on("mouseout", function(event, d){
+
+        d3.select(this)
+            .transition()
+            .duration(250)
+            .ease(d3.easeCubicInOut)
+            .attr("fill", function(d){
+              return oriFill(d)
+            });
+
+        tooltip.transition()
+            .duration(100)
+            .style("opacity", 0);
+
+      });
+}
+
+
+//needs to be the sum of every week
+// can do function for sum (d3.sum is not usable)
 function BarChart(data) {
 
   var svg = d3.select("#dot-plot");
@@ -312,8 +367,6 @@ function BarChart(data) {
         d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })
       ])
       .range(["#00098a", "#2694de"]); // dark to light
-
-    console.log(filteredData); 
 
     svg = svg.append("svg")
       .attr("class", "chart")

@@ -136,7 +136,6 @@ header h1 {
   }
 
   #map-section {
-    background-color: #4e4c4e;
     border-radius: 1pc;
   }
   
@@ -149,7 +148,7 @@ header h1 {
   }
   
   #map-container {
-    width: 90%;
+    width: 90vw;
     height: 449px;
     border: 1px solid #0a0a0a;
     border-radius: 2pc;
