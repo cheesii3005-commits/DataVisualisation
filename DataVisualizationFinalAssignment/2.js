@@ -2,11 +2,14 @@
 var type = "bar"
 
 
-function handleHoverEffect(element, hoverFill, oriFill){
+function handleHoverEffect(element, hoverFill, oriFill, countriesInCSV){
     var tooltip = d3.select("#tooltip");
 
     element
         .on("mouseover", function(event, d){
+          //1***If */
+          if (!countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
+
             d3.selectAll("path")
                 .transition()
                 .duration(200)
@@ -33,6 +36,9 @@ function handleHoverEffect(element, hoverFill, oriFill){
               .style("top", (event.pageY - 20) + "px");
           })
         .on("mouseout", function(event, d){
+
+          //2***If */
+          if (!countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
             d3.selectAll("path")
                 .transition()
                 .duration(200)
@@ -56,9 +62,13 @@ function MapChart(sliderValue){
     var width = 500;
     var height = 450;
     var hoverFill = "orange";
-    var projection = d3.geoMercator().translate([width/2, height/2]).scale(48).center([10, 54]);
+    var projection = d3.geoMercator()
+                       .translate([width/2, height/2])
+                       .scale(48)
+                       .center([10, 54]);
     var path = d3.geoPath()
                  .projection(projection);
+
     var svg = d3.select("#map-container")
                 .append("svg")
                 .attr("width", width)
@@ -80,6 +90,11 @@ function MapChart(sliderValue){
         var filteredData = data.filter(function(d) {
             return d.Week == sliderValue;
         });
+
+        //3***Filter Countries in CSV */
+        var countriesInCSV = filteredData.map(function(d) {
+          return d.Country.toLowerCase().trim();
+      });
 
         d3.json("place.json").then(function(json) {
             for (var i = 0; i < filteredData.length; i++) {
@@ -117,16 +132,38 @@ function MapChart(sliderValue){
                 return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
             }
 
+            ////4.Append circles to represent value based on radius (Zoom and Drag)-4.1
+            var circles = g.selectAll("circle")
+                .data(json.features)
+                .enter()
+                .append("circle")
+                .attr("cx", function(d) {
+                    return projection(d3.geoCentroid(d))[0];
+                })
+                .attr("cy", function(d) {
+                    return projection(d3.geoCentroid(d))[1];
+                })
+                .attr("r", function(d) {
+                    var matchingData = filteredData.find(function(f) {
+                        return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                    });
+                    return matchingData ? Math.sqrt(matchingData.Deaths) * 0.5 : 0; // Adjust the scale factor as needed
+                })
+                .attr("fill", "red") // Set the fill color of the circles
+                .attr("opacity", 0.5); // Set the opacity of the circles
+
             var countries = g.selectAll("path")
                 .data(json.features)
                 .enter()
                 .append("path")
                 .attr("d", path)
                 .attr("fill", oriFill)
+                //*** */
                 .on("click", clickFunction);
             
             // Apply hover effect with tooltip
-            handleHoverEffect(countries, hoverFill, oriFill);
+            //5.*** */
+            handleHoverEffect(countries, hoverFill, oriFill, countriesInCSV);
         });
     });
 
@@ -136,17 +173,15 @@ var selectedCountry = null;
 var clickFunction = function(event, d) {
     if (selectedCountry) {
         selectedCountry.properties.selected = false;
-        d3.select(this).attr("fill", function(d) {
-            return "orange";
-        });
+        //6.*** *
     }
 
     var selected = !d.properties.selected;
     d.properties.selected = selected;
 
-    d3.select(this)
+    d3.select("path")//7.*** *7.1/
         .attr("fill", function(d) {
-            return selected ? "#FF69B4" : "orange";
+            return selected ? "orange" : "pink";
         });
 
     selectedCountry = d;
