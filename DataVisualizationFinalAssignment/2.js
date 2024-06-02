@@ -7,7 +7,7 @@ function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
     element
         .on("mouseover", function(event, d){
           //1***If */
-          if (!countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
+          if (!countriesInCSV.includes(d.properties.admin.toLowerCase().trim()) || !countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
 
             d3.selectAll("path")
                 .transition()
@@ -26,7 +26,7 @@ function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
             tooltip.transition()
                 .duration(100)
                 .style("opacity", .9);
-            tooltip.html("Country: " + d.properties.sovereignt + "<br/>" + "Death number: " + (d.properties.deaths === '' ? "Missing" : d.properties.deaths))
+            tooltip.html("Country: " + d.properties.admin + "<br/>" + "Death number: " + (d.properties.deaths === '' ? "Missing" : d.properties.deaths))
                 .style("left", (event.pageX + 5) + "px")
                 .style("top", (event.pageY - 28) + "px");
         })
@@ -39,7 +39,7 @@ function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
         .on("mouseout", function(event, d){
 
           //2***If */
-          if (!countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
+          if (!countriesInCSV.includes(d.properties.admin.toLowerCase().trim()) || !countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) return;
             d3.selectAll("path")
                 .transition()
                 .duration(100)
@@ -78,7 +78,7 @@ function MapChart(sliderValue){
 
     // Define zoom behavior
     var zoom = d3.zoom()
-        .scaleExtent([1, 8]) // Limit zoom level
+        .scaleExtent([1, 10]) // Limit zoom level
         .on("zoom", function(event) {
             g.attr("transform", event.transform); // Apply transform to the group
         });
@@ -113,11 +113,13 @@ function MapChart(sliderValue){
 
                   for (var j = 0; j < json.features.length; j++) {
                       var jsonCountry = json.features[j].properties.sovereignt;
-                      if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim()) {
+                      var jsonAd = json.features[j].properties.admin
+                      if (Country.toLowerCase().trim() == jsonCountry.toLowerCase().trim() || Country.toLowerCase().trim() == jsonAd.toLowerCase().trim()) {
                           json.features[j].properties.week = Week;
                           json.features[j].properties.deaths = Deaths;
                           json.features[j].properties.percentage_of_deaths = Percentage_of_deaths;
                           break;
+                      }else{
                       }
                   }
               }
@@ -136,13 +138,13 @@ function MapChart(sliderValue){
 
               function oriFill(d) {
                   var matchingData = supData.find(function(f) {
-                      return f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                      return f.Entity.toLowerCase().trim() === d.properties.admin.toLowerCase().trim() || f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
                   });
                   return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
               }
 
               ////4.Append circles to represent value based on radius (Zoom and Drag)-4.1
-              var circles = g.selectAll("circle")
+              g.selectAll("circle")
                   .data(json.features)
                   .enter()
                   .append("circle")
@@ -153,13 +155,13 @@ function MapChart(sliderValue){
                       return projection(d3.geoCentroid(d))[1];
                   })
                   .attr("r", function(d) {
-                      var matchingData = filteredData.find(function(f) {
-                          return f.Country.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
+                      var matchingData = supData.find(function(f) {
+                          return f.Entity.toLowerCase().trim() === d.properties.admin.toLowerCase().trim() || f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
                       });
-                      return matchingData ? Math.sqrt(matchingData.Deaths) * 0.5 : 0; // Adjust the scale factor as needed
+                      return matchingData ? Math.sqrt(matchingData.Deaths) * 0.2 : 0; // Adjust the scale factor as needed
                   })
                   .attr("fill", "red") // Set the fill color of the circles
-                  .attr("opacity", 0.5); // Set the opacity of the circles
+                  .attr("opacity", 0.4); // Set the opacity of the circles
 
               var countries = g.selectAll("path")
                   .data(json.features)
@@ -167,8 +169,17 @@ function MapChart(sliderValue){
                   .append("path")
                   .attr("d", path)
                   .attr("fill", oriFill)
-                  //*** */
-                  .on("click", clickFunction);
+                  .attr("stroke", function(d) {
+                    return d.properties.selected ? "green" : "none";
+                  })
+                  .attr("stroke-width", function(d) {
+                      return d.properties.selected ? 2 : 0;
+                  })
+                  .on("click", function(event, d) {
+                      if (countriesInCSV.includes(d.properties.sovereignt.toLowerCase().trim())) {
+                          clickFunction.call(this, event, d);
+                      }
+                  });
               
               // Apply hover effect with tooltip
               //5.*** */
@@ -181,26 +192,28 @@ function MapChart(sliderValue){
 var selectedCountry = null;
 
 var clickFunction = function(event, d) {
-    if (selectedCountry) {
-        selectedCountry.properties.selected = false;
-    }
+        
+  if (selectedCountry && selectedCountry !== this) {
+      selectedCountry.__data__.properties.selected = false;
+      d3.select(selectedCountry)
+          .attr("stroke", "none")
+          .attr("stroke-width", 0);
+  }
 
-    var selected = !d.properties.selected;
-    d.properties.selected = selected;
+  d.properties.selected = !d.properties.selected;
 
-    d3.select("path")//7.*** *7.1/
-        .attr("fill", function(d) {
-            return selected ? "orange" : "pink";
-        });
+  d3.select(this)
+      .attr("stroke", d.properties.selected ? "green" : "none")
+      .attr("stroke-width", d.properties.selected ? 2 : 0);
 
-    selectedCountry = d;
+  selectedCountry = d.properties.selected ? this : null;
 
-    var selectedCountries = getSelectedCountries();
+  var selectedCountries = getSelectedCountries();
 
-    if (selected) {
-        d3.select("#dot-plot").selectAll("*").remove();
-        showChart(selectedCountries, type);
-    }
+  if (d.properties.selected) {
+      d3.select("#dot-plot").selectAll("*").remove();
+      showChart(selectedCountries, type);
+  }
 };
 
 }
@@ -273,7 +286,8 @@ function getSelectedCountries() {
       if (d !== null) {
         if (d.properties && d.properties.selected) {
           var countryData = {
-            name: d.properties.sovereignt,
+            ad: d.properties.admin,
+            name: d.properties.sovereignt
           };
           selectedCountries.push(countryData);
         }
@@ -284,7 +298,7 @@ function getSelectedCountries() {
   return d3.csv("weekly-covid-deaths.csv").then(function(data) {
     data.forEach(function(d) {
       for (var i = 0; i < selectedCountries.length; i++) {
-        if (d.Entity === selectedCountries[i].name) {
+        if (d.Entity === selectedCountries[i].name || d.Entity === selectedCountries[i].ad) {
           filDat.push(d);
           break; // Exit the loop if a match is found
         }
@@ -351,6 +365,7 @@ function handleHoverEffect(element, hoverFill, oriFill){
 //needs to be the sum of every week
 // can do function for sum (d3.sum is not usable)
 function BarChart(data) {
+  console.log(data)
 
   var svg = d3.select("#dot-plot");
   var w = parseInt(svg.style('width'));
@@ -363,8 +378,8 @@ function BarChart(data) {
 
     var colorScale = d3.scaleLinear()
       .domain([
-        d3.min(filteredData, function(d) { return d.Deaths !== '' ? parseFloat(d.Deaths) : Infinity; }), 
-        d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })
+        d3.min(filteredData, function(d) { return d.Weekly_Deaths !== '' ? parseFloat(d.Weekly_Deaths) : Infinity; }), 
+        d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); })
       ])
       .range(["#00098a", "#2694de"]); // dark to light
 
@@ -383,7 +398,7 @@ function BarChart(data) {
       .scale(xScale);
 
     yScale = d3.scaleLinear()
-      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })])
+      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); })])
       .range([h - padding, padding]);
 
     var yAxis = d3.axisLeft()
@@ -398,15 +413,15 @@ function BarChart(data) {
         .attr("x", function(d) { return xScale(d.Week); }) 
         .attr("y", h - padding)  // Initial y at bottom
         .attr("width", xScale.bandwidth())
-        .attr("fill", function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); })
+        .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); })
         .transition()
         .duration(1000)
         .ease(d3.easeCubicInOut)
-        .attr("opacity", function(d) { return d.Deaths === '' ? 0.5 : 1})
-        .attr("y", function(d) { return yScale(d.Deaths === '' ? d3.max(filteredData, function(d) { return parseFloat(d.Deaths); }) : d.Deaths); }) 
-        .attr("height", function(d) { return d.Deaths === '' ? h - padding - yScale(d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })) : h - padding - yScale(d.Deaths); })
+        .attr("opacity", function(d) { return d.Weekly_Deaths === '' ? 0.5 : 1})
+        .attr("y", function(d) { return yScale(d.Weekly_Deaths === '' ? d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); }) : d.Weekly_Deaths); }) 
+        .attr("height", function(d) { return d.Weekly_Deaths === '' ? h - padding - yScale(d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); })) : h - padding - yScale(d.Weekly_Deaths); })
         .on('end', function(d) {
-          d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Deaths === '' ? "gray" : colorScale(d.Deaths); });
+          d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
         });
 
     svg.append("g")
@@ -429,12 +444,12 @@ function AreaChart(data) {
   var padding = 30;
   var duration = 500;
 
-
-  //try to work on this tmr (can ask ai how to get hover position from mouse)
-  //reference: https://d3-graph-gallery.com/graph/line_cursor.html
-  var bisect = d3.bisector(function(d) { return d.Week; }).left;
-
+  var parseDate = d3.timeParse("%d/%m/%Y");
   data.then(function(filteredData) {
+    filteredData.forEach(function(d) {
+      d.Day = parseDate(d.Day); // Parse the date string to a Date object
+    });
+    filteredData.sort(function(a, b) { return a.Day - b.Day; }); // Sort data by date
 
     console.log(filteredData); 
 
@@ -445,14 +460,6 @@ function AreaChart(data) {
     var defs = svg.append("defs");
 
     var defs = svg.append("defs");
-
-    var focus = svg
-    .append('g')
-    .append('circle')
-      .style("fill", "purple")
-      //.style("z-index", 100)
-      .attr('r', 8.5)
-      .style("opacity", 0)
 
   //Create the text that travels along the curve of chart
     var focusText = svg
@@ -494,9 +501,9 @@ function AreaChart(data) {
       .attr("style", "stop-color: #84c8f5;"); 
 
 
-    xScale = d3.scaleLinear()
-      .domain([1, 55])
-      .range([padding, w - padding])
+      xScale = d3.scaleTime()
+      .domain(d3.extent(filteredData, function(d) { return d.Day; }))
+      .range([padding, w - padding]);
 
     var xAxis = d3.axisBottom()
       .ticks(10)
@@ -511,12 +518,12 @@ function AreaChart(data) {
       .scale(yScale);
 
     var line = d3.line()
-      .x(function(d) { return xScale(d.Week); })
+      .x(function(d) { return xScale(d.Day); }) // Use the parsed date
       .y(function(d) { return yScale(d.Deaths); });
 
     var area = d3.area()
       .defined(function(d) { return d.Deaths !== undefined; })
-      .x(function(d) { return xScale(d.Week); })
+      .x(function(d) { return xScale(d.Day); }) // Use the parsed date
       .y0(function() { return yScale.range()[0]; })
       .y1(function(d) { return yScale(d.Deaths); });
 
@@ -555,71 +562,28 @@ function AreaChart(data) {
       .call(yAxis)
       .select(".domain").remove();
 
-    svg
-      .append('rect')
-      .style("fill", "none")
-      .style("pointer-events", "all")
-      .attr('width', w)
-      .attr('height', h)
-      .on('mouseover', mouseover)
-      .on('mousemove', function(event) {
-        var x0 = xScale.invert(d3.pointer(event)[0]);
-        var i = bisect(filteredData, x0, 0);
-        var selectedData = filteredData[i]; // Access data point using index
-        console.log(selectedData)
 
-        if(selectedData.Deaths !== "" && selectedData.Week !== undefined){
-          focus
-            .style("fill", function() { 
-              var deathRange = d3.extent(filteredData, function(d) { return parseFloat(d.Deaths); });  //extent = min max value
-
-              var deathRatio = (selectedData.Deaths - deathRange[0]) / (deathRange[1] - deathRange[0]); 
-
-              var blueValue = Math.round(deathRatio * 255); 
-              
-              return "rgb(0, 0, " + blueValue + ")"; 
-            })
-            .attr("cx", xScale(selectedData.Week)) 
-            .attr("cy", yScale(selectedData.Deaths)); 
-          focusText
-            .html("Week: " + selectedData.Week + " - Deaths: " + selectedData.Deaths)
-            .transition()
-            .duration(50)
-            .attr("fill", "black")
-            .attr("x", xScale(selectedData.Week) + 15)
-            .attr("y", yScale(selectedData.Deaths));
-        } else if (selectedData.Week === undefined) {
-          focusText
-            .html("Week out of range")
-        } else if (selectedData.Deaths === "" || selectedData.Deaths === undefined) {
-          focus
-            .transition()
-            .duration(40)
-            .style("fill", "grey")
-            .attr("cx", xScale(selectedData.Week)) 
-            .attr("cy", yScale(selectedData.Deaths)); 
-          focusText
-            .html("Week: " + selectedData.Week + " - Deaths: Missing")
-            .transition()
-            .duration(40)
-            .attr("fill", "grey")
-            .attr("x", xScale(selectedData.Week) + 15)
-            .attr("y", yScale(selectedData.Deaths));
-        }
+    var tooltip = d3.select("#tooltip");
+    svg.selectAll(".dot")
+      .data(filteredData)
+      .enter().append("circle")
+      .attr("class", "dot")
+      .attr("cx", function(d) { return xScale(d.Day); })
+      .attr("cy", function(d) { return yScale(d.Deaths); })
+      .attr("r", 5)
+      .on("mouseover", function(event, d) {
+        tooltip.transition()
+          .duration(200)
+          .style("opacity", .9);
+        tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Deaths)
+          .style("left", (event.pageX) + "px")
+          .style("top", (event.pageY - 28) + "px");
       })
-      .on('mouseout', mouseout);
-  
-  
-    // What happens when the mouse move -> show the annotations at the right positions.
-    function mouseover() {
-      focus.style("opacity", 0.8)
-      focusText.style("opacity",1)
-    }
-  
-    function mouseout() {
-      focus.style("opacity", 0)
-      focusText.style("opacity", 0)
-    }
+      .on("mouseout", function(d) {
+        tooltip.transition()
+          .duration(500)
+          .style("opacity", 0);
+      });
   });
 }
 
@@ -643,3 +607,12 @@ function displayVisualization(visualizationType, chartData) {
       break;
   }
 }
+document.addEventListener("DOMContentLoaded", function() {
+  const chartButtons = document.querySelectorAll('.chart-btn');
+  chartButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      chartButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+});
