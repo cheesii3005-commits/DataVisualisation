@@ -4,44 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Weekly Mortality of COVID-19</title>
-<link rel="stylesheet" href="./test.css">
+<link rel="stylesheet" href="2.css">
 <script src="https://d3js.org/d3.v7.min.js"></script>
-<script src="2.js"></script>
+<script src="4.js"></script>
 <!-- <script src="2_1.js"></script> -->
 </head>
 <body>
 <header>
   <h1>COVID-19</h1>
 </header>
-
-<div class="scrollbar"></div>
-
-<div class="container">
-  <div class="section" id="section1">
-    <p>
-      <img id="right" src="0214.jpg">
-      In the enchanted world of frontend development, pixels and code guide your design journey. Entranced by the dance of colors, shapes unfold on the digital canvas. Every line of code is a spell, weaving functionality and aesthetics into an immersive digital tale.
-    </p>
-  </div>
-  <div class="section" id="section2">
-    <p>
-      <img id="left" src="0214.jpg">
-      In the enchanted world of frontend development, pixels and code guide your design journey. Entranced by the dance of colors, shapes unfold on the digital canvas. Every line of code is a spell, weaving functionality and aesthetics into an immersive digital tale.
-    </p>
-  </div>
-  <div class="section" id="section3">
-    <p>
-      <img id="right" src="0214.jpg">
-      In the enchanted world of frontend development, pixels and code guide your design journey. Entranced by the dance of colors, shapes unfold on the digital canvas. Every line of code is a spell, weaving functionality and aesthetics into an immersive digital tale.
-    </p>
-  </div>
-  <div class="section" id="section4">
-    <p>
-      <img id="left" src="0214.jpg">
-      In the enchanted world of frontend development, pixels and code guide your design journey. Entranced by the dance of colors, shapes unfold on the digital canvas. Every line of code is a spell, weaving functionality and aesthetics into an immersive digital tale.
-    </p>
-  </div>
-</div>
 
 <div class="navbar" id="navbar">
   <div class="logo">
@@ -74,10 +45,9 @@
     <aside class="flex-item">
       <div id="select-measurement">
         <h3>Select Chart</h3>
-        <button id=button1 onclick="callBar()">Bar Chart</button>
-        <button id=button1 onclick="callArea()">Area Chart</button>
-        <button id=button1 onclick="displayVisualization('bubble')">Bubble</buttonid>
-        <button id="export-button" onclick="exportData()">Export Data</button>
+        <button id=button1 class="chart-btn" onclick="callBar()">Bar Chart</button>
+        <button id=button1 class="chart-btn" onclick="callArea()">Area Chart</button>
+
         
       </div>
       <!-- Placeholder for the country diversity rankings and selection controls -->
@@ -175,6 +145,14 @@
     window.addEventListener('scroll', function() {
       const scrolled = window.scrollY / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
       flexContainer.style.opacity = Math.min(scrolled + .2, 1);
+    });
+
+    const chartButtons = document.querySelectorAll('.chart-btn');
+    chartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        chartButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
     });
 
   </script>
