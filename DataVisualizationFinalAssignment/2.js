@@ -453,21 +453,12 @@ function AreaChart(data) {
 
     console.log(filteredData); 
 
-    svg = svg.append("svg")
-      .attr("width", w)
-      .attr("height", h);
+    var svg = d3.select("#dot-plot").append("svg")
+      .attr("width", w - padding)
+      .attr("height", h + padding)
+      .append("g")
 
     var defs = svg.append("defs");
-
-    var defs = svg.append("defs");
-
-  //Create the text that travels along the curve of chart
-    var focusText = svg
-      .append('g')
-      .append('text')
-        .style("opacity", 0)
-        .attr("text-anchor", "left")
-        .attr("alignment-baseline", "middle")
 
     var gradient = defs.append("linearGradient")
       .attr("id", "lineGradient")
@@ -501,7 +492,7 @@ function AreaChart(data) {
       .attr("style", "stop-color: #84c8f5;"); 
 
 
-      xScale = d3.scaleTime()
+    xScale = d3.scaleTime()
       .domain(d3.extent(filteredData, function(d) { return d.Day; }))
       .range([padding, w - padding]);
 
@@ -517,6 +508,18 @@ function AreaChart(data) {
       .ticks(10)
       .scale(yScale);
 
+    var clip = defs.append("svg:clipPath")
+      .attr("id", "clip")
+      .append("svg:rect")
+      .attr("width", w - padding)
+      .attr("height", h - padding)
+      .attr("x", 0)
+      .attr("y", 0);
+
+    var brush = d3.brushX()
+      .extent([[0, 0], [w - padding, h + padding]])
+      .on("end", updateChart);
+
     var line = d3.line()
       .x(function(d) { return xScale(d.Day); }) // Use the parsed date
       .y(function(d) { return yScale(d.Deaths); });
@@ -527,41 +530,79 @@ function AreaChart(data) {
       .y0(function() { return yScale.range()[0]; })
       .y1(function(d) { return yScale(d.Deaths); });
 
-      svg.append("path")
+    svg.append("path")
+      .datum(filteredData)
+      .attr("class", "line")
+      .attr("d", line)
+      .attr("stroke", "url(#lineGradient)")
+      .style("opacity", 0)
+      .transition()
+      .delay(duration)
+      .duration(duration) 
+      .ease(d3.easeCubicIn) 
+      .attr("clip-path", "url(#clip)")
+      .style("opacity", 1);
+      
+    svg.append("path")
         .datum(filteredData)
-        .attr("class", "line")
-        .attr("d", line)
-        .attr("stroke", "url(#lineGradient)")
+        .attr("class", "area")
+        .attr("d", area)
+        .attr("fill", "url(#areaGradient)")
+        .attr("height", 0)
         .style("opacity", 0)
         .transition()
-        .delay(duration)
         .duration(duration) 
         .ease(d3.easeCubicIn) 
-        .style("opacity", 1);
-        
-      svg.append("path")
-          .datum(filteredData)
-          .attr("class", "area")
-          .attr("d", area)
-          .attr("fill", "url(#areaGradient)")
-          .attr("height", 0)
-          .style("opacity", 0)
-          .transition()
-          .duration(duration) 
-          .ease(d3.easeCubicIn) 
-          .style("opacity", 0.3);
+        .attr("clip-path", "url(#clip)")
+        .style("opacity", 0.3);
 
 
     svg.append("g")
+      .attr("class", "xAxis")
       .attr("transform", "translate(0,"+ (h - padding) + ")")
       .call(xAxis);
 
     svg.append("g")
-      .attr("class", "axis")
+      .attr("class", "yAxis")
       .attr("transform", "translate("+ padding + ",0)")
       .call(yAxis)
       .select(".domain").remove();
 
+    svg.append("g")
+        .attr("class", "brush")
+        .call(brush);
+    var idleTimeout
+    
+    function idled() { idleTimeout = null; }
+
+    // A function that update the chart for given boundaries
+    function updateChart(event) {
+      var selection = event.selection;
+      if (!selection) {
+        if (!idleTimeout) return idleTimeout = setTimeout(idled, 350);
+        xScale.domain(d3.extent(filteredData, function(d) { return d.Day; }));
+      } else {
+        xScale.domain([ xScale.invert(selection[0]), xScale.invert(selection[1]) ]);
+        svg.select(".brush").call(brush.move, null);
+      }
+    
+      // Update the axis, line, area, and dot positions
+      svg.select(".xAxis").transition().duration(1000).call(d3.axisBottom(xScale));
+      svg.select('.line')
+        .transition()
+        .duration(1000)
+        .attr("d", line);
+      svg.select('.area')
+        .transition()
+        .duration(1000)
+        .attr("d", area);
+      svg.selectAll('.dot')
+        .transition()
+        .duration(1000)
+        .attr("cx", function(d) { return xScale(d.Day); })
+        .attr("cy", function(d) { return yScale(d.Deaths); })
+        .attr("opacity", .77);
+    }
 
     var tooltip = d3.select("#tooltip");
     svg.selectAll(".dot")
@@ -571,6 +612,7 @@ function AreaChart(data) {
       .attr("cx", function(d) { return xScale(d.Day); })
       .attr("cy", function(d) { return yScale(d.Deaths); })
       .attr("r", 5)
+      .attr("opacity", 0)
       .on("mouseover", function(event, d) {
         tooltip.transition()
           .duration(200)
@@ -584,6 +626,27 @@ function AreaChart(data) {
           .duration(500)
           .style("opacity", 0);
       });
+
+    // If user double click, reinitialize the chart
+    svg.on("dblclick",function(){
+      svg.selectAll('.dot')
+        .transition()
+        .duration(1000)
+        .attr("cx", function(d) { return xScale(d.Day); })
+        .attr("cy", function(d) { return yScale(d.Deaths); })
+        .attr("opacity", 0);
+      xScale.domain(d3.extent(data, function(d) { return d.date; }))
+      svg.transition().call(d3.axisBottom(xScale))
+      line
+        .select('.line')
+        .transition()
+        .attr("d", d3.line()
+          .x(function(d) { return x(d.date) })
+          .y(function(d) { return y(parseFloat(d.Deaths)) })
+        )
+
+
+    });
   });
 }
 
