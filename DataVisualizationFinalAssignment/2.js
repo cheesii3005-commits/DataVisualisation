@@ -451,7 +451,15 @@ function AreaChart(data) {
     });
     filteredData.sort(function(a, b) { return a.Day - b.Day; }); // Sort data by date
 
+    var colorScale = d3.scaleLinear()
+    .domain([0, d3.max(filteredData, function(d) { return d.Deaths; })])
+    .range(["aqua", "darkblue"]);
+
     console.log(filteredData); 
+
+    var idleTimeout
+    
+    function idled() { idleTimeout = null; }
 
     var svg = d3.select("#dot-plot").append("svg")
       .attr("width", w - padding)
@@ -474,7 +482,6 @@ function AreaChart(data) {
     gradient.append("stop")
       .attr("offset", "100%")
       .attr("style", "stop-color: #4318a8;");
-
 
     var gradient = defs.append("linearGradient")
       .attr("id", "areaGradient")
@@ -516,6 +523,9 @@ function AreaChart(data) {
       .attr("x", 0)
       .attr("y", 0);
 
+    var brushGroup = svg.append("g")
+      .attr("class", "brush");
+
     var brush = d3.brushX()
       .extent([[0, 0], [w - padding, h + padding]])
       .on("end", updateChart);
@@ -529,6 +539,8 @@ function AreaChart(data) {
       .x(function(d) { return xScale(d.Day); }) // Use the parsed date
       .y0(function() { return yScale.range()[0]; })
       .y1(function(d) { return yScale(d.Deaths); });
+
+    var tooltip = d3.select("#tooltip");
 
     svg.append("path")
       .datum(filteredData)
@@ -568,12 +580,64 @@ function AreaChart(data) {
       .call(yAxis)
       .select(".domain").remove();
 
-    svg.append("g")
-        .attr("class", "brush")
-        .call(brush);
-    var idleTimeout
+    svg.selectAll(".dot")
+      .data(filteredData)
+      .enter().append("circle")
+      .attr("class", "dot")
+      .attr("cx", function(d) { return xScale(d.Day); })
+      .attr("cy", function(d) { return yScale(d.Deaths); })
+      .attr("r", 6.23)
+      .attr("opacity", 0)
+      .style("pointer-events", "all")
+      .attr('width', w)
+      .attr('height', h)
+
+    var brushEnabled = true;
+
+    brushGroup.call(brush)
     
-    function idled() { idleTimeout = null; }
+    // Separate mouse event handlers for focus functionality
+    function mousemove(event) {
+      var x0 = xScale.invert(d3.pointer(event, this)[0]);
+      var i = bisectDate(filteredData, x0, 1);
+      var d0 = filteredData[i - 1];
+      var d1 = filteredData[i];
+      var d = x0 - d0.Day > d1.Day - x0 ? d1 : d0;
+      focus.attr("cx", xScale(d.Day)).attr("cy", yScale(d.Deaths)).style("fill", function() { return colorScale(d.Deaths); });;
+      tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Deaths)
+        .style("left", (event.pageX) + "px")
+        .style("top", (event.pageY - 28) + "px")
+        .style("opacity", .9)
+        .style("z-index", 100);
+    }
+    
+    function mouseout() {
+      focus.style("opacity", 0);
+      tooltip.style("opacity", 0);
+    }
+
+    // Define the bisector
+    var bisectDate = d3.bisector(function(d) { return d.Day; }).left;
+
+    var focus = svg.append('g')
+                    .append('circle')
+                    .style("fill", "purple")
+                    .attr("stroke", "none")
+                    .attr('r', 9)
+                    .style("opacity", 0)
+                    
+    focus.style("display", null)
+
+
+    svg.append('rect')
+      .style("fill", "none")
+      .attr('width', w)
+      .attr('height', h)
+
+    svg.selectAll("rect")
+      .on('mouseover', function() { focus.style("opacity", .77); })
+      .on('mousemove', mousemove)
+      .on('mouseout', mouseout);
 
     // A function that update the chart for given boundaries
     function updateChart(event) {
@@ -600,32 +664,9 @@ function AreaChart(data) {
         .transition()
         .duration(1000)
         .attr("cx", function(d) { return xScale(d.Day); })
-        .attr("cy", function(d) { return yScale(d.Deaths); })
+        .attr("cy", function(d) { return yScale(d.Deaths); })  
         .attr("opacity", .77);
     }
-
-    var tooltip = d3.select("#tooltip");
-    svg.selectAll(".dot")
-      .data(filteredData)
-      .enter().append("circle")
-      .attr("class", "dot")
-      .attr("cx", function(d) { return xScale(d.Day); })
-      .attr("cy", function(d) { return yScale(d.Deaths); })
-      .attr("r", 5)
-      .attr("opacity", 0)
-      .on("mouseover", function(event, d) {
-        tooltip.transition()
-          .duration(200)
-          .style("opacity", .9);
-        tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Deaths)
-          .style("left", (event.pageX) + "px")
-          .style("top", (event.pageY - 28) + "px");
-      })
-      .on("mouseout", function(d) {
-        tooltip.transition()
-          .duration(500)
-          .style("opacity", 0);
-      });
 
     // If user double click, reinitialize the chart
     svg.on("dblclick",function(){
@@ -644,8 +685,6 @@ function AreaChart(data) {
           .x(function(d) { return x(d.date) })
           .y(function(d) { return y(parseFloat(d.Deaths)) })
         )
-
-
     });
   });
 }
