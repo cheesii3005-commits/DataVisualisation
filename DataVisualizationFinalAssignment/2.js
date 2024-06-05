@@ -106,7 +106,7 @@ function MapChart(sliderValue){
             for (var k = 0; k < supData.length; k++){
               var Country = supData[k].Entity;
               var Week = parseFloat(supData[k].Week);
-              var Deaths = parseFloat(supData[k].Deaths);
+              var Deaths = parseFloat(supData[k].Weekly_Deaths);
 
               for (var i = 0; i < filteredData.length; i++) {
                   var Percentage_of_deaths = parseFloat(filteredData[i]["Percentage of deaths"]);
@@ -140,7 +140,7 @@ function MapChart(sliderValue){
                   var matchingData = supData.find(function(f) {
                       return f.Entity.toLowerCase().trim() === d.properties.admin.toLowerCase().trim() || f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
                   });
-                  return matchingData ? (matchingData.Deaths !== 0 ? color(matchingData.Deaths) : "white") : "#000";
+                  return matchingData ? (matchingData.Weekly_Deaths !== 0 ? color(matchingData.Weekly_Deaths) : "white") : "#000";
               }
 
               ////4.Append circles to represent value based on radius (Zoom and Drag)-4.1
@@ -158,7 +158,7 @@ function MapChart(sliderValue){
                       var matchingData = supData.find(function(f) {
                           return f.Entity.toLowerCase().trim() === d.properties.admin.toLowerCase().trim() || f.Entity.toLowerCase().trim() === d.properties.sovereignt.toLowerCase().trim();
                       });
-                      return matchingData ? Math.sqrt(matchingData.Deaths) * 0.2 : 0; // Adjust the scale factor as needed
+                      return matchingData ? Math.sqrt(matchingData.Weekly_Deaths) * 0.2 : 0; // Adjust the scale factor as needed
                   })
                   .attr("fill", "red") // Set the fill color of the circles
                   .attr("opacity", 0.4); // Set the opacity of the circles
@@ -334,7 +334,7 @@ function handleHoverEffect(element, hoverFill, oriFill){
         tooltip.transition()
             .duration(100)
             .style("opacity", .9);
-        tooltip.html("Death number: " + (d.Deaths === '' ? "Missing" : d.Deaths))
+        tooltip.html("Death number: " + (d.Weekly_Deaths === '' ? "Missing" : d.Weekly_Deaths))
             .style("left", (event.pageX + 5) + "px")
             .style("top", (event.pageY - 28) + "px");
       })
@@ -405,38 +405,42 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
-    svg.selectAll(".bar")
-      .data(filteredData)
-      .enter()
-      .append("rect")
-        .attr("class", "bar")
-        .attr("x", function(d) { return xScale(d.Week); }) 
-        .attr("y", h - padding)  // Initial y at bottom
-        .attr("width", xScale.bandwidth())
-        .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); })
-        .transition()
-        .duration(1000)
-        .ease(d3.easeCubicInOut)
-        .attr("opacity", function(d) { return d.Weekly_Deaths === '' ? 0.5 : 1})
-        .attr("y", function(d) { return yScale(d.Weekly_Deaths === '' ? d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); }) : d.Weekly_Deaths); }) 
-        .attr("height", function(d) { return d.Weekly_Deaths === '' ? h - padding - yScale(d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); })) : h - padding - yScale(d.Weekly_Deaths); })
-        .on('end', function(d) {
-          d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
-        });
-
+    
     svg.append("g")
-      .attr("class", "axis")
+      .attr("class", "xAxis")
       .attr("transform", "translate(0,"+ (h - padding) + ")")
       .call(xAxis);
 
     svg.append("g")
-      .attr("class", "axis")
+      .attr("class", "yAxis")
       .attr("transform", "translate("+ padding + ",0)")
       .call(yAxis);
-  });
+
+    var bars = svg.selectAll(".bar")
+      .data(filteredData)
+      .enter()
+      .append("rect")
+      .attr("class", "bar")
+      .attr("x", function(d) { return xScale(d.Week); }) 
+      .attr("y", h - padding) // Initial y at bottom
+      .attr("width", xScale.bandwidth())
+      .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
+
+    bars.transition()
+      .duration(1000)
+      .ease(d3.easeCubicInOut)
+      .attr("opacity", function(d) { return d.Weekly_Deaths === '' ? 0.5 : 1})
+      .attr("y", function(d) { return yScale(d.Weekly_Deaths); }) 
+      .attr("height", function(d) { return h - padding - yScale(d.Weekly_Deaths); })
+      .on('end', function(d) {
+        d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
+      });               
+  })
 }
 
 function AreaChart(data) {
+
+  console.log(data)
 
   var svg = d3.select("#dot-plot");
   var w = parseInt(svg.style('width'));
@@ -450,9 +454,9 @@ function AreaChart(data) {
       d.Day = parseDate(d.Day); // Parse the date string to a Date object
     });
     filteredData.sort(function(a, b) { return a.Day - b.Day; }); // Sort data by date
-
+    
     var colorScale = d3.scaleLinear()
-    .domain([0, d3.max(filteredData, function(d) { return d.Deaths; })])
+    .domain([0, d3.max(filteredData, function(d) { return d.Weekly_Deaths; })])
     .range(["aqua", "darkblue"]);
 
     console.log(filteredData); 
@@ -500,15 +504,16 @@ function AreaChart(data) {
 
 
     xScale = d3.scaleTime()
-      .domain(d3.extent(filteredData, function(d) { return d.Day; }))
+      .domain(d3.extent(filteredData, function(d) { return d.Day; })) // Use the parsed date for the domain
       .range([padding, w - padding]);
+    
 
     var xAxis = d3.axisBottom()
-      .ticks(10)
+      .ticks(12)
       .scale(xScale);
 
     yScale = d3.scaleLinear()
-      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Deaths); })])
+      .domain([0, d3.max(filteredData, function(d) { return parseFloat(d.Weekly_Deaths); })])
       .range([h - padding, padding]);
 
     var yAxis = d3.axisLeft()
@@ -531,14 +536,14 @@ function AreaChart(data) {
       .on("end", updateChart);
 
     var line = d3.line()
-      .x(function(d) { return xScale(d.Day); }) // Use the parsed date
-      .y(function(d) { return yScale(d.Deaths); });
+      .x(function(d) { return xScale(d.Day); })
+      .y(function(d) { return yScale(d.Weekly_Deaths); });
 
     var area = d3.area()
-      .defined(function(d) { return d.Deaths !== undefined; })
+      .defined(function(d) { return d.Weekly_Deaths !== undefined; })
       .x(function(d) { return xScale(d.Day); }) // Use the parsed date
       .y0(function() { return yScale.range()[0]; })
-      .y1(function(d) { return yScale(d.Deaths); });
+      .y1(function(d) { return yScale(d.Weekly_Deaths); });
 
     var tooltip = d3.select("#tooltip");
 
@@ -585,14 +590,13 @@ function AreaChart(data) {
       .enter().append("circle")
       .attr("class", "dot")
       .attr("cx", function(d) { return xScale(d.Day); })
-      .attr("cy", function(d) { return yScale(d.Deaths); })
-      .attr("r", 6.23)
+      .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
+      .attr("r", 3)
+      .attr("fill", "purple")
       .attr("opacity", 0)
       .style("pointer-events", "all")
       .attr('width', w)
       .attr('height', h)
-
-    var brushEnabled = true;
 
     brushGroup.call(brush)
     
@@ -603,8 +607,8 @@ function AreaChart(data) {
       var d0 = filteredData[i - 1];
       var d1 = filteredData[i];
       var d = x0 - d0.Day > d1.Day - x0 ? d1 : d0;
-      focus.attr("cx", xScale(d.Day)).attr("cy", yScale(d.Deaths)).style("fill", function() { return colorScale(d.Deaths); });;
-      tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Deaths)
+      focus.attr("cx", xScale(d.Day)).attr("cy", yScale(d.Weekly_Deaths)).style("fill", function() { return colorScale(d.Weekly_Deaths); });;
+      tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Weekly_Deaths)
         .style("left", (event.pageX) + "px")
         .style("top", (event.pageY - 28) + "px")
         .style("opacity", .9)
@@ -649,7 +653,7 @@ function AreaChart(data) {
         xScale.domain([ xScale.invert(selection[0]), xScale.invert(selection[1]) ]);
         svg.select(".brush").call(brush.move, null);
       }
-    
+  
       // Update the axis, line, area, and dot positions
       svg.select(".xAxis").transition().duration(1000).call(d3.axisBottom(xScale));
       svg.select('.line')
@@ -664,7 +668,7 @@ function AreaChart(data) {
         .transition()
         .duration(1000)
         .attr("cx", function(d) { return xScale(d.Day); })
-        .attr("cy", function(d) { return yScale(d.Deaths); })  
+        .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })  
         .attr("opacity", .77);
     }
 
@@ -674,16 +678,16 @@ function AreaChart(data) {
         .transition()
         .duration(1000)
         .attr("cx", function(d) { return xScale(d.Day); })
-        .attr("cy", function(d) { return yScale(d.Deaths); })
+        .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
         .attr("opacity", 0);
-      xScale.domain(d3.extent(data, function(d) { return d.date; }))
+      xScale.domain(d3.extent(data, function(d) { return d.Day; }))
       svg.transition().call(d3.axisBottom(xScale))
       line
         .select('.line')
         .transition()
         .attr("d", d3.line()
-          .x(function(d) { return x(d.date) })
-          .y(function(d) { return y(parseFloat(d.Deaths)) })
+          .x(function(d) { return x(d.Day) })
+          .y(function(d) { return y(parseFloat(d.Weekly_Deaths)) })
         )
     });
   });
