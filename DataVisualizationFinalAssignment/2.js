@@ -47,7 +47,10 @@ function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
                 .style("opacity", 1);
 
             d3.select(this)
-                .style("stroke", "none");
+                .style("stroke", "none")
+                .attr("fill", function(d){
+                  return d.properties.selected ? "orange" : oriFill(d);
+                });
 
             // Hide tooltip
             tooltip.transition()
@@ -188,33 +191,19 @@ function MapChart(sliderValue){
     });
 });
 
-// Global variable to keep track of the currently selected country
-var selectedCountry = null;
-
-var clickFunction = function(event, d) {
-        
-  if (selectedCountry && selectedCountry !== this) {
-      selectedCountry.__data__.properties.selected = false;
-      d3.select(selectedCountry)
-          .attr("stroke", "none")
-          .attr("stroke-width", 0);
-  }
-
-  d.properties.selected = !d.properties.selected;
-
-  d3.select(this)
-      .attr("stroke", d.properties.selected ? "green" : "none")
-      .attr("stroke-width", d.properties.selected ? 2 : 0);
-
-  selectedCountry = d.properties.selected ? this : null;
-
-  var selectedCountries = getSelectedCountries();
-
-  if (d.properties.selected) {
-      d3.select("#dot-plot").selectAll("*").remove();
-      showChart(selectedCountries, type);
-  }
-};
+  var clickFunction = function(event, d) { 
+    var selected = !d.properties.selected;
+    d.properties.selected = selected;
+    d3.select(this)
+        .attr("fill", function(d) {
+            return selected ? "orange" : "pink";
+        });
+    var selectedCountries = getSelectedCountries();
+    if (selected) {
+        d3.select("#dot-plot").selectAll("*").remove();
+        showChart(selectedCountries, type);
+    }
+  };
 
 }
 
@@ -376,6 +365,19 @@ function BarChart(data) {
 
   data.then(function(filteredData) {
 
+
+    var groupedData = Array.from(d3.group(filteredData, d => d.Week), ([key, value]) => ({
+      Week: key,
+      ...Object.fromEntries(value.map(d => [d.Entity, +d.Weekly_Deaths]))
+    }));
+
+    var entities = new Set(filteredData.map(function(d) { return d.Entity; }));
+
+    console.log(groupedData)
+
+    // Check if there are multiple unique entities
+    var hasMultipleEntities = entities.size > 1;
+
     var colorScale = d3.scaleLinear()
       .domain([
         d3.min(filteredData, function(d) { return d.Weekly_Deaths !== '' ? parseFloat(d.Weekly_Deaths) : Infinity; }), 
@@ -405,6 +407,145 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
+      if(hasMultipleEntities){
+
+        var tooltip = d3.select("#tooltip");
+
+        var mouseover = function(event, d) {
+            var subgroupName = d3.select(this.parentNode).datum().key; // This was the tricky part
+            var subgroupValue = parseFloat(d.subgroupName);
+            d3.selectAll(".stacked")
+              .transition()
+              .duration(100)
+              .style("opacity", 0.2)
+            d3.selectAll("."+subgroupName)
+              .transition()
+              .duration(100)
+              .ease(d3.easeCubicInOut)
+              .style("opacity", 1)
+
+
+            tooltip.transition()
+                    .duration(100)
+                    .style("opacity", .9);
+            tooltip.html("Death number: " + (d.Weekly_Deaths === '' ? "Missing" : d.Weekly_Deaths))   //different data structure, needs debugging
+                    .style("left", (event.pageX + 5) + "px")
+                    .style("top", (event.pageY - 28) + "px");
+        }
+      
+        // When user do not hover anymore
+        var mouseleave = function(d) {
+          // Back to normal opacity: 0.8
+          d3.selectAll(".stacked")
+            .transition()
+            .duration(100)
+            .ease(d3.easeCubicInOut)
+            .style("opacity", 1)
+
+          tooltip.transition()
+            .duration(100)
+            .style("opacity", 0);
+        }
+
+        colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+
+        var keys = Array.from(entities);
+
+        // Use the transformed 'groupedData' for the stacked bar chart
+        var stack = d3.stack().keys(keys);
+        var series = stack(groupedData);
+
+        console.log(series)
+
+        xScale = d3.scaleBand()
+                    .domain(groupedData.map(function(d) { return d.Week; }))
+                    .range([padding, w - padding])
+                    .padding(0.1);
+
+        var maxStackValue = d3.max(series, function(layer) {
+          return d3.max(layer, function(d) {
+            return d[1];
+          });
+        });
+      
+        yScale.domain([0, maxStackValue]);
+
+        var groups = svg.selectAll("g")
+                        .data(series)
+                        .enter()
+                        .append("g")
+                        .attr("class", function(d) { return "stack " + d.key; })
+                        .style("fill", function(d, i) {
+                            return colorScale(i)
+                        });
+
+        var rects = groups.selectAll("rect")
+                        .data(function(d) { return d; })
+                        .enter()
+                        .append("rect")
+                        .attr("class", function(d) { return "stacked " + this.parentNode.__data__.key; })
+                        .attr("x", function(d) { return xScale(d.data.Week); })
+                        .attr("y", function(d) { return yScale(d[1]); })
+                        .attr("height", function(d) { return yScale(d[0]) - yScale(d[1]); })
+                        .attr("width", xScale.bandwidth())
+                        .on("mouseover", mouseover)
+                        .on("mousemove", function(event) {
+                          tooltip
+                            .style("left", (event.pageX + 10) + "px")
+                            .style("top", (event.pageY - 20) + "px");
+                        })
+                        .on("mouseleave", mouseleave);
+
+
+        rects.on("click", function(event, d) {
+                          var userAgent = window.navigator.userAgent;
+                          var keywords = d.Entity + " COVID-19 " + d.Day;
+                          var searchUrl = "https://www.google.com/search?q=" + encodeURIComponent(keywords);
+                
+                            if (userAgent.includes("Chrome")) {
+                              window.open(searchUrl, "_blank");
+                            } else {
+                              window.location.href = searchUrl;
+                            }
+                          });
+
+      } else {
+        
+          var bars = svg.selectAll(".bar")
+                        .data(filteredData)
+                        .enter()
+                        .append("rect")
+                        .attr("class", "bar")
+                        .attr("x", function(d) { return xScale(d.Week); }) 
+                        .attr("y", h - padding) // Initial y at bottom
+                        .attr("width", xScale.bandwidth())
+                        .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
+
+        bars.transition()
+          .duration(1000)
+          .ease(d3.easeCubicInOut)
+          .attr("opacity", function(d) { return d.Weekly_Deaths === '' ? 0.5 : 1})
+          .attr("y", function(d) { return yScale(d.Weekly_Deaths); }) 
+          .attr("height", function(d) { return h - padding - yScale(d.Weekly_Deaths); })
+          .on('end', function(d) {
+            d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
+          })
+          
+          
+        bars.on("click", function(event, d) {
+          var userAgent = window.navigator.userAgent;
+          var keywords = d.Entity + " COVID-19 " + d.Day;
+          var searchUrl = "https://www.google.com/search?q=" + encodeURIComponent(keywords);
+
+            if (userAgent.includes("Chrome")) {
+              window.open(searchUrl, "_blank");
+            } else {
+              window.location.href = searchUrl;
+            }
+          });               
+
+      }
+
     
     svg.append("g")
       .attr("class", "xAxis")
@@ -415,26 +556,6 @@ function BarChart(data) {
       .attr("class", "yAxis")
       .attr("transform", "translate("+ padding + ",0)")
       .call(yAxis);
-
-    var bars = svg.selectAll(".bar")
-      .data(filteredData)
-      .enter()
-      .append("rect")
-      .attr("class", "bar")
-      .attr("x", function(d) { return xScale(d.Week); }) 
-      .attr("y", h - padding) // Initial y at bottom
-      .attr("width", xScale.bandwidth())
-      .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
-
-    bars.transition()
-      .duration(1000)
-      .ease(d3.easeCubicInOut)
-      .attr("opacity", function(d) { return d.Weekly_Deaths === '' ? 0.5 : 1})
-      .attr("y", function(d) { return yScale(d.Weekly_Deaths); }) 
-      .attr("height", function(d) { return h - padding - yScale(d.Weekly_Deaths); })
-      .on('end', function(d) {
-        d3.select(this).call(handleHoverEffect, hoverFill, function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
-      });               
   })
 }
 
@@ -445,15 +566,21 @@ function AreaChart(data) {
   var svg = d3.select("#dot-plot");
   var w = parseInt(svg.style('width'));
   var h = parseInt(svg.style('height'));
-  var padding = 30;
+  var padding = 40;
   var duration = 500;
 
   var parseDate = d3.timeParse("%d/%m/%Y");
   data.then(function(filteredData) {
     filteredData.forEach(function(d) {
-      d.Day = parseDate(d.Day); // Parse the date string to a Date object
+      d.Day = parseDate(d.Day);
     });
-    filteredData.sort(function(a, b) { return a.Day - b.Day; }); // Sort data by date
+    filteredData.sort(function(a, b) { return a.Day - b.Day; }); 
+
+    var entities = new Set(filteredData.map(function(d) { return d.Entity; }));
+
+    var groupedData = Array.from(d3.group(filteredData, d => d.Entity));
+
+    var hasMultipleEntities = entities.size > 1;
     
     var colorScale = d3.scaleLinear()
     .domain([0, d3.max(filteredData, function(d) { return d.Weekly_Deaths; })])
@@ -504,7 +631,7 @@ function AreaChart(data) {
 
 
     xScale = d3.scaleTime()
-      .domain(d3.extent(filteredData, function(d) { return d.Day; })) // Use the parsed date for the domain
+      .domain(d3.extent(filteredData, function(d) { return d.Day; })) 
       .range([padding, w - padding]);
     
 
@@ -540,39 +667,62 @@ function AreaChart(data) {
       .y(function(d) { return yScale(d.Weekly_Deaths); });
 
     var area = d3.area()
-      .defined(function(d) { return d.Weekly_Deaths !== undefined; })
-      .x(function(d) { return xScale(d.Day); }) // Use the parsed date
-      .y0(function() { return yScale.range()[0]; })
-      .y1(function(d) { return yScale(d.Weekly_Deaths); });
+                  .defined(function(d) { return d.Weekly_Deaths !== undefined; })
+                  .x(function(d) { return xScale(d.Day); })
+                  .y0(function() { return yScale.range()[0]; })
+                  .y1(function(d) { return yScale(d.Weekly_Deaths); });
 
     var tooltip = d3.select("#tooltip");
 
-    svg.append("path")
-      .datum(filteredData)
-      .attr("class", "line")
-      .attr("d", line)
-      .attr("stroke", "url(#lineGradient)")
-      .style("opacity", 0)
-      .transition()
-      .delay(duration)
-      .duration(duration) 
-      .ease(d3.easeCubicIn) 
-      .attr("clip-path", "url(#clip)")
-      .style("opacity", 1);
-      
-    svg.append("path")
+    console.log(groupedData)
+
+    if (hasMultipleEntities) {
+
+      groupedData.forEach(function(group) {
+        var entityName = group[0];
+        var entityData = group[1];
+
+        svg.append("path")
+          .datum(entityData)
+          .attr("class", "line")
+          .attr("d", line)
+          .attr("stroke", function() { return colorScale(entityName); })
+          .style("fill", "none")
+          .style("opacity", 0)
+          .transition()
+          .delay(duration)
+          .duration(duration)
+          .ease(d3.easeCubicIn)
+          .style("opacity", 1);
+
+          svg.selectAll(".line")
+          .join("path")
+      });
+    } else {
+      // If there's only one entity, draw a single line and area
+      svg.append("path")
+        .datum(filteredData)
+        .attr("class", "line")
+        .attr("d", line)
+        .attr("stroke", "url(#lineGradient)")
+        .style("opacity", 0)
+        .transition()
+        .delay(duration)
+        .duration(duration)
+        .ease(d3.easeCubicIn)
+        .style("opacity", 1);
+
+      svg.append("path")
         .datum(filteredData)
         .attr("class", "area")
         .attr("d", area)
         .attr("fill", "url(#areaGradient)")
-        .attr("height", 0)
         .style("opacity", 0)
         .transition()
-        .duration(duration) 
-        .ease(d3.easeCubicIn) 
-        .attr("clip-path", "url(#clip)")
+        .duration(duration)
+        .ease(d3.easeCubicIn)
         .style("opacity", 0.3);
-
+    }
 
     svg.append("g")
       .attr("class", "xAxis")
