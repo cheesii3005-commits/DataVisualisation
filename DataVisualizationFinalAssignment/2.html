@@ -34,7 +34,7 @@
       <button id="des" class="collapse"></button>
       <div class="desbox">
         <p>
-          Description Here...
+          The World Map Chart visualizes the geographical distribution of COVID-19 mortality rates on a weekly basis. Users can interact with the map by using the slider to select different weeks, which updates the map to show the mortality rates for that specific week. This allows for an in-depth analysis of how COVID-19 mortality has evolved over time across different regions of the world. The chart provides valuable insights into the impact of the pandemic and helps in understanding the temporal and spatial trends of COVID-19 mortality.
         </p>
       </div>
       <!-- Placeholder for the dot plot chart -->
@@ -153,6 +153,21 @@
         chartButtons.forEach(btn => btn.classList.remove('active'));
         this.classList.add('active');
       });
+    });
+
+    var coll = document.querySelector('.collapse');
+    var content = document.querySelector('.desbox');
+    var belowSection = document.querySelector('#dot-lot');
+
+    coll.addEventListener('click', function() {
+    this.classList.toggle('active');
+    var contentStyle = content.style;
+    if (contentStyle.display === "block") {
+      contentStyle.display = "none";
+    } else {
+      contentStyle.display = "block";
+      content.style.height = belowSection.offsetHeight + "px";
+    }
     });
 
   </script>
