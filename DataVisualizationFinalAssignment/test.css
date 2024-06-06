@@ -129,6 +129,7 @@ main {
 
 #chart-container {
   width: 65vw;
+  position: relative;
 }
 
 aside {
@@ -213,7 +214,7 @@ footer {
   appearance: none;
   width: 25px; /* Set a specific slider handle width */
   height: 25px; /* Slider handle height */
-  background: #04AA6D; /* Green background */
+  background: rgba(255, 64, 129, 0.5); /* Green background */
   cursor: pointer; /* Cursor on hover */
   border-radius: 15pc;
 }
@@ -221,7 +222,7 @@ footer {
 .slider::-moz-range-thumb {
   width: 25px; /* Set a specific slider handle width */
   height: 25px; /* Slider handle height */
-  background: #04AA6D; /* Green background */
+  background: rgba(255, 64, 129, 0.5); /* Green background */
   cursor: pointer; /* Cursor on hover */
 }
 
@@ -254,7 +255,7 @@ footer {
 }
 
 .collapse {
-  background-color: #777;
+  background-color: #0b0b35;;
   color: white;
   cursor: pointer;
   padding: 18px;
@@ -284,11 +285,18 @@ footer {
 
 .desbox {
   padding: 0 18px;
-  max-height: 0;
+  display: none;
   overflow: hidden;
-  transition: max-height 0.2s ease-out;
-  background-color: #f1f1f1;
-  z-index: 10;
+  position: absolute;
+  width: 100%;
+  height:500px;
+  background-color: #ffffff;
+  z-index: 3;
+  background-color: pink;
+}
+
+.show {
+  display:contents;
 }
 
 ::-webkit-scrollbar {
