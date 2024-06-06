@@ -47,7 +47,7 @@ function handleMapHoverEffect(element, hoverFill, oriFill, countriesInCSV){
                 .style("opacity", 1);
 
             d3.select(this)
-              .style("stroke", d.properties.selected ? "green" : "none");
+              .style("stroke", d.properties.selected ? "#90ee90" : "none");
                 
 
             // Hide tooltip
@@ -171,7 +171,7 @@ function MapChart(sliderValue){
                   .attr("d", path)
                   .attr("fill", oriFill)
                   .attr("stroke", function(d) {
-                    return d.properties.selected ? "green" : "none";
+                    return d.properties.selected ? "#90ee90" : "none";
                   })
                   .attr("stroke-width", function(d) {
                       return d.properties.selected ? 2 : 0;
@@ -190,7 +190,7 @@ function MapChart(sliderValue){
                               .attr("width", legendWidth)
                               .attr("height", legendHeight)
                               .style("position", "absolute")
-                              .style("top", "131vh")
+                              .style("bottom", "-340vh")
                               .style("right", "12vh")
                               .style("z-index", 50)
                               .node();
@@ -221,8 +221,10 @@ function MapChart(sliderValue){
                 .attr("width", legendWidth)
                 .attr("height", 40) // Adjust height to give space for axis labels
                 .style("position", "absolute")
-                .style("top", "131vh")
-                .style("right", "12vh");
+                .style("bottom", "-340vh")
+                .style("right", "12vh")
+                .style("color", "blue")
+                .style("z-index", 50);
               
               // Add the legend axis to the SVG
               legendSvg.append("g")
@@ -241,7 +243,7 @@ function MapChart(sliderValue){
     var selected = !d.properties.selected;
     d.properties.selected = selected;
     d3.select(this)
-    .attr("stroke", d.properties.selected ? "green" : "none")
+    .attr("stroke", d.properties.selected ? "#d1ffbd" : "none")
     .attr("stroke-width", d.properties.selected ? 2 : 0);
     
     var selectedCountries = getSelectedCountries();
@@ -453,8 +455,6 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
-<<<<<<< Updated upstream
-=======
     svg.append("text")
       .attr("class", "x label")
       .attr("text-anchor", "end")
@@ -474,7 +474,6 @@ function BarChart(data) {
       .text("Weekly Deaths");
     
 
->>>>>>> Stashed changes
       if(hasMultipleEntities){
 
         var tooltip = d3.select("#tooltip");
@@ -497,11 +496,7 @@ function BarChart(data) {
             tooltip.transition()
                     .duration(100)
                     .style("opacity", .9);
-<<<<<<< Updated upstream
-            tooltip.html("Death number: " + (d.Weekly_Deaths === '' ? "Missing" : d.Weekly_Deaths))   //different data structure, needs debugging
-=======
             tooltip.html("Death number: " + (d[1] - d[0] === '' ? "Missing" : d[1] - d[0]) + "<br/>Stacked Value: " + d[1])  
->>>>>>> Stashed changes
                     .style("left", (event.pageX + 5) + "px")
                     .style("top", (event.pageY - 28) + "px");
         }
@@ -582,8 +577,6 @@ function BarChart(data) {
                             }
                           });
 
-<<<<<<< Updated upstream
-=======
 
         var legend = svg.selectAll(".legend")
                           .data(keys) // Use 'keys' which contains the entity names
@@ -607,7 +600,6 @@ function BarChart(data) {
               .style("text-anchor", "start")
               .text(function(d) { return d; }); 
                         
->>>>>>> Stashed changes
       } else {
         
         var bars = svg.selectAll(".bar")
@@ -795,13 +787,10 @@ function AreaChart(data) {
 
     if (hasMultipleEntities) {
 
-<<<<<<< Updated upstream
-=======
       var entityColorScale = d3.scaleOrdinal()
                                 .domain(Array.from(entities))
                                 .range(d3.schemeTableau10); 
 
->>>>>>> Stashed changes
       groupedData.forEach(function(group) {
         var entityName = group[0];
         var entityData = group[1];
@@ -821,8 +810,6 @@ function AreaChart(data) {
 
           svg.selectAll(".line")
           .join("path")
-<<<<<<< Updated upstream
-=======
 
         var focusGroup = svg.append('g')
                             .attr("class", "focus-group-" + entityName)
@@ -857,7 +844,6 @@ function AreaChart(data) {
                     .style("fill", "black")
                     .attr("x", 15)
                     .attr("dy", "0.2em");
->>>>>>> Stashed changes
       });
 
 

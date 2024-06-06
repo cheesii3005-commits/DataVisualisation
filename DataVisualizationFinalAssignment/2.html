@@ -6,13 +6,46 @@
 <title>Weekly Mortality of COVID-19</title>
 <link rel="stylesheet" href="test.css">
 <script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-legend/2.13.0/d3-legend.js"></script>
 <script src="2.js"></script>
 <!-- <script src="2_1.js"></script> -->
 </head>
 <body>
 <header>
-  <h1>COVID-19</h1>
+  <h1>Assignment Project: Data Visualization</h1>
 </header>
+
+<div class="para">
+  <div class="animatedText hidden">
+    <h2>
+      Overview
+    </h2>
+    <div>
+      <p>
+        <object type="image/svg+xml" data="au.svg" class="dem" onload="addCircles()"></object>
+        The breakout of COVID-19 in late 2019 has ushered in a period of immense global challenge due to its rapid spreading capability and devastating impact on our lives which necessitated a collective response informed by accurate and timely data. This progress book proposes each phase of the creation of a data visualisation website dedicated to showing and analysing weekly COVID-19 mortality statistics. The visualisation serves two key purposes: informing the public and guiding public health strategies.
+      </p>
+    </div>
+  </div>
+</div>
+<div class="para">
+  <div class="animatedText hidden">
+    <p>
+      The group assignment is motivated by the desperate need to build a clear, easily accessible, and comprehensive information regarding the mortality of COVID-19. We aim to raise the public awareness about the toll of COVID-19 using featured interactive visuals to illustrate trends in mortality and across geographic regions. Providing a useful resource for the public to utilise and record will also fulfill our duty as a receiver and a provider for the community’s safety. We are also dedicated to exploring and inspecting how the visualisation affects the understanding of viewers, thus building a user-friendly platform for the user experiences.
+    </p>
+  </div>
+</div> 
+<div class="para">
+  <div class="animatedText hidden">
+    <h2>
+      Disclaimer
+    </h2>
+    <p style="float: left">
+      <img src="swinburne-university-of-technology-1-logo.png" style="max-height: 40vh; float: right">
+      This assignment is completed under the unit code COS30045: Data Visualisation from Swinburne University of Technology, focusing on building data visualisation according to good principles and guidelines. The datasets used to build this website are captured from OECD Health Statistics published in 2023.
+    </p>
+  </div>
+</div>
 
 <div class="navbar" id="navbar">
   <div class="logo">
@@ -113,19 +146,32 @@
       }, 2); // Adjust the debounce delay as needed
     }
 
-    var coll = document.getElementsByClassName("collapse");
-
-    for (i = 0; i < coll.length; i++) {
-      coll[i].addEventListener("click", function() {
-        this.classList.toggle("active");
-        var content = this.nextElementSibling;
-        if (content.style.maxHeight){
-          content.style.maxHeight = null;
-        } else {
-          content.style.maxHeight = "50px";
-        } 
-      });
-    }
+    var coll = document.querySelector('.collapse');
+    var content = document.querySelector('.desbox');
+    var belowSection = document.querySelector('#dot-plot');
+    
+    coll.addEventListener('click', function() {
+      this.classList.toggle('active');
+      if (content.style.height !== "0px") {
+        content.style.height = "0px";
+      } else {
+        // Temporarily make the element visible
+        content.style.visibility = "hidden";
+        content.style.display = "block";
+    
+        // Calculate the height
+        var height = belowSection.scrollHeight + "px";
+    
+        // Hide the element again
+        content.style.display = "none";
+        content.style.visibility = "visible";
+    
+        // Set the height
+        content.style.height = height;
+      }
+    });
+    
+    
 
     window.onscroll = function() {stickNavbar()};
 
@@ -169,6 +215,95 @@
       content.style.height = belowSection.offsetHeight + "px";
     }
     });
+
+
+    function observeElements(elements) {
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); 
+          }
+        });
+      }, { threshold: 0.1 }); 
+
+      elements.forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    observeElements(document.querySelectorAll('.animatedText'));
+
+
+    function addCircles() {
+      // Access the SVG document inside the object tag
+      const svgDoc = document.querySelector('.dem').contentDocument;
+      console.log('SVG Document:', svgDoc); // Log SVG Document
+    
+      const svg = svgDoc.querySelector('svg');
+      console.log('SVG Element:', svg); // Log SVG Element
+    
+      // Function to generate random numbers within a range
+      const randomNum = (min, max) => Math.random() * (max - min) + min;
+    
+      // Get the bounding box of the SVG to know the limits for placing circles
+      const width = 250;
+      const height = 250;
+    
+      // Create 5 circles with random positions and radii
+      for (let i = 0; i < 5; i++) {
+        const circle = svgDoc.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', randomNum(20, width));
+        circle.setAttribute('cy', randomNum(20, height));
+        circle.setAttribute('r', randomNum(7, 40)); // Random radius between 10 and 100
+        circle.style.fill = 'red'; // Color the circles red for visibility
+        circle.style.opacity = 0.623
+        svg.appendChild(circle);
+    
+      }
+    }
+
+    // Store the original radii of the circles
+    const originalRadii = [];
+
+    // Add a scroll event listener to the window
+    window.addEventListener('scroll', () => {
+      // Access the SVG document inside the object tag
+      const svgDoc = document.querySelector('.dem').contentDocument;
+      const svg = svgDoc.querySelector('svg');
+
+      // Get all the circles in the SVG
+      const circles = svg.querySelectorAll('circle');
+
+      // Get the current scroll position
+      const scrollPos = window.scrollY || window.scrollTop || document.getElementsByTagName("html")[0].scrollTop;
+
+      // Loop through each circle
+      circles.forEach((circle, index) => {
+        // Get the original radius of the circle
+        let originalRadius = originalRadii[index];
+        if (!originalRadius) {
+          originalRadius = parseFloat(circle.getAttribute('r'));
+          originalRadii[index] = originalRadius;
+        }
+
+        // Calculate the new radius based on the scroll position
+        let newRadius = scrollPos / 40;
+
+        // If the new radius is greater than the original, set it to the original
+        if (newRadius > originalRadius) {
+          newRadius = originalRadius;
+        }
+
+        // Set the new radius of the circle
+        circle.setAttribute('r', newRadius);
+      });
+    });
+
+
+    
+
+
 
   </script>
 </main>
