@@ -181,6 +181,54 @@ function MapChart(sliderValue){
                           clickFunction.call(this, event, d);
                       }
                   });
+
+              var legendWidth = 300;
+              var legendHeight = 20;
+              
+              var canvas = d3.select("#map-container")
+                              .append("canvas")
+                              .attr("width", legendWidth)
+                              .attr("height", legendHeight)
+                              .style("position", "absolute")
+                              .style("top", "131vh")
+                              .style("right", "12vh")
+                              .style("z-index", 50)
+                              .node();
+              
+              var context = canvas.getContext("2d");
+              
+              // Create a gradient for the legend
+              var gradient = context.createLinearGradient(0, 0, legendWidth, 0);
+              color.range().forEach(function(d, i) {
+                gradient.addColorStop(i / (color.range().length - 1), d);
+              });
+              
+              // Fill the canvas with the gradient
+              context.fillStyle = gradient;
+              context.fillRect(0, 0, legendWidth, legendHeight);
+              
+              // Append a scale to the legend
+              var legendScale = d3.scaleLinear()
+                .range([0, legendWidth])
+                .domain(color.domain());
+              
+              var legendAxis = d3.axisBottom(legendScale)
+                .ticks(5); // Adjust the number of ticks to your preference
+              
+              // Create an SVG to hold the legend axis
+              var legendSvg = d3.select("#map-container")
+                .append("svg")
+                .attr("width", legendWidth)
+                .attr("height", 40) // Adjust height to give space for axis labels
+                .style("position", "absolute")
+                .style("top", "131vh")
+                .style("right", "12vh");
+              
+              // Add the legend axis to the SVG
+              legendSvg.append("g")
+                .attr("class", "legend axis")
+                .attr("transform", "translate(0,20)") // Position the axis below the canvas
+                .call(legendAxis);
               
               // Apply hover effect with tooltip
               //5.*** */
@@ -405,28 +453,55 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
+<<<<<<< Updated upstream
+=======
+    svg.append("text")
+      .attr("class", "x label")
+      .attr("text-anchor", "end")
+      .attr("fill", "#e00070")
+      .attr("x", (w)/2)
+      .attr("y", h - 6)
+      .text("Weeks");
+    
+    svg.append("text")
+      .attr("class", "y label")
+      .attr("text-anchor", "end")
+      .style("fill", "#e00070")
+      .attr("x", -(h/2)+padding)
+      .attr("y", 0)
+      .attr("dy", ".75em")
+      .attr("transform", "rotate(-90)")
+      .text("Weekly Deaths");
+    
+
+>>>>>>> Stashed changes
       if(hasMultipleEntities){
 
         var tooltip = d3.select("#tooltip");
 
         var mouseover = function(event, d) {
-            var subgroupName = d3.select(this.parentNode).datum().key; // This was the tricky part
-            var subgroupValue = parseFloat(d.subgroupName);
-            d3.selectAll(".stacked")
-              .transition()
-              .duration(100)
-              .style("opacity", 0.2)
-            d3.selectAll("."+subgroupName)
-              .transition()
-              .duration(100)
-              .ease(d3.easeCubicInOut)
-              .style("opacity", 1)
+        var subgroupName = d3.select(this.parentNode).datum().key; // This was the tricky part
+        var subgroupValue = parseFloat(d.subgroupName);
 
+        d3.selectAll(".stacked")
+          .transition()
+          .duration(100)
+          .style("opacity", 0.2)
+
+        d3.selectAll("."+subgroupName)
+          .transition()
+          .duration(100)
+          .ease(d3.easeCubicInOut)
+          .style("opacity", 1)
 
             tooltip.transition()
                     .duration(100)
                     .style("opacity", .9);
+<<<<<<< Updated upstream
             tooltip.html("Death number: " + (d.Weekly_Deaths === '' ? "Missing" : d.Weekly_Deaths))   //different data structure, needs debugging
+=======
+            tooltip.html("Death number: " + (d[1] - d[0] === '' ? "Missing" : d[1] - d[0]) + "<br/>Stacked Value: " + d[1])  
+>>>>>>> Stashed changes
                     .style("left", (event.pageX + 5) + "px")
                     .style("top", (event.pageY - 28) + "px");
         }
@@ -445,7 +520,7 @@ function BarChart(data) {
             .style("opacity", 0);
         }
 
-        colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+        colorScale = d3.scaleOrdinal(d3.schemeTableau10);
 
         var keys = Array.from(entities);
 
@@ -507,17 +582,43 @@ function BarChart(data) {
                             }
                           });
 
+<<<<<<< Updated upstream
+=======
+
+        var legend = svg.selectAll(".legend")
+                          .data(keys) // Use 'keys' which contains the entity names
+                          .enter()
+                          .append("g")
+                          .attr("class", "legend")
+                          .attr("transform", function(d, i) { return "translate(0," + i * 20 + ")"; });
+                        
+        legend.append("rect")
+              .attr("x", w - padding*2)
+              .attr("y", padding - 9)
+              .attr("width", 18)
+              .attr("height", 18)
+              .style("fill", function(d, i) { return colorScale(i); }); 
+                        
+        legend.append("text")
+              .attr("x", w - padding*6)
+              .attr("y", padding)
+              .style("fill", function(d, i){ return colorScale(i)})
+              .attr("dy", ".35em")
+              .style("text-anchor", "start")
+              .text(function(d) { return d; }); 
+                        
+>>>>>>> Stashed changes
       } else {
         
-          var bars = svg.selectAll(".bar")
-                        .data(filteredData)
-                        .enter()
-                        .append("rect")
-                        .attr("class", "bar")
-                        .attr("x", function(d) { return xScale(d.Week); }) 
-                        .attr("y", h - padding) // Initial y at bottom
-                        .attr("width", xScale.bandwidth())
-                        .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
+        var bars = svg.selectAll(".bar")
+                      .data(filteredData)
+                      .enter()
+                      .append("rect")
+                      .attr("class", "bar")
+                      .attr("x", function(d) { return xScale(d.Week); }) 
+                      .attr("y", h - padding) // Initial y at bottom
+                      .attr("width", xScale.bandwidth())
+                      .attr("fill", function(d) { return d.Weekly_Deaths === '' ? "gray" : colorScale(d.Weekly_Deaths); });
 
         bars.transition()
           .duration(1000)
@@ -670,12 +771,37 @@ function AreaChart(data) {
                   .y0(function() { return yScale.range()[0]; })
                   .y1(function(d) { return yScale(d.Weekly_Deaths); });
 
+    svg.append("text")
+        .attr("class", "x label")
+        .attr("text-anchor", "end")
+        .attr("fill", "#e00070")
+        .attr("x", (w)/2)
+        .attr("y", h - 6)
+        .text("Weeks");
+                
+    svg.append("text")
+        .attr("class", "y label")
+        .attr("text-anchor", "end")
+        .style("fill", "#e00070")
+        .attr("x", -(h/2)+padding)
+        .attr("y", 0)
+        .attr("dy", ".75em")
+        .attr("transform", "rotate(-90)")
+        .text("Weekly Deaths");
+
     var tooltip = d3.select("#tooltip");
 
     console.log(groupedData)
 
     if (hasMultipleEntities) {
 
+<<<<<<< Updated upstream
+=======
+      var entityColorScale = d3.scaleOrdinal()
+                                .domain(Array.from(entities))
+                                .range(d3.schemeTableau10); 
+
+>>>>>>> Stashed changes
       groupedData.forEach(function(group) {
         var entityName = group[0];
         var entityData = group[1];
@@ -695,7 +821,66 @@ function AreaChart(data) {
 
           svg.selectAll(".line")
           .join("path")
+<<<<<<< Updated upstream
+=======
+
+        var focusGroup = svg.append('g')
+                            .attr("class", "focus-group-" + entityName)
+                            .style("display", "none");
+
+        focusGroup.append('circle')
+                  .attr("class", "focus-circle-" + entityName)
+                  .style("fill", "purple")
+                  .attr("stroke", "none")
+                  .attr('r', 9)
+                  .style("opacity", 0.7);
+
+        svg.selectAll(".dot-" + entityName)
+          .data(entityData)
+          .enter()
+          .append("circle")
+          .attr("class", "dot dot-" + entityName)
+          .attr("cx", function(d) { return xScale(d.Day); })
+          .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
+          .attr("r", 3)
+          .attr("fill", function() { return entityColorScale(entityName); })
+          .attr("opacity", 0)
+          .on('mousemove', mousemove)
+          .on('mouseout', mouseout);
+
+        var tooltipGroup = svg.append('g')
+                            .attr("class", "tooltip-group-" + entityName)
+                            .style("display", "none");
+
+        tooltipGroup.append('text')
+                    .attr("class", "tooltip-text-" + entityName)
+                    .style("fill", "black")
+                    .attr("x", 15)
+                    .attr("dy", "0.2em");
+>>>>>>> Stashed changes
       });
+
+
+      var legend = svg.selectAll(".legend")
+                      .data(entityColorScale.domain())
+                      .enter().append("g")
+                      .attr("class", "legend")
+                      .attr("transform", function(d, i) { return "translate(0," + i * 20 + ")"; });
+
+      legend.append("circle")
+            .attr("cx", w - padding * 2)
+            .attr("cy", function(d, i) { return i + padding; })
+            .attr("r", 7)
+            .style("fill", entityColorScale); // Use the color scale for fill
+
+      legend.append("text")
+            .attr("x", w - padding * 6)
+            .attr("y", function(d, i) { return i + padding; })
+            .attr("dy", "0.35em") 
+            .style("fill", entityColorScale)
+            .style("text-anchor", "right")
+            .text(function(d) { return d; });
+
     } else {
       // If there's only one entity, draw a single line and area
       svg.append("path")
