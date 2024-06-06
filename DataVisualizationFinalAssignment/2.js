@@ -407,6 +407,23 @@ function BarChart(data) {
       .ticks(10)
       .scale(yScale);
 
+    svg.append("text")
+      .attr("class", "x label")
+      .attr("text-anchor", "end")
+      .attr("x", (w)/2)
+      .attr("y", h - 6)
+      .text("Weeks");
+    
+    svg.append("text")
+      .attr("class", "y label")
+      .attr("text-anchor", "end")
+      .attr("x", -(h/2)+padding)
+      .attr("y", 0)
+      .attr("dy", ".75em")
+      .attr("transform", "rotate(-90)")
+      .text("Weekly Deaths");
+    
+
       if(hasMultipleEntities){
 
         var tooltip = d3.select("#tooltip");
@@ -428,7 +445,7 @@ function BarChart(data) {
             tooltip.transition()
                     .duration(100)
                     .style("opacity", .9);
-            tooltip.html("Death number: " + (d.Weekly_Deaths === '' ? "Missing" : d.Weekly_Deaths))   //different data structure, needs debugging
+            tooltip.html("Death number: " + (d[1] === '' ? "Missing" : d[1]))   //different data structure, needs debugging
                     .style("left", (event.pageX + 5) + "px")
                     .style("top", (event.pageY - 28) + "px");
         }
@@ -509,6 +526,29 @@ function BarChart(data) {
                             }
                           });
 
+
+        var legend = svg.selectAll(".legend")
+                          .data(keys) // Use 'keys' which contains the entity names
+                          .enter().append("g")
+                          .attr("class", "legend")
+                          .attr("transform", function(d, i) { return "translate(0," + i * 20 + ")"; });
+                        
+        legend.append("rect")
+              .attr("x", w - padding*2)
+              .attr("y", padding - 9)
+              .attr("width", 18)
+              .attr("height", 18)
+              .style("fill", function(d, i) { return colorScale(i); }); 
+                        
+        legend.append("text")
+              .attr("x", w - padding*5)
+              .attr("y", padding)
+              .attr("dy", ".35em")
+              .style("text-anchor", "start")
+              .text(function(d) { return d; }); 
+                        
+                        
+
       } else {
         
           var bars = svg.selectAll(".bar")
@@ -586,16 +626,17 @@ function AreaChart(data) {
     .domain([0, d3.max(filteredData, function(d) { return d.Weekly_Deaths; })])
     .range(["aqua", "darkblue"]);
 
-    console.log(filteredData); 
-
     var idleTimeout
     
     function idled() { idleTimeout = null; }
 
-    var svg = d3.select("#dot-plot").append("svg")
-      .attr("width", w - padding)
-      .attr("height", h + padding)
-      .append("g")
+    var svg = d3.select("#dot-plot svg");
+    if (svg.empty()) {
+      svg = d3.select("#dot-plot").append("svg")
+        .attr("width", w)
+        .attr("height", h)
+        .append("g")
+    }
 
     var defs = svg.append("defs");
 
@@ -655,16 +696,19 @@ function AreaChart(data) {
       .attr("x", 0)
       .attr("y", 0);
 
-    var brushGroup = svg.append("g")
-      .attr("class", "brush");
+    var brushGroup = svg.select(".brush");
+    if (brushGroup.empty()) {
+      brushGroup = svg.append("g")
+        .attr("class", "brush");
+      }
 
     var brush = d3.brushX()
       .extent([[0, 0], [w - padding, h + padding]])
       .on("end", updateChart);
 
     var line = d3.line()
-      .x(function(d) { return xScale(d.Day); })
-      .y(function(d) { return yScale(d.Weekly_Deaths); });
+                  .x(function(d) { return xScale(d.Day); })
+                  .y(function(d) { return yScale(d.Weekly_Deaths); });
 
     var area = d3.area()
                   .defined(function(d) { return d.Weekly_Deaths !== undefined; })
@@ -676,17 +720,29 @@ function AreaChart(data) {
 
     console.log(groupedData)
 
+    svg.selectAll(".line").remove();
+    svg.selectAll(".area").remove();
+    svg.selectAll(".dot").remove();
+
     if (hasMultipleEntities) {
+
+      var entityColorScale = d3.scaleOrdinal()
+                                .domain(Array.from(entities))
+                                .range(d3.schemeCategory10); // or any other range of colors
 
       groupedData.forEach(function(group) {
         var entityName = group[0];
         var entityData = group[1];
-
+      
+        var line = d3.line()
+                      .x(function(d) { return xScale(d.Day); })
+                      .y(function(d) { return yScale(d.Weekly_Deaths); });
+      
         svg.append("path")
           .datum(entityData)
           .attr("class", "line")
           .attr("d", line)
-          .attr("stroke", function() { return colorScale(entityName); })
+          .attr("stroke", function() { return entityColorScale(entityName); })
           .style("fill", "none")
           .style("opacity", 0)
           .transition()
@@ -695,8 +751,42 @@ function AreaChart(data) {
           .ease(d3.easeCubicIn)
           .style("opacity", 1);
 
-          svg.selectAll(".line")
+        svg.selectAll(".line")
           .join("path")
+
+        var focusGroup = svg.append('g')
+                            .attr("class", "focus-group-" + entityName)
+                            .style("display", "none");
+
+        focusGroup.append('circle')
+                  .attr("class", "focus-circle-" + entityName)
+                  .style("fill", "purple")
+                  .attr("stroke", "none")
+                  .attr('r', 9)
+                  .style("opacity", 0.7);
+
+        svg.selectAll(".dot-" + entityName)
+          .data(entityData)
+          .enter()
+          .append("circle")
+          .attr("class", "dot dot-" + entityName)
+          .attr("cx", function(d) { return xScale(d.Day); })
+          .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
+          .attr("r", 3)
+          .attr("fill", function() { return entityColorScale(entityName); })
+          .attr("opacity", 0)
+          .on('mousemove', mousemove)
+          .on('mouseout', mouseout);
+
+        var tooltipGroup = svg.append('g')
+                            .attr("class", "tooltip-group-" + entityName)
+                            .style("display", "none");
+
+        tooltipGroup.append('text')
+                    .attr("class", "tooltip-text-" + entityName)
+                    .style("fill", "black")
+                    .attr("x", 15)
+                    .attr("dy", "0.5em");
       });
     } else {
       // If there's only one entity, draw a single line and area
@@ -722,6 +812,16 @@ function AreaChart(data) {
         .duration(duration)
         .ease(d3.easeCubicIn)
         .style("opacity", 0.3);
+
+      var focus = svg.append('g')
+                      .append('circle')
+                      .attr("class", "focus-circle")
+                      .style("fill", "purple")
+                      .attr("stroke", "none")
+                      .attr('r', 9)
+                      .style("opacity", 0)
+          
+      focus.style("display", null)
     }
 
     svg.append("g")
@@ -737,7 +837,8 @@ function AreaChart(data) {
 
     svg.selectAll(".dot")
       .data(filteredData)
-      .enter().append("circle")
+      .enter()
+      .append("circle")
       .attr("class", "dot")
       .attr("cx", function(d) { return xScale(d.Day); })
       .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
@@ -753,34 +854,65 @@ function AreaChart(data) {
     // Separate mouse event handlers for focus functionality
     function mousemove(event) {
       var x0 = xScale.invert(d3.pointer(event, this)[0]);
-      var i = bisectDate(filteredData, x0, 1);
-      var d0 = filteredData[i - 1];
-      var d1 = filteredData[i];
-      var d = x0 - d0.Day > d1.Day - x0 ? d1 : d0;
-      focus.attr("cx", xScale(d.Day)).attr("cy", yScale(d.Weekly_Deaths)).style("fill", function() { return colorScale(d.Weekly_Deaths); });;
-      tooltip.html("Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Weekly_Deaths)
-        .style("left", (event.pageX) + "px")
-        .style("top", (event.pageY - 28) + "px")
-        .style("opacity", .9)
-        .style("z-index", 100);
+      groupedData.forEach(function(group) {
+        var entityName = group[0];
+        var entityData = group[1];
+        var bisectDate = d3.bisector(function(d) { return d.Day; }).left;
+        var i = bisectDate(entityData, x0, 1);
+        var d0 = entityData[i - 1];
+        var d1 = entityData[i];
+        var d = x0 - d0.Day > d1.Day - x0 ? d1 : d0;
+    
+        
+        if(hasMultipleEntities){
+          var focusGroup = svg.select(".focus-group-" + entityName);
+          focusGroup.style("display", null);
+          focusGroup.select(".focus-circle-" + entityName)
+                    .attr("cx", xScale(d.Day))
+                    .attr("cy", yScale(d.Weekly_Deaths));
+
+          var tooltipGroup = svg.select(".tooltip-group-" + entityName);
+          tooltipGroup.style("display", null);
+          tooltipGroup.select(".tooltip-text-" + entityName)
+                      .attr("transform", "translate(" + xScale(d.Day) + "," + yScale(d.Weekly_Deaths) + ")")
+                      .text("Entity: " + entityName + " - Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + " - Deaths: " + d.Weekly_Deaths);
+        } else {
+          var i = bisectDate(filteredData, x0, 1);
+          var d0 = filteredData[i - 1];
+          var d1 = filteredData[i];
+          var d = x0 - d0.Day > d1.Day - x0 ? d1 : d0;
+      
+          var focus = svg.select(".focus-circle");
+
+          focus.style("display", null);
+          focus.attr("cx", xScale(d.Day))
+                .attr("cy", yScale(d.Weekly_Deaths));
+
+          tooltip.html("Entity: " + entityName + "<br/>Date: " + d3.timeFormat("%d/%m/%Y")(d.Day) + "<br/>Deaths: " + d.Weekly_Deaths)
+                  .style("left", (event.pageX) + "px")
+                  .style("top", (event.pageY - 28) + "px")
+                  .style("opacity", .9)
+                  .style("z-index", 100);
+        }
+      });
     }
     
+    // Update the mouseout event handler to hide all focus circles
     function mouseout() {
-      focus.style("opacity", 0);
-      tooltip.style("opacity", 0);
+      if(hasMultipleEntities){
+        groupedData.forEach(function(group) {
+          var entityName = group[0];
+          svg.select(".focus-group-" + entityName).style("display", "none");
+          svg.select(".tooltip-group-" + entityName).style("display", "none");
+        })
+      }else{
+        focus.style("display", "none");
+        tooltip.style("opacity", 0);
+      }
     }
 
     // Define the bisector
     var bisectDate = d3.bisector(function(d) { return d.Day; }).left;
-
-    var focus = svg.append('g')
-                    .append('circle')
-                    .style("fill", "purple")
-                    .attr("stroke", "none")
-                    .attr('r', 9)
-                    .style("opacity", 0)
-                    
-    focus.style("display", null)
 
 
     svg.append('rect')
@@ -789,7 +921,18 @@ function AreaChart(data) {
       .attr('height', h)
 
     svg.selectAll("rect")
-      .on('mouseover', function() { focus.style("opacity", .77); })
+        .on('mouseover', function() {
+          if (hasMultipleEntities) {
+            groupedData.forEach(function(group) {
+              var entityName = group[0];
+              // Select and show the focus circle for each entity
+              svg.select(".focus-group-" + entityName).style("opacity", .77);
+            });
+          } else {
+            // Show the single focus circle
+            focus.style("opacity", .77);
+          }
+        })
       .on('mousemove', mousemove)
       .on('mouseout', mouseout);
 
@@ -806,20 +949,39 @@ function AreaChart(data) {
   
       // Update the axis, line, area, and dot positions
       svg.select(".xAxis").transition().duration(1000).call(d3.axisBottom(xScale));
-      svg.select('.line')
-        .transition()
-        .duration(1000)
-        .attr("d", line);
+
+      svg.selectAll('.line')
+      .transition()
+      .duration(1000)
+      .attr("d", line);
+
+      if (hasMultipleEntities) {
+        groupedData.forEach(function(group) {
+          var entityName = group[0];
+          var entityData = group[1];
+    
+          svg.selectAll(".dot-" + entityName)
+            .data(entityData)
+            .transition()
+            .duration(1000)
+            .attr("cx", function(d) { return xScale(d.Day); })
+            .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })
+            .attr("opacity", .77);
+        });
+      } else {
+
       svg.select('.area')
-        .transition()
-        .duration(1000)
-        .attr("d", area);
+          .transition()
+          .duration(1000)
+          .attr("d", area);
+
       svg.selectAll('.dot')
         .transition()
         .duration(1000)
         .attr("cx", function(d) { return xScale(d.Day); })
         .attr("cy", function(d) { return yScale(d.Weekly_Deaths); })  
         .attr("opacity", .77);
+      }
     }
 
     // If user double click, reinitialize the chart
