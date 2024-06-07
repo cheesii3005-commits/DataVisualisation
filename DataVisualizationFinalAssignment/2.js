@@ -715,6 +715,24 @@ function AreaChart(data) {
       .ticks(10)
       .scale(yScale);
 
+    svg.append("text")
+      .attr("class", "x label")
+      .attr("text-anchor", "end")
+      .attr("fill", "#e00070")
+      .attr("x", (w)/2)
+      .attr("y", h - 6)
+      .text("Weeks");
+    
+    svg.append("text")
+      .attr("class", "y label")
+      .attr("text-anchor", "end")
+      .style("fill", "#e00070")
+      .attr("x", -(h/2)+padding)
+      .attr("y", 0)
+      .attr("dy", ".75em")
+      .attr("transform", "rotate(-90)")
+      .text("Weekly Deaths");
+
     var clip = defs.append("svg:clipPath")
       .attr("id", "clip")
       .append("svg:rect")
