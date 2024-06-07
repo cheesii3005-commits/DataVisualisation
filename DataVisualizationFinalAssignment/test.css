@@ -256,7 +256,7 @@ footer {
 }
 
 .collapse {
-  background-color: #0b0b35;;
+  background-color: #0b0b35;
   color: white;
   cursor: pointer;
   padding: 18px;
@@ -267,34 +267,39 @@ footer {
   font-size: 15px;
 }
 
-.active, .collapse:hover {
-  background-color: #555;
-}
-
 .collapse:after {
   content: '\02795'; /* Unicode character for "plus" sign (+) */
-  font-size: 13px;
   color: white;
   float: right;
   margin-left: 5px;
 }
 
-.active:after {
+.collapse .active {
   content: "\2796"; /* Unicode character for "minus" sign (-) */
 }
 
-
 .desbox {
   padding: 0 18px;
-  display: none;
+  opacity: 0; /* Make it invisible by default */
+  visibility: hidden; /* Hide it by default */
   overflow: hidden;
-  position: absolute;
-  width: 100%;
-  height:500px;
-  background-color: #ffffff;
-  z-index: 3;
-  background-color: pink;
-  transition: height 0.5s ease-in-out;
+  position: absolute; /* Position relative to enable z-index stacking */
+  width: 62.5vw;
+  height: 575px;
+  border-radius: 1.75pc;
+  background-color: rgba(200, 200, 200, .8); /* Only one background-color needed */
+  transition: opacity 0.5s, visibility 0s 0.5s; /* Add delay to visibility transition when hiding */
+}
+
+.desbox p{
+  font-size: 1.6em;
+}
+
+.desbox.active {
+  z-index: 10; /* Higher than the dot-plot to make it appear on top */
+  opacity: 1; /* Make it visible when active */
+  visibility: visible; /* Show it when active */
+  transition: opacity 0.5s, visibility 0s; /* No delay to visibility transition when showing */
 }
 
 .show {

@@ -6,7 +6,6 @@
 <title>Weekly Mortality of COVID-19</title>
 <link rel="stylesheet" href="test.css">
 <script src="https://d3js.org/d3.v7.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-legend/2.13.0/d3-legend.js"></script>
 <script src="2.js"></script>
 <!-- <script src="2_1.js"></script> -->
 </head>
@@ -52,10 +51,10 @@
     <a href="#" style="font-size: 20px;">Group 2</a>
   </div>
   <div class="nav-links">
-    <a href="#">Home</a>
-    <a href="#">About</a>
-    <a href="#">Services</a>
-    <a href="#">Contact</a>
+    <a href="https://www.swinburne.edu.au/">Home</a>
+    <a href="https://data-explorer.oecd.org/vis?tm=COVID-19&pg=0&snb=156&vw=tb&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_MORTALITY%40DF_MORTALITY_COVID&df[ag]=OECD.ELS.HD&df[vs]=1.0&pd=2023-W01%2C&dq=.W.MCVD19._T._T.&to[TIME_PERIOD]=false">OECD</a>
+    <a href="https://ourworldindata.org/grapher/weekly-covid-deaths?time=2023-01-24">World in Data</a>
+    <a href="https://d3-graph-gallery.com/index.html">Graph Gallery</a>
   </div>
 </div>
 
@@ -66,8 +65,17 @@
       <h2>Weekly Mortality of COVID-19</h2>
       <button id="des" class="collapse"></button>
       <div class="desbox">
+        <h1 style="font-size: 2em">Instruction</h1>
         <p>
-          The World Map Chart visualizes the geographical distribution of COVID-19 mortality rates on a weekly basis. Users can interact with the map by using the slider to select different weeks, which updates the map to show the mortality rates for that specific week. This allows for an in-depth analysis of how COVID-19 mortality has evolved over time across different regions of the world. The chart provides valuable insights into the impact of the pandemic and helps in understanding the temporal and spatial trends of COVID-19 mortality.
+          The visualisation was done with highly interactive features to guide the users into understanding the data. The map on the side is movable and can be zoomed in, informations will show on hover too.
+          <br/>
+          <br/>
+          <br/>
+          Bar chart will show up when clicking on one of the countries, multiple selection will show stacked bar chart instead.
+          <br/>
+          <br/>
+          <br/>
+          Single selection on countries when triggering line chart will show a line chart with areas, multiple selection will only show lines. Line chart is also zoomable with dragging on the chart horizontally.
         </p>
       </div>
       <!-- Placeholder for the dot plot chart -->
@@ -78,8 +86,8 @@
     <aside class="flex-item">
       <div id="select-measurement">
         <h3>Select Chart</h3>
-        <button id=button1 class="chart-btn" onclick="callBar()">Bar Chart</button>
-        <button id=button1 class="chart-btn" onclick="callArea()">Area Chart</button>
+        <button id=button1 class="chart-btn" onclick="callBar()">Bars</button>
+        <button id=button1 class="chart-btn" onclick="callArea()">Lines</button>
 
         
       </div>
@@ -146,32 +154,10 @@
       }, 2); // Adjust the debounce delay as needed
     }
 
-    var coll = document.querySelector('.collapse');
-    var content = document.querySelector('.desbox');
-    var belowSection = document.querySelector('#dot-plot');
-    
-    coll.addEventListener('click', function() {
-      this.classList.toggle('active');
-      if (content.style.height !== "0px") {
-        content.style.height = "0px";
-      } else {
-        // Temporarily make the element visible
-        content.style.visibility = "hidden";
-        content.style.display = "block";
-    
-        // Calculate the height
-        var height = belowSection.scrollHeight + "px";
-    
-        // Hide the element again
-        content.style.display = "none";
-        content.style.visibility = "visible";
-    
-        // Set the height
-        content.style.height = height;
-      }
+    // JavaScript
+    document.getElementById('des').addEventListener('click', function() {
+      document.querySelector('.desbox').classList.toggle('active');
     });
-    
-    
 
     window.onscroll = function() {stickNavbar()};
 
@@ -200,22 +186,6 @@
         this.classList.add('active');
       });
     });
-
-    var coll = document.querySelector('.collapse');
-    var content = document.querySelector('.desbox');
-    var belowSection = document.querySelector('#dot-lot');
-
-    coll.addEventListener('click', function() {
-    this.classList.toggle('active');
-    var contentStyle = content.style;
-    if (contentStyle.display === "block") {
-      contentStyle.display = "none";
-    } else {
-      contentStyle.display = "block";
-      content.style.height = belowSection.offsetHeight + "px";
-    }
-    });
-
 
     function observeElements(elements) {
       const observer = new IntersectionObserver((entries, observer) => {
